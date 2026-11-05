@@ -17,10 +17,10 @@
   const img = (p, w) => `<img loading="lazy" src="${p.thumb || thumb(p.driveId, w)}" alt="${esc(p.title)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:this.alt}))">`;
 
   /* ---------- Loader ---------- */
-  const done = () => { $('#loader').classList.add('done'); document.body.classList.add('ready'); };
+  const done = () => { $('#loader')?.classList.add('done'); document.body.classList.add('ready'); };
   window.addEventListener('load', () => setTimeout(done, 350));
   setTimeout(done, 2500);
-  $('#yr').textContent = new Date().getFullYear();
+  if ($('#yr')) $('#yr').textContent = new Date().getFullYear();
 
   /* ---------- Nav ---------- */
   const nav = $('#nav'), burger = $('#burger'), mmenu = $('#mmenu');
@@ -34,7 +34,8 @@
   $$('a', mmenu).forEach(a => a.addEventListener('click', () => toggleMenu(false)));
 
   /* ---------- Featured rail ---------- */
-  const feat = P.filter(p => p.featured).concat(P.filter(p => !p.featured).slice(0, 3));
+  if ($('#featured')) {
+const feat = P.filter(p => p.featured).concat(P.filter(p => !p.featured).slice(0, 3));
   $('#featured').innerHTML = feat.map(p => `
     <article class="fcard" data-id="${p.id}" tabindex="0">
       ${img(p, 1600)}
@@ -46,27 +47,24 @@
     rail.scrollBy({ left: w * +b.dataset.rail, behavior: 'smooth' });
   }));
 
+  }
   /* ---------- Editing reels ---------- */
-  $('#editNote').textContent = C.note || '';
-  $('#editClient').innerHTML = `${esc(C.name)} · <span class="ar">${esc(C.nameAr)}</span>`;
-  const reelHTML = (e, i) => `
-    <article class="reel" data-edit="${i}" tabindex="0">
-      <img loading="lazy" src="${thumb(e.driveId, 600)}" alt="${esc(e.title)}" onerror="this.style.opacity=0">
-      <span class="r-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-      <div class="r-copy"><b>${esc(e.titleAr)}</b><small>${esc(e.title)}</small></div>
-    </article>`;
+  if ($('#editNote')) $('#editNote').textContent = C.note || '';
+  if ($('#editClient')) $('#editClient').innerHTML = `${esc(C.name)} · <span class="ar">${esc(C.nameAr)}</span>`;
   const reels = $('#reels');
-  if (touch || reduce) {
-    reels.innerHTML = E.map(reelHTML).join('');
-    Object.assign(reels.style, { animation: 'none', overflowX: 'auto', width: 'auto', padding: '0 20px', scrollSnapType: 'x mandatory' });
-    $$('.reel', reels).forEach(r => r.style.scrollSnapAlign = 'center');
-    $('.reels-wrap').style.mask = $('.reels-wrap').style.webkitMask = 'none';
-  } else {
-    reels.innerHTML = E.map(reelHTML).join('') + E.map(reelHTML).join('');
+  if (reels) {
+    const lim = +reels.dataset.limit || E.length;
+    reels.innerHTML = E.slice(0, lim).map((e, i) => `
+      <article class="card vcard reel" data-edit="${i}" tabindex="0" style="animation-delay:${(i % 8) * 60}ms">
+        <div class="thumb"><img loading="lazy" src="${thumb(e.driveId, 700)}" alt="${esc(e.title)}" onerror="this.style.opacity=0">${playIco}</div>
+        <h3 class="ar-t">${esc(e.titleAr)}</h3><p>${esc(e.title)}</p>
+      </article>`).join('');
+    const cnt = $('#editCount'); if (cnt) cnt.textContent = E.length;
   }
 
   /* ---------- All work grid ---------- */
-  const cats = ['All', ...new Set(P.map(p => p.category))];
+  if ($('#grid')) {
+const cats = ['All', ...new Set(P.map(p => p.category))];
   let cat = 'All', shown = 9;
   $('#filters').innerHTML = cats.map(c => `<button role="tab" class="${c === 'All' ? 'on' : ''}" data-cat="${c}">${c}</button>`).join('');
   const grid = $('#grid'), more = $('#more');
@@ -87,6 +85,7 @@
   more.addEventListener('click', () => { shown += 9; render(); });
   render();
 
+  }
   /* ---------- Modal ---------- */
   const modal = $('#modal'), box = $('.m-box', modal), media = $('#mMedia'), sw = $('#mSwitch');
   let lastFocus;
@@ -111,8 +110,8 @@
     alt: p.altDriveId && [{ id: p.driveId, label: p.primaryLabel || 'V1' }, { id: p.altDriveId, label: p.altLabel || 'V2' }]
   });
   document.addEventListener('click', e => {
-    const c = e.target.closest('.fcard,.card'); if (c) return openProject(P.find(p => p.id === c.dataset.id));
     const r = e.target.closest('.reel'); if (r) { const x = E[r.dataset.edit]; return open({ title: x.titleAr, cat: `Motion Editing · ${C.name}`, id: x.driveId, vert: true }); }
+    const c = e.target.closest('.fcard,.card'); if (c) return openProject(P.find(p => p.id === c.dataset.id));
     const h = e.target.closest('[data-play]'); if (h) { const p = P.find(p => p.driveId === h.dataset.play); return p ? openProject(p) : open({ title: h.dataset.title, id: h.dataset.play }); }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.fcard,.card,.reel')) e.target.click(); });
@@ -132,9 +131,8 @@
 
   /* ---------- Scroll-lit statement ---------- */
   const lit = $('#litText');
-  lit.innerHTML = lit.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
-  const words = $$('.w', lit);
-
+  if (lit) lit.innerHTML = lit.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+  const words = lit ? $$('.w', lit) : [];
   /* ---------- Bento spotlight ---------- */
   $$('.tile').forEach(t => t.addEventListener('pointermove', e => {
     const r = t.getBoundingClientRect();
@@ -142,7 +140,7 @@
   }));
 
   /* ---------- Scroll-driven effects ---------- */
-  const stage = $('#heroStage'), frame = $('#heroFrame'), prog = $('#progress'), steps = $('#steps'), lis = $$('li', steps);
+  const stage = $('#heroStage'), frame = $('#heroFrame'), prog = $('#progress'), steps = $('#steps'), lis = steps ? $$('li', steps) : [];
   const secs = $$('main section[id]'), links = $$('.nav-links a');
   let ticking = false;
   const onScroll = () => {
@@ -152,21 +150,21 @@
     prog.style.transform = `scaleX(${y / (document.documentElement.scrollHeight - vh) || 0})`;
 
     // hero: card grows to full-bleed
-    const sr = stage.getBoundingClientRect();
+    if (stage) { const sr = stage.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, (vh - sr.top) / (vh * 1.1)));
-    frame.style.setProperty('--p', reduce ? 1 : p.toFixed(3));
+    frame.style.setProperty('--p', reduce ? 1 : p.toFixed(3)); }
 
     // statement words
-    const lr = lit.getBoundingClientRect();
+    if (lit) { const lr = lit.getBoundingClientRect();
     const lp = Math.min(1, Math.max(0, (vh * .85 - lr.top) / (lr.height + vh * .35)));
     const n = Math.round(lp * words.length);
-    words.forEach((w, i) => w.classList.toggle('on', i < n));
+    words.forEach((w, i) => w.classList.toggle('on', i < n)); }
 
     // process line
-    const pr = steps.getBoundingClientRect();
+    if (steps) { const pr = steps.getBoundingClientRect();
     const fp = Math.min(1, Math.max(0, (vh * .6 - pr.top) / pr.height));
     steps.style.setProperty('--fill', fp.toFixed(3));
-    lis.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top < vh * .62));
+    lis.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top < vh * .62)); }
 
     // active nav link
     let cur = '';

@@ -28,6 +28,9 @@ window.PROJECTS = [
     subtitle: "Cinematic Automotive Short",
     category: "Automotive",
     driveId: "1gu6Z3XtDd8AOV1cvUq8wNFDG_Po4YX7V",
+    altDriveId: "1TL8MLAxp7z96Y2qQqZFRJFB8S1YDY8VE",
+    primaryLabel: "EN",
+    altLabel: "AR",
     desc: "A cinematic AI-crafted short pairing a falcon's precision with the poise of a car. Built entirely with AI-generated imagery, motion, and sound design.",
     role: "Concept, Creative Direction, AI Production, Editing",
     featured: true

@@ -295,3 +295,15 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-lin
   .hero-title .line>span{transform:none}
 }
 @media (max-width:640px){.hero-frame img{object-position:74% center}}
+
+/* ---------- Editing grid (vertical cards) ---------- */
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.vcard .thumb{aspect-ratio:9/16;border-radius:22px}
+.vcard:hover .thumb{box-shadow:0 30px 60px -24px rgba(255,214,10,.4)}
+.vcard .pbtn{background:var(--yellow)}
+.vcard h3.ar-t{font-family:var(--ar);font-weight:900;font-size:21px;direction:rtl;text-align:right}
+.vcard p{text-align:right}
+#moreEdits{margin-top:44px}
+.page-hero{padding-top:clamp(130px,16vw,180px)}
+@media (max-width:1000px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.vgrid{grid-template-columns:repeat(2,1fr);gap:14px}.vcard h3.ar-t{font-size:17px}.vcard .thumb{border-radius:16px}}

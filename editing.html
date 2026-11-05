@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motion Editing — A-ELMASRY</title>
+<meta name="description" content="Abdo Elmasry — AI Visual Creator & AI Advertising Producer. Cinematic AI commercials, product films, brand campaigns and Arabic motion-graphics editing.">
+<meta property="og:title" content="A-ELMASRY — AI Visual Creator">
+<meta property="og:description" content="Cinematic AI commercials, product films, brand campaigns and motion-graphics editing.">
+<meta property="og:image" content="assets/images/hero-banner.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ready">
+<div class="scroll-progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="index.html" class="logo" aria-label="A-ELMASRY home"><b>AE</b><span>A-ELMASRY</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html#work">Work</a>
+      <a href="editing.html">Motion Editing</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#process">Process</a>
+      <a href="index.html#about">About</a>
+    </nav>
+    <a href="index.html#contact" class="btn btn-sm btn-primary nav-cta">Start a project</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu">
+  <a href="index.html#work">Work</a>
+  <a href="editing.html">Motion Editing</a>
+  <a href="index.html#services">Services</a>
+  <a href="index.html#process">Process</a>
+  <a href="index.html#about">About</a>
+  <a href="index.html#contact">Contact</a>
+</div>
+
+<main id="top">
+  <section class="section editing page-hero" id="editing">
+    <div class="edit-bg" aria-hidden="true"></div>
+    <div class="wrap head center">
+      <p class="eyebrow reveal">Motion Editing</p>
+      <h2 class="h2 reveal">Built to stop<br><span class="grad-y">the scroll.</span></h2>
+      <p class="lead reveal" id="editNote"></p>
+      <div class="client-chip reveal"><i></i><span id="editClient"></span></div>
+    </div>
+    <div class="wrap vgrid" id="reels"></div>
+    <div class="wrap edit-feats">
+      <div class="feat reveal"><b>Kinetic Arabic captions</b><p>Every key line animated, synced word-for-word to the voice.</p></div>
+      <div class="feat reveal" style="--d:.1s"><b>Motion graphics &amp; charts</b><p>Complex trading ideas turned into clear, visual stories.</p></div>
+      <div class="feat reveal" style="--d:.2s"><b>Clean sound design</b><p>SFX that punch — always sitting under the voice, never over it.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section class="contact" id="contact">
+    <div class="contact-glow" aria-hidden="true"></div>
+    <div class="wrap center">
+      <p class="eyebrow reveal">Contact</p>
+      <h2 class="mega reveal">Let's build<br><span class="grad">something cinematic.</span></h2>
+      <div class="contact-cta reveal">
+        <a class="btn btn-primary btn-lg" href="https://wa.me/201027376707" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+          WhatsApp me
+        </a>
+        <a class="btn btn-ghost btn-lg" href="mailto:abdooelmasry4@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20A-ELMASRY">abdooelmasry4@gmail.com</a>
+      </div>
+      <p class="contact-small reveal">+20 102 737 6707 · <a href="https://bio.site/a.elmasry" target="_blank" rel="noopener">bio.site/a.elmasry ↗</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <span><b>AE</b> A-ELMASRY</span>
+  <span>© <span id="yr"></span> Abdo Elmasry. All rights reserved.</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<!-- ===== Video modal ===== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="m-back" data-close></div>
+  <div class="m-box">
+    <div class="m-top">
+      <div><p class="m-cat" id="mCat"></p><h3 id="mTitle"></h3></div>
+      <div class="m-actions">
+        <div class="m-switch" id="mSwitch"></div>
+        <button class="circ" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="m-media" id="mMedia"></div>
+    <p class="m-desc" id="mDesc"></p>
+  </div>
+</div>
+
+<script src="data/projects.js"></script>
+<script>
+/* =========================================================================
+   edits.js — قسم مونتاج الموشن جرافيك (أحمد بن علي)
+   لإضافة فيديو جديد: انسخ سطر وغيّر driveId والعنوان.
+   driveId = الجزء اللي بعد /d/ في رابط الفيديو على الدرايف
+   ========================================================================= */
+
+window.EDITS_CLIENT = {
+  name: "Ahmed Ben Ali",
+  nameAr: "أحمد بن علي",
+  note: "Trading education reels — Arabic motion graphics, kinetic captions & sound design."
+};
+
+window.EDITS = [
+  { title: "The Lobster",          titleAr: "الاستاكوزا",          driveId: "1Yeyb_VcpHsdczU3eLyizX_C893VnWHuV" },
+  { title: "The Snake",            titleAr: "التعبان — سينماتك",   driveId: "1t4U9k0zoLuEtu_BekhBhua-OljCpTArC" },
+  { title: "Financial Leverage",   titleAr: "الرافعة المالية",      driveId: "1Ql942SxQQJviCfmOFhjv-UwUhj5rkJMk" },
+  { title: "The Trade",            titleAr: "الصفقة",               driveId: "1UE1AaxMRZwMigMhKteE5PYiQxyQb3bWS" },
+  { title: "Same Trade, Two Results", titleAr: "نفس الصفقة",        driveId: "1M9ee5EXb6KErAI1JOuYV06XCTaveUd_Z" },
+  { title: "The Bag",              titleAr: "الشنطة",               driveId: "1-mvSCFLphiS5CcEwbBBUAtXlIvi-_Uh8" },
+  { title: "Stay or Leave",        titleAr: "تكمل ولا تخرج؟",       driveId: "1aUPbFqFXlNjKsVoNfjx8acFSDHErQ9vP" },
+  { title: "The Shortcut",         titleAr: "الطريق المختصر",       driveId: "13wYi7DXZYq-7n9NHuvfE2feBtg7m-0u6" },
+  { title: "Your Comments",        titleAr: "كومنتاتكم",            driveId: "1mGjHqCbXX7InJm8EyYmUto5A23DCF_Rn" },
+  { title: "Episode 01",           titleAr: "الحلقة 1",             driveId: "1877aqgEr8uBWCVs0nguj0dDcUexk2UCa" },
+  { title: "Animated Explainer",   titleAr: "أنيميشن",              driveId: "1pyQeW4jZ05njPE-lqQUlpvXjGHtqO9Su" },
+  { title: "Episode 09",           titleAr: "الحلقة 9",             driveId: "142fDQMxn8vi5QLcgHTJttPCwZHM_N3B0" },
+  { title: "Ahmed — Reel 02",      titleAr: "ريل 2",                driveId: "1Sbpbi2TYd_zqtkhQJDGuVOnYaVHgUMHz" }
+];
+</script>
+<script src="script.js"></script>
+</body>
+</html>

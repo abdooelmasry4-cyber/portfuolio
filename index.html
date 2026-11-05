@@ -32,7 +32,7 @@
     <a href="#top" class="logo" aria-label="A-ELMASRY home"><b>AE</b><span>A-ELMASRY</span></a>
     <nav class="nav-links" id="navLinks">
       <a href="#work">Work</a>
-      <a href="#editing">Motion Editing</a>
+      <a href="editing.html">Motion Editing</a>
       <a href="#services">Services</a>
       <a href="#process">Process</a>
       <a href="#about">About</a>
@@ -44,7 +44,7 @@
 
 <div class="mmenu" id="mmenu">
   <a href="#work">Work</a>
-  <a href="#editing">Motion Editing</a>
+  <a href="editing.html">Motion Editing</a>
   <a href="#services">Services</a>
   <a href="#process">Process</a>
   <a href="#about">About</a>
@@ -119,9 +119,8 @@
       <p class="lead reveal" id="editNote"></p>
       <div class="client-chip reveal"><i></i><span id="editClient"></span></div>
     </div>
-    <div class="reels-wrap">
-      <div class="reels" id="reels"></div>
-    </div>
+    <div class="wrap vgrid" id="reels" data-limit="8"></div>
+    <div class="wrap center"><a class="btn btn-ghost" id="moreEdits" href="editing.html">View all <span id="editCount"></span> edits →</a></div>
     <div class="wrap edit-feats">
       <div class="feat reveal"><b>Kinetic Arabic captions</b><p>Every key line animated, synced word-for-word to the voice.</p></div>
       <div class="feat reveal" style="--d:.1s"><b>Motion graphics &amp; charts</b><p>Complex trading ideas turned into clear, visual stories.</p></div>
@@ -255,7 +254,35 @@
 </div>
 
 <script src="data/projects.js"></script>
-<script src="data/edits.js"></script>
+<script>
+/* =========================================================================
+   edits.js — قسم مونتاج الموشن جرافيك (أحمد بن علي)
+   لإضافة فيديو جديد: انسخ سطر وغيّر driveId والعنوان.
+   driveId = الجزء اللي بعد /d/ في رابط الفيديو على الدرايف
+   ========================================================================= */
+
+window.EDITS_CLIENT = {
+  name: "Ahmed Ben Ali",
+  nameAr: "أحمد بن علي",
+  note: "Trading education reels — Arabic motion graphics, kinetic captions & sound design."
+};
+
+window.EDITS = [
+  { title: "The Lobster",          titleAr: "الاستاكوزا",          driveId: "1Yeyb_VcpHsdczU3eLyizX_C893VnWHuV" },
+  { title: "The Snake",            titleAr: "التعبان — سينماتك",   driveId: "1t4U9k0zoLuEtu_BekhBhua-OljCpTArC" },
+  { title: "Financial Leverage",   titleAr: "الرافعة المالية",      driveId: "1Ql942SxQQJviCfmOFhjv-UwUhj5rkJMk" },
+  { title: "The Trade",            titleAr: "الصفقة",               driveId: "1UE1AaxMRZwMigMhKteE5PYiQxyQb3bWS" },
+  { title: "Same Trade, Two Results", titleAr: "نفس الصفقة",        driveId: "1M9ee5EXb6KErAI1JOuYV06XCTaveUd_Z" },
+  { title: "The Bag",              titleAr: "الشنطة",               driveId: "1-mvSCFLphiS5CcEwbBBUAtXlIvi-_Uh8" },
+  { title: "Stay or Leave",        titleAr: "تكمل ولا تخرج؟",       driveId: "1aUPbFqFXlNjKsVoNfjx8acFSDHErQ9vP" },
+  { title: "The Shortcut",         titleAr: "الطريق المختصر",       driveId: "13wYi7DXZYq-7n9NHuvfE2feBtg7m-0u6" },
+  { title: "Your Comments",        titleAr: "كومنتاتكم",            driveId: "1mGjHqCbXX7InJm8EyYmUto5A23DCF_Rn" },
+  { title: "Episode 01",           titleAr: "الحلقة 1",             driveId: "1877aqgEr8uBWCVs0nguj0dDcUexk2UCa" },
+  { title: "Animated Explainer",   titleAr: "أنيميشن",              driveId: "1pyQeW4jZ05njPE-lqQUlpvXjGHtqO9Su" },
+  { title: "Episode 09",           titleAr: "الحلقة 9",             driveId: "142fDQMxn8vi5QLcgHTJttPCwZHM_N3B0" },
+  { title: "Ahmed — Reel 02",      titleAr: "ريل 2",                driveId: "1Sbpbi2TYd_zqtkhQJDGuVOnYaVHgUMHz" }
+];
+</script>
 <script src="script.js"></script>
 </body>
 </html>
