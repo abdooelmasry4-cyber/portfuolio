@@ -1,391 +1,261 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>A-ELMASRY — AI Visual Creator | Turning Ideas Into AI Visuals</title>
-<meta name="description" content="A-ELMASRY (Abdo Elmasry) — AI Visual Creator & AI Advertising Producer. Cinematic AI commercials, product films, and brand campaigns. AI meets imagination." />
-<link rel="canonical" href="https://a-elmasry.github.io/" />
-
-<!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="A-ELMASRY — AI Visual Creator" />
-<meta property="og:description" content="Turning ideas into AI visuals. Cinematic AI commercials, product films, and brand campaigns." />
-<meta property="og:image" content="assets/images/hero-banner.jpg" />
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="A-ELMASRY — AI Visual Creator" />
-<meta name="twitter:description" content="Turning ideas into AI visuals. Cinematic AI commercials, product films, and brand campaigns." />
-<meta name="twitter:image" content="assets/images/hero-banner.jpg" />
-
-<!-- Favicon (inline SVG — AE monogram in neon blue) -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23030409'/%3E%3Ctext x='50' y='68' font-family='monospace' font-size='52' font-weight='700' text-anchor='middle' fill='%232f6bff'%3EAE%3C/text%3E%3C/svg%3E" />
-
-<!-- Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" />
-
-<link rel="stylesheet" href="style.css" />
-
-<!-- JSON-LD -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Abdo Elmasry",
-  "alternateName": "A-ELMASRY",
-  "jobTitle": "AI Visual Creator / AI Advertising Producer",
-  "url": "https://bio.site/a.elmasry",
-  "email": "abdooelmasry4@gmail.com",
-  "telephone": "+201027376707",
-  "sameAs": ["https://bio.site/a.elmasry", "https://wa.me/201027376707"],
-  "knowsAbout": [
-    "AI Commercials", "Automotive Advertising", "Product Films",
-    "Brand Films", "Creative Direction", "AI Video Production",
-    "Visual Development", "Motion & Post Production"
-  ]
-}
-</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A-ELMASRY — AI Visual Creator</title>
+<meta name="description" content="Abdo Elmasry — AI Visual Creator & AI Advertising Producer. Cinematic AI commercials, product films, brand campaigns and Arabic motion-graphics editing.">
+<meta property="og:title" content="A-ELMASRY — AI Visual Creator">
+<meta property="og:description" content="Cinematic AI commercials, product films, brand campaigns and motion-graphics editing.">
+<meta property="og:image" content="assets/images/hero-banner.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<!-- Film grain overlay -->
-<div class="grain" aria-hidden="true"></div>
+<!-- ===== Intro loader ===== -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-mark">A<span>—</span>ELMASRY</div>
+  <div class="loader-bar"><i></i></div>
+</div>
 
-<!-- Header -->
-<header class="site-header" id="siteHeader">
-  <div class="wrap header-inner">
-    <a href="#top" class="brand" aria-label="A-ELMASRY — Home">
-      <span class="brand-mark">AE</span>
-      <span class="brand-name">A<em>-</em>ELMASRY</span>
-    </a>
-    <nav class="nav" aria-label="Primary">
+<div class="scroll-progress" aria-hidden="true"><i id="progress"></i></div>
+
+<!-- ===== Nav ===== -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#top" class="logo" aria-label="A-ELMASRY home"><b>AE</b><span>A-ELMASRY</span></a>
+    <nav class="nav-links" id="navLinks">
       <a href="#work">Work</a>
-      <a href="#about">About</a>
+      <a href="#editing">Motion Editing</a>
       <a href="#services">Services</a>
       <a href="#process">Process</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">About</a>
     </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#process">Process</a>
-    <a href="#capabilities">Capabilities</a>
-    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn btn-sm btn-primary nav-cta">Start a project</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
 
-<!-- Hero — Full-bleed banner -->
-<section class="hero" id="top">
-  <div class="hero-banner" aria-hidden="true">
-    <img src="assets/images/hero-banner.jpg" alt="" loading="eager" />
-  </div>
-  <div class="wrap hero-inner">
-    <span class="hero-tag">
-      <span class="pulse"></span>
-      Turning Ideas Into AI Visuals
-    </span>
-    <h1 class="hero-title">
-      A<span class="accent">-</span>ELMASRY<br/>
-      <span class="thin">AI Visual Creator.</span>
-    </h1>
-    <p class="hero-sub">
-      Cinematic AI commercials, product films, and brand campaigns —
-      built end-to-end with AI, crafted like traditional film.
-    </p>
-    <div class="hero-cta">
-      <a href="#work" class="btn btn-primary btn-corners">Explore The Work <span aria-hidden="true">→</span></a>
-      <a href="#contact" class="btn btn-ghost btn-corners">Get In Touch</a>
-    </div>
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <span class="num" id="statProjects">48</span>
-        <span class="label">Projects Delivered</span>
-      </div>
-      <div class="hero-stat">
-        <span class="num">100%</span>
-        <span class="label">AI-Produced</span>
-      </div>
-      <div class="hero-stat">
-        <span class="num">MENA</span>
-        <span class="label">Regional Reach</span>
+<div class="mmenu" id="mmenu">
+  <a href="#work">Work</a>
+  <a href="#editing">Motion Editing</a>
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow reveal">AI Visual Creator · Advertising Producer</p>
+      <h1 class="hero-title">
+        <span class="line"><span>Ideas,</span></span>
+        <span class="line"><span class="grad">filmed by AI.</span></span>
+      </h1>
+      <p class="hero-sub reveal" style="--d:.5s">Cinematic commercials, product films and motion-graphics edits — built end-to-end with AI, crafted with the discipline of real film.</p>
+      <div class="hero-cta reveal" style="--d:.65s">
+        <a href="#work" class="btn btn-primary">Watch the work</a>
+        <a href="#contact" class="link-arrow">Get in touch <span>›</span></a>
       </div>
     </div>
-  </div>
-  <div class="hero-scroll" aria-hidden="true">
-    <span>Scroll</span>
-    <span class="line"></span>
-  </div>
-</section>
-
-<!-- Marquee: disciplines -->
-<section class="marquee" aria-label="Disciplines">
-  <div class="marquee-track">
-    <span>AI Commercials</span><em>◆</em>
-    <span>Automotive Advertising</span><em>◆</em>
-    <span>Product Films</span><em>◆</em>
-    <span>Brand Films</span><em>◆</em>
-    <span>Creative Direction</span><em>◆</em>
-    <span>AI Video Production</span><em>◆</em>
-    <span>Visual Development</span><em>◆</em>
-    <span>Motion &amp; Post Production</span><em>◆</em>
-    <span>AI Commercials</span><em>◆</em>
-    <span>Automotive Advertising</span><em>◆</em>
-    <span>Product Films</span><em>◆</em>
-    <span>Brand Films</span><em>◆</em>
-    <span>Creative Direction</span><em>◆</em>
-    <span>AI Video Production</span><em>◆</em>
-    <span>Visual Development</span><em>◆</em>
-    <span>Motion &amp; Post Production</span><em>◆</em>
-  </div>
-</section>
-
-<!-- Selected Work -->
-<section class="section selected" id="selected" aria-labelledby="selectedTitle">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="section-index">01</span>
-      <h2 class="section-title" id="selectedTitle">Selected <span class="accent">Work</span></h2>
-      <p class="section-note">A curated shortlist. The full catalogue lives below.</p>
-    </div>
-    <div class="selected-grid" id="selectedGrid"><!-- injected --></div>
-  </div>
-</section>
-
-<!-- All Work -->
-<section class="section work" id="work" aria-labelledby="workTitle">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="section-index">02</span>
-      <h2 class="section-title" id="workTitle">All <span class="accent">Work</span></h2>
-      <p class="section-note" id="workNote">Loading…</p>
-    </div>
-
-    <div class="filters" role="tablist" aria-label="Filter projects">
-      <button class="filter is-active" data-filter="All" role="tab" aria-selected="true">All</button>
-      <button class="filter" data-filter="Automotive" role="tab" aria-selected="false">Automotive</button>
-      <button class="filter" data-filter="Product" role="tab" aria-selected="false">Product</button>
-      <button class="filter" data-filter="Campaign" role="tab" aria-selected="false">Campaign</button>
-      <button class="filter" data-filter="Commercial" role="tab" aria-selected="false">Commercial</button>
-      <button class="filter" data-filter="Brand Film" role="tab" aria-selected="false">Brand Film</button>
-    </div>
-
-    <div class="grid" id="grid"><!-- injected --></div>
-  </div>
-</section>
-
-<!-- About with Portrait -->
-<section class="section about" id="about" aria-labelledby="aboutTitle">
-  <div class="wrap about-grid">
-    <div class="about-portrait reveal">
-      <img src="assets/images/portrait-square.jpg" alt="Abdo Elmasry — A-ELMASRY portrait" loading="lazy" />
-      <span class="portrait-tag">
-        <span class="dot"></span>
-        A-ELMASRY / AI Meets Imagination
-      </span>
-    </div>
-    <div class="about-content reveal">
-      <span class="section-index">03</span>
-      <h2 class="section-title" id="aboutTitle">About <span class="accent">Me</span></h2>
-      <p class="lead">
-        I'm Abdo Elmasry — an AI Visual Creator and AI Advertising Producer.
-        I turn ideas into cinematic AI visuals: commercials, product films, and
-        brand campaigns, built end-to-end with AI and crafted with the discipline
-        of traditional film.
-      </p>
-      <p>
-        Every project moves through the same rigorous production spine — concept,
-        boards, character &amp; product sheets, static frames, motion, sound, and a
-        final grade — so the output feels intentional, not generated.
-      </p>
-      <p>
-        My focus is on giving brands a cinematic identity in a fraction of the
-        time and cost of a traditional shoot — without giving up the taste and
-        pacing that make an ad feel like a film.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- Services -->
-<section class="section services" id="services" aria-labelledby="servicesTitle">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="section-index">04</span>
-      <h2 class="section-title" id="servicesTitle"><span class="accent">Services</span></h2>
-      <p class="section-note">Eight disciplines. One production spine.</p>
-    </div>
-    <ul class="services-list">
-      <li class="service reveal"><span class="s-num">01</span><span class="s-name">AI Commercials</span><span class="s-arrow">→</span></li>
-      <li class="service reveal"><span class="s-num">02</span><span class="s-name">Automotive Advertising</span><span class="s-arrow">→</span></li>
-      <li class="service reveal"><span class="s-num">03</span><span class="s-name">Product Films</span><span class="s-arrow">→</span></li>
-      <li class="service reveal"><span class="s-num">04</span><span class="s-name">Brand Films</span><span class="s-arrow">→</span></li>
-      <li class="service reveal"><span class="s-num">05</span><span class="s-name">Creative Direction</span><span class="s-arrow">→</span></li>
-      <li class="service reveal"><span class="s-num">06</span><span class="s-name">AI Video Production</span><span class="s-arrow">→</span></li>
-      <li class="service reveal"><span class="s-num">07</span><span class="s-name">Visual Development</span><span class="s-arrow">→</span></li>
-      <li class="service reveal"><span class="s-num">08</span><span class="s-name">Motion &amp; Post Production</span><span class="s-arrow">→</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- Creative Process -->
-<section class="section process" id="process" aria-labelledby="processTitle">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="section-index">05</span>
-      <h2 class="section-title" id="processTitle">Creative <span class="accent">Process</span></h2>
-      <p class="section-note">Eleven steps. Same rigor as a traditional production.</p>
-    </div>
-    <ol class="process-list">
-      <li class="step reveal"><span class="p-num">// 01</span><h3>Brief</h3><p>Objectives, audience, tone, deliverables.</p></li>
-      <li class="step reveal"><span class="p-num">// 02</span><h3>Idea / Angle</h3><p>The one thought the film has to carry.</p></li>
-      <li class="step reveal"><span class="p-num">// 03</span><h3>Hook</h3><p>The first three seconds — designed to hold.</p></li>
-      <li class="step reveal"><span class="p-num">// 04</span><h3>Character &amp; Product Sheets</h3><p>Locked references. Consistency across every frame.</p></li>
-      <li class="step reveal"><span class="p-num">// 05</span><h3>Storyboard</h3><p>Scene structure, beats, camera intent.</p></li>
-      <li class="step reveal"><span class="p-num">// 06</span><h3>Static Frames</h3><p>Key stills approved before we spend a second on motion.</p></li>
-      <li class="step reveal"><span class="p-num">// 07</span><h3>Motion</h3><p>Bringing the boards to life with controlled camera language.</p></li>
-      <li class="step reveal"><span class="p-num">// 08</span><h3>Start / End Frames</h3><p>Precise transitions so every cut lands.</p></li>
-      <li class="step reveal"><span class="p-num">// 09</span><h3>Editing</h3><p>Rhythm, pacing, cut length, breathing room.</p></li>
-      <li class="step reveal"><span class="p-num">// 10</span><h3>Sound / VO</h3><p>Score, effects, voice — cinematic mix.</p></li>
-      <li class="step reveal"><span class="p-num">// 11</span><h3>Final QA</h3><p>Frame-by-frame review. Master out.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- Capabilities -->
-<section class="section capabilities" id="capabilities" aria-labelledby="capabilitiesTitle">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="section-index">06</span>
-      <h2 class="section-title" id="capabilitiesTitle"><span class="accent">Capabilities</span></h2>
-    </div>
-    <div class="cap-grid">
-      <div class="cap reveal">
-        <h3>Creative</h3>
-        <p>Concept development · Scriptwriting · Storyboarding · Creative direction · Art direction</p>
-      </div>
-      <div class="cap reveal">
-        <h3>AI Production</h3>
-        <p>Image generation · Video generation · Character &amp; product consistency · Motion &amp; camera control</p>
-      </div>
-      <div class="cap reveal">
-        <h3>Post</h3>
-        <p>Editing · Color · Sound design · VO mixing · Motion graphics · Final master</p>
-      </div>
-      <div class="cap reveal">
-        <h3>Delivery</h3>
-        <p>16:9 · 9:16 · 1:1 · Multi-format masters for TV, cinema, social, and web</p>
+    <div class="hero-stage" id="heroStage">
+      <div class="hero-frame" id="heroFrame">
+        <img src="assets/images/hero-banner.jpg" alt="A-ELMASRY AI cinematic work" fetchpriority="high">
+        <button class="hero-play" data-play="1gu6Z3XtDd8AOV1cvUq8wNFDG_Po4YX7V" data-title="A Falcon &amp; a Car" aria-label="Play showreel">
+          <span class="pbtn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span>Play film</span>
+        </button>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Contact -->
-<section class="section contact" id="contact" aria-labelledby="contactTitle">
-  <div class="wrap contact-inner reveal">
-    <span class="section-index">07</span>
-    <h2 class="section-title big" id="contactTitle">Let's build<br/><span class="thin">something</span> <span class="accent">cinematic.</span></h2>
-    <a href="https://bio.site/a.elmasry" target="_blank" rel="noopener" class="btn btn-primary btn-lg btn-corners">
-      Open Portfolio &amp; Contact <span aria-hidden="true">→</span>
-    </a>
-
-    <div class="contact-direct">
-      <a href="https://wa.me/201027376707" target="_blank" rel="noopener">+20 102 737 6707</a>
-      <span aria-hidden="true">·</span>
-      <a href="mailto:abdooelmasry4@gmail.com">abdooelmasry4@gmail.com</a>
+  <!-- ===== Marquee ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>AI Commercials</span><span>Automotive</span><span>Product Films</span><span>Brand Films</span><span>Motion Graphics</span><span>Arabic Kinetic Type</span><span>Creative Direction</span><span>Sound Design</span>
+      <span>AI Commercials</span><span>Automotive</span><span>Product Films</span><span>Brand Films</span><span>Motion Graphics</span><span>Arabic Kinetic Type</span><span>Creative Direction</span><span>Sound Design</span>
     </div>
   </div>
-</section>
 
-<!-- Footer -->
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div class="foot-left">
-      <span class="brand-mark">AE</span>
-      <span>A-ELMASRY</span>
+  <!-- ===== Stats ===== -->
+  <section class="stats wrap">
+    <div class="stat reveal"><b data-count="60">0</b><span>+</span><p>Films &amp; reels delivered</p></div>
+    <div class="stat reveal" style="--d:.1s"><b data-count="100">0</b><span>%</span><p>AI-produced pipeline</p></div>
+    <div class="stat reveal" style="--d:.2s"><b data-count="6">0</b><span>+</span><p>MENA markets reached</p></div>
+    <div class="stat reveal" style="--d:.3s"><b data-count="11">0</b><p>Step production process</p></div>
+  </section>
+
+  <!-- ===== Featured ===== -->
+  <section class="section" id="work">
+    <div class="wrap head">
+      <p class="eyebrow reveal">Selected work</p>
+      <h2 class="h2 reveal">Films that feel shot.<br><span class="mute">Not generated.</span></h2>
     </div>
-    <div class="foot-mid">
-      <span id="footYear"></span> © All rights reserved.
+    <div class="rail-wrap">
+      <div class="rail" id="featured"></div>
+      <div class="rail-ctrl wrap">
+        <button class="circ" data-rail="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="circ" data-rail="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
     </div>
-    <div class="foot-right">
-      <a href="https://bio.site/a.elmasry" target="_blank" rel="noopener">bio.site/a.elmasry ↗</a>
+  </section>
+
+  <!-- ===== Motion Editing (Ahmed) ===== -->
+  <section class="section editing" id="editing">
+    <div class="edit-bg" aria-hidden="true"></div>
+    <div class="wrap head center">
+      <p class="eyebrow reveal">New · Motion Editing</p>
+      <h2 class="h2 reveal">Built to stop<br><span class="grad-y">the scroll.</span></h2>
+      <p class="lead reveal" id="editNote"></p>
+      <div class="client-chip reveal"><i></i><span id="editClient"></span></div>
     </div>
-  </div>
+    <div class="reels-wrap">
+      <div class="reels" id="reels"></div>
+    </div>
+    <div class="wrap edit-feats">
+      <div class="feat reveal"><b>Kinetic Arabic captions</b><p>Every key line animated, synced word-for-word to the voice.</p></div>
+      <div class="feat reveal" style="--d:.1s"><b>Motion graphics &amp; charts</b><p>Complex trading ideas turned into clear, visual stories.</p></div>
+      <div class="feat reveal" style="--d:.2s"><b>Clean sound design</b><p>SFX that punch — always sitting under the voice, never over it.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== Statement (scroll-lit words) ===== -->
+  <section class="statement wrap" id="statement">
+    <p class="lit" id="litText">Every project moves through the same production spine — concept, boards, character sheets, key frames, motion, sound and a final grade — so the result feels intentional, not generated.</p>
+  </section>
+
+  <!-- ===== All work ===== -->
+  <section class="section" id="all">
+    <div class="wrap head row">
+      <div>
+        <p class="eyebrow reveal">The full catalogue</p>
+        <h2 class="h2 reveal">All work.</h2>
+      </div>
+      <div class="filters reveal" id="filters" role="tablist"></div>
+    </div>
+    <div class="wrap grid" id="grid"></div>
+    <div class="wrap center"><button class="btn btn-ghost" id="more">Show more</button></div>
+  </section>
+
+  <!-- ===== Services (bento) ===== -->
+  <section class="section" id="services">
+    <div class="wrap head">
+      <p class="eyebrow reveal">Services</p>
+      <h2 class="h2 reveal">One studio.<br><span class="mute">Every discipline.</span></h2>
+    </div>
+    <div class="wrap bento">
+      <article class="tile t-big reveal">
+        <span class="t-num">01</span>
+        <h3>AI Commercials</h3>
+        <p>TV-grade spots for brands across MENA — from script to final master.</p>
+        <div class="t-art art-1" aria-hidden="true"></div>
+      </article>
+      <article class="tile reveal" style="--d:.08s"><span class="t-num">02</span><h3>Automotive</h3><p>Speed, steel and light — cars and oils that feel premium.</p></article>
+      <article class="tile reveal" style="--d:.16s"><span class="t-num">03</span><h3>Product Films</h3><p>Hero shots that make a product the star.</p></article>
+      <article class="tile t-wide reveal">
+        <span class="t-num">04</span>
+        <h3>Motion Graphics Editing</h3>
+        <p>Short-form reels with kinetic Arabic type, animated charts and tight sound design.</p>
+        <div class="t-art art-2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </article>
+      <article class="tile reveal" style="--d:.08s"><span class="t-num">05</span><h3>Brand Films</h3><p>Stories that give a brand a cinematic identity.</p></article>
+      <article class="tile reveal" style="--d:.16s"><span class="t-num">06</span><h3>Creative Direction</h3><p>Idea, hook and visual language — locked before production.</p></article>
+    </div>
+  </section>
+
+  <!-- ===== Process ===== -->
+  <section class="section process" id="process">
+    <div class="wrap pro">
+      <div class="pro-side">
+        <p class="eyebrow reveal">Creative process</p>
+        <h2 class="h2 reveal">Eleven steps.<br><span class="mute">Zero shortcuts.</span></h2>
+        <p class="lead reveal">The same rigor as a traditional production — just faster, and at a fraction of the cost.</p>
+      </div>
+      <ol class="steps" id="steps">
+        <li><b>01</b><div><h4>Brief</h4><p>Objectives, audience, tone, deliverables.</p></div></li>
+        <li><b>02</b><div><h4>Idea / Angle</h4><p>The one thought the film has to carry.</p></div></li>
+        <li><b>03</b><div><h4>Hook</h4><p>The first three seconds — designed to hold.</p></div></li>
+        <li><b>04</b><div><h4>Character &amp; Product Sheets</h4><p>Locked references for consistency across every frame.</p></div></li>
+        <li><b>05</b><div><h4>Storyboard</h4><p>Scene structure, beats and camera intent.</p></div></li>
+        <li><b>06</b><div><h4>Static Frames</h4><p>Key stills approved before any motion.</p></div></li>
+        <li><b>07</b><div><h4>Motion</h4><p>Boards brought to life with controlled camera language.</p></div></li>
+        <li><b>08</b><div><h4>Start / End Frames</h4><p>Precise transitions so every cut lands.</p></div></li>
+        <li><b>09</b><div><h4>Editing</h4><p>Rhythm, pacing and breathing room.</p></div></li>
+        <li><b>10</b><div><h4>Sound / VO</h4><p>Effects and voice in a clean cinematic mix.</p></div></li>
+        <li><b>11</b><div><h4>Final QA</h4><p>Frame-by-frame review. Master out.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section class="section about wrap" id="about">
+    <div class="about-img reveal">
+      <img src="assets/images/portrait-square.jpg" alt="Abdo Elmasry" loading="lazy">
+      <span class="badge">A-ELMASRY · AI meets imagination</span>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow reveal">About</p>
+      <h2 class="h2 reveal">Hi, I'm Abdo.</h2>
+      <p class="lead reveal">An AI Visual Creator and Advertising Producer from Egypt. I've worked with AI since the very start of the wave — turning ideas into cinematic commercials, product films, brand campaigns and scroll-stopping reels.</p>
+      <p class="lead mute reveal">My focus: give brands a cinematic identity in a fraction of the time and cost of a traditional shoot — without losing the taste and pacing that make an ad feel like a film.</p>
+      <div class="caps reveal">
+        <span>Concept &amp; Script</span><span>Storyboarding</span><span>Image &amp; Video Gen</span><span>Character Consistency</span><span>Editing &amp; Color</span><span>Motion Graphics</span><span>Sound Design</span><span>16:9 · 9:16 · 1:1</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section class="contact" id="contact">
+    <div class="contact-glow" aria-hidden="true"></div>
+    <div class="wrap center">
+      <p class="eyebrow reveal">Contact</p>
+      <h2 class="mega reveal">Let's build<br><span class="grad">something cinematic.</span></h2>
+      <div class="contact-cta reveal">
+        <a class="btn btn-primary btn-lg" href="https://wa.me/201027376707" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+          WhatsApp me
+        </a>
+        <a class="btn btn-ghost btn-lg" href="mailto:abdooelmasry4@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20A-ELMASRY">abdooelmasry4@gmail.com</a>
+      </div>
+      <p class="contact-small reveal">+20 102 737 6707 · <a href="https://bio.site/a.elmasry" target="_blank" rel="noopener">bio.site/a.elmasry ↗</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <span><b>AE</b> A-ELMASRY</span>
+  <span>© <span id="yr"></span> Abdo Elmasry. All rights reserved.</span>
+  <a href="#top">Back to top ↑</a>
 </footer>
 
-<!-- Floating Contact -->
-<div class="fab" aria-label="Quick contact">
-  <a class="fab-btn fab-wa"
-     href="https://wa.me/201027376707"
-     target="_blank" rel="noopener"
-     aria-label="Chat on WhatsApp"
-     data-tip="WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-      <path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/>
-      <path d="M12.04 2C6.6 2 2.18 6.42 2.18 11.86c0 1.74.46 3.44 1.32 4.94L2 22l5.35-1.4a9.8 9.8 0 0 0 4.69 1.19h.01c5.43 0 9.85-4.42 9.85-9.86 0-2.63-1.02-5.11-2.88-6.97A9.79 9.79 0 0 0 12.04 2zm0 17.98h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.1.81.83-3.02-.2-.31a8.14 8.14 0 0 1-1.25-4.35c0-4.52 3.68-8.2 8.2-8.2 2.19 0 4.25.86 5.8 2.41a8.15 8.15 0 0 1 2.4 5.8c0 4.52-3.68 8.19-8.2 8.19z"/>
-    </svg>
-  </a>
-
-  <a class="fab-btn fab-mail"
-     href="mailto:abdooelmasry4@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20A-ELMASRY"
-     aria-label="Send an email"
-     data-tip="Email">
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
-      <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
-      <path d="M3 6l9 6.5L21 6"/>
-    </svg>
-  </a>
-</div>
-
-<!-- Modal -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-  <div class="modal-veil" data-close></div>
-  <div class="modal-panel" role="document">
-    <button class="modal-close" data-close aria-label="Close">
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
-    </button>
-
-    <div class="modal-topbar">
-      <span class="modal-counter" id="modalCounter">00 / 00</span>
-      <span class="modal-cat" id="modalCat">—</span>
-    </div>
-
-    <div class="modal-player">
-      <iframe id="modalIframe" src="" title="Project video" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-    </div>
-
-    <div class="modal-body">
-      <div class="modal-headrow">
-        <h3 class="modal-title" id="modalTitle">—</h3>
-        <div class="modal-switch" id="modalSwitch" hidden></div>
-      </div>
-      <p class="modal-sub" id="modalSub">—</p>
-      <p class="modal-desc" id="modalDesc">—</p>
-      <p class="modal-role"><span>Role</span><em id="modalRole">—</em></p>
-
-      <div class="modal-nav">
-        <button class="mnav mnav-prev" id="mPrev" aria-label="Previous project">
-          <span aria-hidden="true">←</span> Prev
-        </button>
-        <button class="mnav mnav-next" id="mNext" aria-label="Next project">
-          Next <span aria-hidden="true">→</span>
-        </button>
+<!-- ===== Video modal ===== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="m-back" data-close></div>
+  <div class="m-box">
+    <div class="m-top">
+      <div><p class="m-cat" id="mCat"></p><h3 id="mTitle"></h3></div>
+      <div class="m-actions">
+        <div class="m-switch" id="mSwitch"></div>
+        <button class="circ" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
     </div>
+    <div class="m-media" id="mMedia"></div>
+    <p class="m-desc" id="mDesc"></p>
   </div>
 </div>
 
-<!-- Scripts -->
 <script src="data/projects.js"></script>
+<script src="data/edits.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
