@@ -16,46 +16,56 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="ready">
+<body class="ready" data-title-ar="مونتاج الموشن — المصري">
 <div class="scroll-progress" aria-hidden="true"><i id="progress"></i></div>
 <header class="nav" id="nav">
   <div class="nav-in">
     <a href="index.html" class="logo" aria-label="A-ELMASRY home"><b>AE</b><span>A-ELMASRY</span></a>
     <nav class="nav-links" id="navLinks">
-      <a href="index.html#work">Work</a>
-      <a href="editing.html">Motion Editing</a>
-      <a href="index.html#services">Services</a>
-      <a href="index.html#process">Process</a>
-      <a href="index.html#about">About</a>
+      <a href="index.html#work" data-ar="الأعمال">Work</a>
+      <a href="editing.html" data-ar="مونتاج الموشن">Motion Editing</a>
+      <a href="index.html#services" data-ar="الخدمات">Services</a>
+      <a href="index.html#process" data-ar="طريقة الشغل">Process</a>
+      <a href="index.html#about" data-ar="عنّي">About</a>
     </nav>
-    <a href="index.html#contact" class="btn btn-sm btn-primary nav-cta">Start a project</a>
+    <a href="index.html#contact" class="btn btn-sm btn-primary nav-cta" data-ar="ابدأ مشروعك">Start a project</a>
+    <button class="lang" id="langBtn" data-lang-toggle aria-label="Switch language">ع</button>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
 
 <div class="mmenu" id="mmenu">
-  <a href="index.html#work">Work</a>
-  <a href="editing.html">Motion Editing</a>
-  <a href="index.html#services">Services</a>
-  <a href="index.html#process">Process</a>
-  <a href="index.html#about">About</a>
-  <a href="index.html#contact">Contact</a>
+  <a href="index.html#work" data-ar="الأعمال">Work</a>
+  <a href="editing.html" data-ar="مونتاج الموشن">Motion Editing</a>
+  <a href="index.html#services" data-ar="الخدمات">Services</a>
+  <a href="index.html#process" data-ar="طريقة الشغل">Process</a>
+  <a href="index.html#about" data-ar="عنّي">About</a>
+  <a href="index.html#contact" data-ar="تواصل">Contact</a>
+  <button class="lang lang-m" data-lang-toggle>العربية / English</button>
 </div>
 
 <main id="top">
   <section class="section editing page-hero" id="editing">
     <div class="edit-bg" aria-hidden="true"></div>
     <div class="wrap head center">
-      <p class="eyebrow reveal">Motion Editing</p>
-      <h2 class="h2 reveal">Built to stop<br><span class="grad-y">the scroll.</span></h2>
+      <p class="eyebrow reveal" data-ar="مونتاج الموشن">Motion Editing</p>
+      <h2 class="h2 reveal" data-ar="فيديوهات بتوقّف<br><span class=&quot;grad-y&quot;>اللي بيقلّب.</span>">Built to stop<br><span class="grad-y">the scroll.</span></h2>
       <p class="lead reveal" id="editNote"></p>
       <div class="client-chip reveal"><i></i><span id="editClient"></span></div>
     </div>
     <div class="wrap vgrid" id="reels"></div>
-    <div class="wrap edit-feats">
-      <div class="feat reveal"><b>Kinetic Arabic captions</b><p>Every key line animated, synced word-for-word to the voice.</p></div>
-      <div class="feat reveal" style="--d:.1s"><b>Motion graphics &amp; charts</b><p>Complex trading ideas turned into clear, visual stories.</p></div>
-      <div class="feat reveal" style="--d:.2s"><b>Clean sound design</b><p>SFX that punch — always sitting under the voice, never over it.</p></div>
+    <div class="wrap how">
+      <div class="how-head">
+        <p class="eyebrow reveal" data-ar="ببساطة">In plain words</p>
+        <h3 class="h3 reveal" data-ar="الفيديوهات دي اتعملت إزاي؟">How are these videos made?</h3>
+        <p class="lead reveal" data-ar="أغلب الفيديوهات دي <b>محدش صوّرها بكاميرا</b>. أحمد مش محتاج يقعد قدام كاميرا ولا يأجّر استوديو — بنعمل له <b>&quot;أفاتار&quot;</b>: نسخة رقمية منه بالذكاء الاصطناعي، بشكله وصوته وحركته، وبتقول أي كلام بنكتبه. وباقي الفيديوهات أنيميشن ومشاهد سينمائية متولّدة بالكامل بالذكاء الاصطناعي.">Most of these videos were <b>never filmed on a camera</b>. Ahmed doesn't sit in front of a lens or rent a studio — we use his <b>avatar</b>: an AI digital twin with his face, voice and gestures that says any script we write. The rest are animations and cinematic scenes generated entirely with AI.</p>
+      </div>
+      <ol class="how-steps">
+        <li class="reveal"><span>1</span><b data-ar="الفكرة والسكريبت">Idea &amp; script</b><p data-ar="بنختار موضوع الفيديو ونكتب الكلام بلغة بسيطة، وأول 3 ثواني معمولين علشان يشدّوا اللي بيقلّب.">We pick the topic and write it in simple words — the first 3 seconds are built to stop the scroll.</p></li>
+        <li class="reveal" style="--d:.08s"><span>2</span><b data-ar="الأفاتار أو المشاهد">Avatar or scenes</b><p data-ar="الأفاتار بيقول الكلام بصوت وشكل أحمد، أو بنولّد مشاهد وشخصيات كرتون بالذكاء الاصطناعي — من غير تصوير خالص.">The avatar speaks in Ahmed's look and voice, or we generate scenes and cartoon characters with AI — zero filming.</p></li>
+        <li class="reveal" style="--d:.16s"><span>3</span><b data-ar="المونتاج والموشن">Editing &amp; motion</b><p data-ar="هنا السحر: كلام بيظهر متحرك مع كل جملة، شارتات وأرقام ورسومات بتشرح الفكرة، ومؤثرات صوت دايمًا أوطى من صوت المتكلم.">The magic: animated words on every line, charts, numbers and graphics that explain the idea, and sound effects that always sit under the voice.</p></li>
+        <li class="reveal" style="--d:.24s"><span>4</span><b data-ar="جاهز للنشر">Ready to post</b><p data-ar="ريل طولي جاهز لتيك توك وإنستجرام وفيسبوك — بسرعة وبتكلفة أقل بكتير من التصوير العادي.">A vertical reel ready for TikTok, Instagram and Facebook — fast, and far cheaper than a traditional shoot.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -63,12 +73,12 @@
   <section class="contact" id="contact">
     <div class="contact-glow" aria-hidden="true"></div>
     <div class="wrap center">
-      <p class="eyebrow reveal">Contact</p>
-      <h2 class="mega reveal">Let's build<br><span class="grad">something cinematic.</span></h2>
+      <p class="eyebrow reveal" data-ar="تواصل">Contact</p>
+      <h2 class="mega reveal" data-ar="يلا نعمل<br><span class=&quot;grad&quot;>حاجة سينمائية.</span>">Let's build<br><span class="grad">something cinematic.</span></h2>
       <div class="contact-cta reveal">
         <a class="btn btn-primary btn-lg" href="https://wa.me/201027376707" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" class="ico"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-          WhatsApp me
+          <span data-ar="كلّمني واتساب">WhatsApp me</span>
         </a>
         <a class="btn btn-ghost btn-lg" href="mailto:abdooelmasry4@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20A-ELMASRY">abdooelmasry4@gmail.com</a>
       </div>
@@ -80,7 +90,7 @@
 <footer class="foot wrap">
   <span><b>AE</b> A-ELMASRY</span>
   <span>© <span id="yr"></span> Abdo Elmasry. All rights reserved.</span>
-  <a href="#top">Back to top ↑</a>
+  <a href="index.html" data-ar="→ الرئيسية">← Back to home</a>
 </footer>
 
 <!-- ===== Video modal ===== -->
@@ -100,33 +110,71 @@
 </div>
 
 <script src="data/projects.js"></script>
+<script src="data/projects-ar.js"></script>
 <script>
 /* =========================================================================
    edits.js — قسم مونتاج الموشن جرافيك (أحمد بن علي)
-   لإضافة فيديو جديد: انسخ سطر وغيّر driveId والعنوان.
+   لإضافة فيديو جديد: انسخ عنصر وغيّر driveId والعناوين والوصف.
    driveId = الجزء اللي بعد /d/ في رابط الفيديو على الدرايف
+   thumb   = صورة الغلاف في assets/thumbnails (لو مش موجودة بياخد صورة من الدرايف)
    ========================================================================= */
 
 window.EDITS_CLIENT = {
   name: "Ahmed Ben Ali",
   nameAr: "أحمد بن علي",
-  note: "Trading education reels — Arabic motion graphics, kinetic captions & sound design."
+  note: "Trading education reels — avatar videos, AI animation and Arabic motion graphics.",
+  noteAr: "ريلز تعليم تداول — فيديوهات أفاتار، أنيميشن بالذكاء الاصطناعي، وموشن جرافيك عربي."
 };
 
 window.EDITS = [
-  { title: "The Lobster",          titleAr: "الاستاكوزا",          driveId: "1Yeyb_VcpHsdczU3eLyizX_C893VnWHuV" },
-  { title: "The Snake",            titleAr: "التعبان — سينماتك",   driveId: "1t4U9k0zoLuEtu_BekhBhua-OljCpTArC" },
-  { title: "Financial Leverage",   titleAr: "الرافعة المالية",      driveId: "1Ql942SxQQJviCfmOFhjv-UwUhj5rkJMk" },
-  { title: "The Trade",            titleAr: "الصفقة",               driveId: "1UE1AaxMRZwMigMhKteE5PYiQxyQb3bWS" },
-  { title: "Same Trade, Two Results", titleAr: "نفس الصفقة",        driveId: "1M9ee5EXb6KErAI1JOuYV06XCTaveUd_Z" },
-  { title: "The Bag",              titleAr: "الشنطة",               driveId: "1-mvSCFLphiS5CcEwbBBUAtXlIvi-_Uh8" },
-  { title: "Stay or Leave",        titleAr: "تكمل ولا تخرج؟",       driveId: "1aUPbFqFXlNjKsVoNfjx8acFSDHErQ9vP" },
-  { title: "The Shortcut",         titleAr: "الطريق المختصر",       driveId: "13wYi7DXZYq-7n9NHuvfE2feBtg7m-0u6" },
-  { title: "Your Comments",        titleAr: "كومنتاتكم",            driveId: "1mGjHqCbXX7InJm8EyYmUto5A23DCF_Rn" },
-  { title: "Episode 01",           titleAr: "الحلقة 1",             driveId: "1877aqgEr8uBWCVs0nguj0dDcUexk2UCa" },
-  { title: "Animated Explainer",   titleAr: "أنيميشن",              driveId: "1pyQeW4jZ05njPE-lqQUlpvXjGHtqO9Su" },
-  { title: "Episode 09",           titleAr: "الحلقة 9",             driveId: "142fDQMxn8vi5QLcgHTJttPCwZHM_N3B0" },
-  { title: "Ahmed — Reel 02",      titleAr: "ريل 2",                driveId: "1Sbpbi2TYd_zqtkhQJDGuVOnYaVHgUMHz" }
+  { titleAr: "الاستاكوزا", title: "The Lobster", tagAr: "أنيميشن ورق", tag: "Paper animation",
+    driveId: "1Yeyb_VcpHsdczU3eLyizX_C893VnWHuV", thumb: "assets/thumbnails/ahmed-0.jpg",
+    descAr: "قصة بتتحكي كأنها مرسومة ومتقصوصة من ورق قديم. كل الرسومات والحركة اتعملت بالذكاء الاصطناعي، وبعدين في المونتاج ركّبنا الكلام اللي بيظهر مع الصوت والمؤثرات علشان الفكرة توصل بسرعة.",
+    desc: "A story told as if it were cut from old paper. Every drawing and movement was generated with AI; in the edit we added on-screen words synced to the voice, plus sound effects." },
+  { titleAr: "التعبان", title: "The Snake", tagAr: "سينما بالذكاء الاصطناعي", tag: "AI cinematic",
+    driveId: "1t4U9k0zoLuEtu_BekhBhua-OljCpTArC", thumb: "assets/thumbnails/ahmed-1.jpg",
+    descAr: "فيديو بشكل فيلم سينما: مشاهد واقعية جدًا لتعبان ومتداول قدام الشاشة — ومفيش ولا مشهد اتصور بكاميرا. كله اتولّد بالذكاء الاصطناعي، واحنا رتبناه في قصة ليها بداية ونهاية.",
+    desc: "A film-like piece: realistic scenes of a snake and a trader at his screens — none of it shot on a camera. All AI-generated, then cut into a story with a clear beginning and end." },
+  { titleAr: "الرافعة المالية", title: "Financial Leverage", tagAr: "موشن جرافيك", tag: "Motion graphics",
+    driveId: "1Ql942SxQQJviCfmOFhjv-UwUhj5rkJMk", thumb: "assets/thumbnails/ahmed-2.jpg",
+    descAr: "فكرة صعبة زي \"الرافعة المالية\" اتشرحت بأشكال ورسومات بسيطة بتتحرك على الشاشة — ميزان، أرقام، أسهم — علشان أي حد يفهمها حتى لو أول مرة يسمع عن التداول.",
+    desc: "A hard idea like financial leverage explained with simple moving shapes — a scale, numbers, arrows — so anyone gets it, even on day one." },
+  { titleAr: "الصفقة", title: "The Trade", tagAr: "موشن جرافيك", tag: "Motion graphics",
+    driveId: "1UE1AaxMRZwMigMhKteE5PYiQxyQb3bWS", thumb: "assets/thumbnails/ahmed-3.jpg",
+    descAr: "شارت تداول حقيقي اتحول لفيديو متحرك: بنوري خطوة بخطوة إمتى تدخل الصفقة وإمتى تخرج، والكلام المهم بيظهر ملوّن على الشاشة في نفس لحظة ما بيتقال.",
+    desc: "A real trading chart turned into motion: step by step, when to enter and when to exit, with key words popping on screen the moment they're spoken." },
+  { titleAr: "نفس الصفقة.. ربح مختلف", title: "Same Trade, Different Profit", tagAr: "موشن جرافيك", tag: "Motion graphics",
+    driveId: "1M9ee5EXb6KErAI1JOuYV06XCTaveUd_Z", thumb: "assets/thumbnails/ahmed-4.jpg",
+    descAr: "مقارنة بكروت وأرقام بتتحرك: إزاي نفس الصفقة بالظبط ممكن تجيبلك فلوس أكتر حسب الشركة اللي بتتعامل معاها. الأرقام بتتعد قدامك علشان الفرق يبان بعينك.",
+    desc: "A comparison built from animated cards and counters: how the exact same trade can earn more depending on the broker — the numbers count up so you see the gap." },
+  { titleAr: "الشنطة", title: "The Bag", tagAr: "أنيميشن ورق", tag: "Paper animation",
+    driveId: "1-mvSCFLphiS5CcEwbBBUAtXlIvi-_Uh8", thumb: "assets/thumbnails/ahmed-5.jpg",
+    descAr: "حكاية قصيرة بستايل الكتاب والورق القديم، كل صفحة بتقلب على مشهد جديد. الهدف إن الدرس يتحفظ كقصة مش كمعلومة جافة.",
+    desc: "A short tale in an old-book, paper style — every page turns to a new scene, so the lesson sticks as a story, not a dry fact." },
+  { titleAr: "تكمّل ولا تخرج؟", title: "Stay or Leave?", tagAr: "كرتون 2D", tag: "2D cartoon",
+    driveId: "1aUPbFqFXlNjKsVoNfjx8acFSDHErQ9vP", thumb: "assets/thumbnails/ahmed-6.jpg",
+    descAr: "شخصيات كرتون بتعيش الموقف قدامك: اتنين بيبدأوا بنفس الفلوس، وكل واحد بياخد قرار مختلف — وبتشوف النتيجة بنفسك. أسهل طريقة توصل بيها فكرة من غير ما تحس إنك بتذاكر.",
+    desc: "Cartoon characters act it out: two people start with the same money, make different choices — and you watch the result. The easiest way to land an idea without it feeling like a lesson." },
+  { titleAr: "الطريق المختصر", title: "The Shortcut", tagAr: "أنيميشن", tag: "Animation",
+    driveId: "13wYi7DXZYq-7n9NHuvfE2feBtg7m-0u6", thumb: "assets/thumbnails/ahmed-7.jpg",
+    descAr: "رسوم بسيطة لشخصيات بتطلع سلم النجاح، وواحد بيحاول ياخد طريق مختصر فيقع. 20 ثانية بس، بس الرسالة واضحة من غير ولا كلمة شرح زيادة.",
+    desc: "Simple stick figures climbing the ladder of success — one tries a shortcut and falls. Only 20 seconds, yet the message is crystal clear." },
+  { titleAr: "ردود على كومنتاتكم", title: "Answering Your Comments", tagAr: "أفاتار + موشن", tag: "Avatar + motion",
+    driveId: "1mGjHqCbXX7InJm8EyYmUto5A23DCF_Rn", thumb: "assets/thumbnails/ahmed-8.jpg",
+    descAr: "أحمد بيرد على أسئلة المتابعين — بس من غير تصوير! ده \"أفاتار\": نسخة رقمية من أحمد بشكله وصوته معمولة بالذكاء الاصطناعي. احنا ضفنا عليه شاشات وأيقونات وكلام متحرك بيوضّح كل إجابة.",
+    desc: "Ahmed answers followers' questions — with no filming. It's an avatar: an AI digital twin with his face and voice. We layered in screens, icons and animated words that explain each answer." },
+  { titleAr: "الحلقة الأولى", title: "Episode 01", tagAr: "أفاتار + موشن", tag: "Avatar + motion",
+    driveId: "1877aqgEr8uBWCVs0nguj0dDcUexk2UCa", thumb: "assets/thumbnails/ahmed-9.jpg",
+    descAr: "أفاتار أحمد بيتكلم، وبين كل جملة والتانية بتدخل شارتات وأرقام وكلمات ملوّنة تشد العين. ده بيخلّي الناس تكمّل الفيديو للآخر بدل ما تقلب.",
+    desc: "Ahmed's avatar speaks while charts, numbers and colour-coded words cut in between lines — keeping viewers watching to the end instead of scrolling." },
+  { titleAr: "إدارة رأس المال", title: "Money Management", tagAr: "نصوص متحركة", tag: "Kinetic type",
+    driveId: "142fDQMxn8vi5QLcgHTJttPCwZHM_N3B0", thumb: "assets/thumbnails/ahmed-11.jpg",
+    descAr: "فيديو قايم على الكلام نفسه: كل كلمة مهمة بتنزل على الشاشة بحركة وإضاءة، بنفس إيقاع الصوت. ستايل بيخلّي حتى الكلام الطويل ممتع وسهل المتابعة.",
+    desc: "Built on the words themselves: every key word lands on screen with motion and light, on the rhythm of the voice — making even long talk easy to follow." },
+  { titleAr: "المتداول ولا المقامر؟", title: "Trader or Gambler?", tagAr: "موشن جرافيك", tag: "Motion graphics",
+    driveId: "1Sbpbi2TYd_zqtkhQJDGuVOnYaVHgUMHz", thumb: "assets/thumbnails/ahmed-12.jpg",
+    descAr: "مقارنة بين المتداول الصح واللي بيلعبها قمار — بكروت وأرقام وأيقونات بتتحرك بأسلوب الألعاب، علشان الفرق يبان في ثواني.",
+    desc: "The real trader versus the gambler — told with game-style animated cards, numbers and icons, so the difference is clear in seconds." }
 ];
 </script>
 <script src="script.js"></script>

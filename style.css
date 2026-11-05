@@ -301,9 +301,55 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-lin
 .vcard .thumb{aspect-ratio:9/16;border-radius:22px}
 .vcard:hover .thumb{box-shadow:0 30px 60px -24px rgba(255,214,10,.4)}
 .vcard .pbtn{background:var(--yellow)}
-.vcard h3.ar-t{font-family:var(--ar);font-weight:900;font-size:21px;direction:rtl;text-align:right}
-.vcard p{text-align:right}
 #moreEdits{margin-top:44px}
 .page-hero{padding-top:clamp(130px,16vw,180px)}
 @media (max-width:1000px){.vgrid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:640px){.vgrid{grid-template-columns:repeat(2,1fr);gap:14px}.vcard h3.ar-t{font-size:17px}.vcard .thumb{border-radius:16px}}
+@media (max-width:640px){.vgrid{grid-template-columns:repeat(2,1fr);gap:14px}.vcard .thumb{border-radius:16px}}
+
+/* ---------- Lang toggle ---------- */
+.lang{width:38px;height:34px;border-radius:10px;border:1px solid var(--line-2);font-weight:800;font-size:15px;font-family:var(--ar);transition:.3s;flex:none}
+.lang:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.nav-cta+.lang{margin-inline-start:-14px}
+.lang-m{width:auto;height:auto;margin-top:24px;padding:14px;font-size:18px;border-radius:14px}
+@media (min-width:1001px){.lang-m{display:none}}
+@media (max-width:1000px){.nav-in>.lang{margin-inline-start:auto}.nav-in>.lang+.burger{margin-left:0}}
+
+/* ---------- Editing cards with description ---------- */
+.vcard p{text-align:start;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55;margin-top:6px;color:var(--dim)}
+.vcard h3{font-size:20px;margin-top:12px}
+.v-tag{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;color:var(--yellow);border:1px solid rgba(255,214,10,.35);padding:3px 10px;border-radius:99px}
+
+/* ---------- How it's made ---------- */
+.how{margin-top:clamp(70px,9vw,110px);display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,5vw,70px);align-items:start}
+.h3{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
+.how .lead b{color:#fff}
+.how-steps{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.how-steps li{padding:26px;border-radius:22px;background:var(--card);border:1px solid var(--line);transition:transform .5s var(--ease),border-color .4s}
+.how-steps li:hover{transform:translateY(-6px);border-color:rgba(255,214,10,.5)}
+.how-steps span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--yellow);color:#000;font-weight:900;margin-bottom:18px}
+.how-steps b{font-size:20px;display:block;letter-spacing:-.02em}
+.how-steps p{color:var(--dim);margin-top:6px;font-size:15px}
+@media (max-width:1000px){.how{grid-template-columns:1fr}}
+@media (max-width:640px){.how-steps{grid-template-columns:1fr}.vcard h3{font-size:16px}.vcard p{font-size:13px}}
+
+/* ---------- RTL / Arabic ---------- */
+html[lang=ar] body{font-family:var(--ar)}
+html[lang=ar] .h2,html[lang=ar] .hero-title,html[lang=ar] .mega,html[lang=ar] .lit,html[lang=ar] .h3,html[lang=ar] h3,html[lang=ar] h4,html[lang=ar] .stat b,html[lang=ar] .marquee span{letter-spacing:0}
+html[lang=ar] .hero-title{font-size:clamp(46px,9vw,124px);line-height:1.15}
+html[lang=ar] .h2{line-height:1.2}
+html[lang=ar] .mega{line-height:1.2;font-size:clamp(42px,8vw,110px)}
+html[lang=ar] .lit{line-height:1.45}
+html[lang=ar] .lead,html[lang=ar] .hero-sub{line-height:1.75}
+html[lang=ar] .logo{letter-spacing:.1em}
+html[dir=rtl] .marquee-track{direction:ltr}
+html[dir=rtl] .nav-links{margin-left:0;margin-right:auto}
+html[dir=rtl] .burger{margin-left:0}
+html[dir=rtl] .steps{padding-left:0;padding-right:4px}
+html[dir=rtl] .steps::before,html[dir=rtl] .steps::after{left:auto;right:23px}
+html[dir=rtl] .rail-ctrl svg,html[dir=rtl] .link-arrow span{transform:scaleX(-1)}
+html[dir=rtl] .link-arrow:hover span{transform:scaleX(-1) translateX(4px)}
+html[dir=rtl] .badge{left:auto;right:18px}
+html[dir=rtl] .card .pbtn{inset:auto 14px 14px auto}
+html[dir=rtl] .hero-play{padding:8px 8px 8px 22px}
+html[dir=rtl] .pbtn svg{transform:scaleX(1)}
+html[dir=rtl] .feat b::before,html[dir=rtl] .how-steps span{margin-inline-start:0}
