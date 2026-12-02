@@ -140,7 +140,7 @@ customers:[{id:1,name:'الحاج محمود البقال',phone:'01000000000',a
 suppliers:[{id:1,name:'شركة السكر والصناعات التكاملية',phone:''}],
 sales:[],returns:[],purchases:[],expenses:[],cpay:[],spay:[],debts:[]});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
-const norm=()=>{['customers','suppliers','sales','returns','purchases','expenses','cpay','spay','debts','cashm'].forEach(k=>S[k]=S[k]||[])};norm();
+const norm=()=>{['customers','suppliers','sales','returns','purchases','expenses','cpay','spay','debts','cashm','cadd'].forEach(k=>S[k]=S[k]||[])};norm();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -155,7 +155,7 @@ const sv=id=>($('#'+id)?.value||'').trim();
 const P=id=>S.products.find(p=>p.id==id),CU=id=>S.customers.find(c=>c.id==id),SU=id=>S.suppliers.find(c=>c.id==id);
 const cname=id=>CU(id)?.name||'عميل نقدي',sname=id=>SU(id)?.name||'—';
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1900)};
-const custBal=id=>sum(S.sales.filter(s=>s.cid==id),s=>s.total-s.paid)-sum(S.returns.filter(r=>r.cid==id&&r.mode==='credit'),r=>r.total)-sum(S.cpay.filter(p=>p.cid==id),p=>p.a);
+const custBal=id=>sum(S.sales.filter(s=>s.cid==id),s=>s.total-s.paid)+sum((S.cadd||[]).filter(x=>x.cid==id),x=>x.a)-sum(S.returns.filter(r=>r.cid==id&&r.mode==='credit'),r=>r.total)-sum(S.cpay.filter(p=>p.cid==id),p=>p.a);
 const supBal=id=>sum(S.purchases.filter(p=>p.sid==id),p=>p.total-p.paid)-sum(S.spay.filter(p=>p.sid==id),p=>p.a);
 const stockTxt=p=>{const w=Math.floor(p.stock/p.per+1e-9),r=r2(p.stock-w*p.per);return `${f(w)} ${p.wu}`+(r?` + ${f(r)} ${p.ru}`:'')};
 const I=d=>`<svg class="i" viewBox="0 0 24 24">${d}</svg>`;
@@ -177,7 +177,7 @@ rep:`<rect width="200" height="160" fill="#e8eef4"/><rect x="40" y="16" width="1
 const TILES=[['store','مخزن المنتجات','products',1],['debt','دفتر المديونات','debts',1],['sale','المبيعات','sales'],['pur','المشتريات','purchases'],['cust','العملاء','customers'],['sup','الموردين','suppliers'],['acc','ادارة الحسابات','accounts'],['exp','المصروفات','expenses'],['ret','مرتجعات البيع','returns'],['rep','التقارير','reports']];
 const CATS=[['all','الكل'],['prod','المنتجات'],['sale','المبيعات'],['pur','المشتريات'],['cust','العملاء'],['sup','الموردين'],['exp','المصروفات'],['debt','المديونات'],['rep','التقارير']];
 const ACTS=[['اضافة منتج جديد','prod','pform'],['عرض المنتجات','prod','products'],['تعديل اسعار المنتجات','prod','prices'],['اضافة المنتجات من ملف اكسيل','prod','import'],['اضافة فاتورة بيع','sale','sale'],['اضافة مرتجع بيع','sale','retpick'],['عرض فواتير البيع','sale','sales'],['عرض مرتجعات البيع','sale','returns'],['اضافة فاتورة شراء','pur','purchase'],['عرض فواتير الشراء','pur','purchases'],['اضافة عميل جديد','cust','cform'],['عرض جميع العملاء','cust','customers'],['اضافة مورد جديد','sup','sform'],['عرض جميع الموردين','sup','suppliers'],['اضافة مصروف جديد','exp','eform'],['عرض جميع المصروفات','exp','expenses'],['اضافة شخص لدفتر المديونات','debt','dform'],['عرض دفتر المديونات','debt','debts'],['تقارير عامة','rep','reports'],['ادارة الحسابات','rep','accounts']];
-const TITLES={products:'مخزن المنتجات',pform:'منتج',prices:'تعديل الاسعار',import:'استيراد من اكسيل',sale:'فاتورة بيع',sales:'فواتير البيع',retpick:'مرتجع بيع',retform:'مرتجع بيع',returns:'مرتجعات البيع',purchase:'فاتورة شراء',purchases:'فواتير الشراء',customers:'العملاء',cform:'عميل',suppliers:'الموردين',sform:'مورد',expenses:'المصروفات',eform:'مصروف جديد',accounts:'ادارة الحسابات',reports:'التقارير',settings:'الإعدادات',debts:'دفتر المديونات',dform:'بيانات الشخص',dview:'كشف حساب'};
+const TITLES={products:'مخزن المنتجات',pform:'منتج',prices:'تعديل الاسعار',import:'استيراد من اكسيل',sale:'فاتورة بيع',sales:'فواتير البيع',retpick:'مرتجع بيع',retform:'مرتجع بيع',returns:'مرتجعات البيع',purchase:'فاتورة شراء',purchases:'فواتير الشراء',customers:'العملاء',cform:'عميل',suppliers:'الموردين',sform:'مورد',expenses:'المصروفات',eform:'مصروف جديد',accounts:'ادارة الحسابات',reports:'التقارير',settings:'الإعدادات',debts:'دفتر المديونات',dform:'بيانات الشخص',dview:'كشف حساب',cpage:'صفحة العميل'};
 
 /* ---------- state ---------- */
 let dflt='all',dtype='a';
@@ -256,7 +256,7 @@ ${fld('ppaid','المدفوع للمورد',pc.paid,'num',`placeholder="${f(t)} 
 <div class="tot" style="margin-top:12px"><div class="l"><span>إجمالي فاتورة الشراء</span></div><div class="n">${f(t)} ج</div></div><button class="btn" data-a="pursave">حفظ فاتورة الشراء</button>`:'<div class="empty">ضيف المنتجات اللي اشتريتها</div>'}`};
 V.purchases=()=>table('purs',[{k:'no',t:'رقم',n:1},{k:'sid',t:'المورد',sv:p=>sname(p.sid),f:p=>`${esc(sname(p.sid))}<div class="s">${dtt(p.date)}</div>`},{k:'total',t:'الإجمالي',n:1,f:p=>`${f(p.total)}${p.total-p.paid>0.001?`<div class="s debt">متبقي ${f(p.total-p.paid)}</div>`:''}`}],S.purchases.slice().reverse(),'purview');
 
-V.customers=()=>sbar('cs','ابحث عن عميل')+table('cust',[{k:'name',t:'العميل',f:c=>`${esc(c.name)}<div class="s">${esc(c.phone)}</div>`},{k:'bal',t:'عليه',n:1,sv:c=>custBal(c.id),f:c=>{const b=custBal(c.id);return `<span class="${b>0.001?'debt':'okc'}">${f(b)}</span>`}}],S.customers.filter(c=>has('cs',c.name+c.phone)),'cview');
+V.customers=()=>sbar('cs','ابحث عن عميل')+table('cust',[{k:'name',t:'العميل',f:c=>`${esc(c.name)}<div class="s">${esc(c.phone)}</div>`},{k:'bal',t:'عليه',n:1,sv:c=>custBal(c.id),f:c=>{const b=custBal(c.id);return `<span class="${b>0.001?'debt':'okc'}">${f(b)}</span>`}}],S.customers.filter(c=>has('cs',c.name+c.phone)),'go:cpage');
 V.cform=id=>{const c=CU(id)||{name:'',phone:'',addr:''};return `<div class="card">${fld('c_name','اسم العميل',c.name)}${fld('c_phone','رقم الموبايل',c.phone,'tel')}${fld('c_addr','العنوان',c.addr)}</div><button class="btn" data-a="csave" data-x="${id||''}">حفظ</button>`};
 V.suppliers=()=>sbar('sus','ابحث عن مورد')+table('sup',[{k:'name',t:'المورد',f:c=>`${esc(c.name)}<div class="s">${esc(c.phone)}</div>`},{k:'bal',t:'ليه عندنا',n:1,sv:c=>supBal(c.id),f:c=>{const b=supBal(c.id);return `<span class="${b>0.001?'debt':'okc'}">${f(b)}</span>`}}],S.suppliers.filter(c=>has('sus',c.name+c.phone)),'suview');
 V.sform=id=>{const c=SU(id)||{name:'',phone:''};return `<div class="card">${fld('u_name','اسم المورد',c.name)}${fld('u_phone','رقم الموبايل',c.phone,'tel')}</div><button class="btn" data-a="usave" data-x="${id||''}">حفظ</button>`};
@@ -277,7 +277,7 @@ return `<div class="tot"><div class="l"><span>إجمالي رصيدك</span></di
 <div class="card"><b>الرصيد ده جه منين؟</b>${cashParts().filter(x=>Math.abs(x[1])>0.001||x[0]==='رصيد أول المدة').map(([t,v])=>`<div class="row"><span class="grow">${t}</span><span class="num ${v<0?'debt':'okc'}">${v<0?'−':'+'} ${f(Math.abs(v))}</span></div>`).join('')}<div class="row"><b class="grow">رصيدك دلوقتي</b><b class="num">${f(cash())} ج</b></div></div>
 ${S.cashm.length?`<div class="card"><b>آخر إيداع وسحب</b>${S.cashm.slice(-8).reverse().map(m=>`<div class="row"><span class="grow">${esc(m.note||(m.t==='in'?'إيداع':'سحب'))}<br><span class="mut">${dtt(m.d)}</span></span><span class="num ${m.t==='in'?'okc':'debt'}">${m.t==='in'?'+':'−'} ${f(m.a)}</span></div>`).join('')}</div>`:''}
 <div class="kpi"><div><small>فلوس لينا عند العملاء</small><b class="debt">${f(sum(cd,x=>x.b))}</b></div><div><small>فلوس علينا للموردين</small><b>${f(sum(sd,x=>x.b))}</b></div></div>
-<div class="card" data-a="go" data-x="debts" style="cursor:pointer"><div class="row" style="border:0;padding:0"><b class="grow">دفتر المديونات</b><span class="debt num">لينا ${f(sum(S.debts.map(dbal).filter(b=>b>0),b=>b))}</span>&nbsp;·&nbsp;<span class="okc num">علينا ${f(-sum(S.debts.map(dbal).filter(b=>b<0),b=>b))}</span></div></div><div class="card"><b>العملاء اللي عليهم فلوس</b>${cd.map(x=>`<div class="row" data-a="cview" data-x="${x.c.id}"><span class="grow">${esc(x.c.name)}</span><span class="debt num">${f(x.b)}</span></div>`).join('')||'<div class="empty">مفيش آجل</div>'}</div>
+<div class="card" data-a="go" data-x="debts" style="cursor:pointer"><div class="row" style="border:0;padding:0"><b class="grow">دفتر المديونات</b><span class="debt num">لينا ${f(sum(S.debts.map(dbal).filter(b=>b>0),b=>b))}</span>&nbsp;·&nbsp;<span class="okc num">علينا ${f(-sum(S.debts.map(dbal).filter(b=>b<0),b=>b))}</span></div></div><div class="card"><b>العملاء اللي عليهم فلوس</b>${cd.map(x=>`<div class="row" data-a="go:cpage" data-x="${x.c.id}" style="cursor:pointer"><span class="grow">${esc(x.c.name)}</span><span class="debt num">${f(x.b)}</span></div>`).join('')||'<div class="empty">مفيش آجل</div>'}</div>
 <div class="card"><b>الموردين اللي ليهم فلوس</b>${sd.map(x=>`<div class="row" data-a="suview" data-x="${x.c.id}"><span class="grow">${esc(x.c.name)}</span><span class="num">${f(x.b)}</span></div>`).join('')||'<div class="empty">مفيش مديونيات</div>'}</div>`};
 
 V.reports=()=>{const now=new Date(),from={day:dkey(now),month:dkey(now).slice(0,7),all:''}[per];const inP=d=>dkey(d).startsWith(from);
@@ -298,6 +298,7 @@ V.settings=()=>`<div class="card">${fld('g_shop','اسم الشركة (بيظه�
 
 
 /* ---------- debt book ---------- */
+const pickD=id=>{const v=sv(id);return !v||v===new Date().toLocaleDateString('en-CA')?Date.now():new Date(v+'T12:00').getTime()||Date.now()};
 const DB=id=>S.debts.find(x=>x.id==id);
 const dbal=p=>r2(sum(p.e,x=>x.t==='a'?x.a:-x.a));
 V.debts=()=>{let L=S.debts.map(p=>({id:p.id,name:p.name,phone:p.phone,bal:dbal(p),last:p.e.length?p.e[p.e.length-1].d:p.c}));
@@ -322,6 +323,25 @@ return `<div class="tot" style="background:${b>0.001?'#b23a3f':b<-0.001?'#1d7a4c
 <button class="btn o" data-a="dcopy" data-x="${p.id}">${I(ic.copy)} نسخ كشف الحساب</button>
 <div class="two"><button class="btn o" data-a="go:dform" data-x="${p.id}">تعديل البيانات</button><button class="btn r" data-a="dpdel" data-x="${p.id}">حذف الشخص</button></div>`};
 function debtText(p){const b=dbal(p);return `*${S.shop}*\nكشف حساب: ${p.name}\n-----\n`+p.e.slice(-20).map(e=>`${dt(e.d)} ${e.note||(e.t==='a'?'أخد':'دفع')}: ${e.t==='a'?'+':'-'}${e.a}`).join('\n')+`\n-----\nالرصيد: ${f(Math.abs(b))} ج ${b>0.001?'عليكم':b<-0.001?'لكم':'(خالص)'}`}
+
+
+let ctype='pay';
+const custMoves=id=>{const mv=[...S.sales.filter(s=>s.cid==id).map(s=>({d:s.date,t:`فاتورة بيع #${s.no}`,sub:`إجمالي ${f(s.total)} · دفع ${f(s.paid)}`,a:r2(s.total-s.paid),k:'sale',x:s.no})),
+...S.returns.filter(r=>r.cid==id&&r.mode==='credit').map(r=>({d:r.date,t:`مرتجع #${r.no}`,a:-r.total,k:'ret',x:r.no})),
+...S.cpay.map((p,i)=>({...p,i})).filter(p=>p.cid==id).map(p=>({d:p.date,t:p.note||'دفعة',a:-p.a,k:'pay',x:p.i})),
+...S.cadd.map((p,i)=>({...p,i})).filter(p=>p.cid==id).map(p=>({d:p.date,t:p.note||'عليه',a:p.a,k:'add',x:p.i}))].filter(m=>Math.abs(m.a)>0.001||m.k==='sale').sort((a,b)=>(a.d-b.d)||((a.o||a.d)-(b.o||b.d)));let run=0;return mv.map(m=>({...m,run:r2(run+=m.a)})).reverse()};
+V.cpage=id=>{const c=CU(id);if(!c)return'<div class="empty">العميل ده اتمسح</div>';const b=r2(custBal(id)),mv=custMoves(id),sc=S.sales.filter(s=>s.cid==id);
+return `<div class="tot" style="background:${b>0.001?'#b23a3f':b<-0.001?'#1d7a4c':'var(--pri)'}"><div class="l"><b style="font-size:18px">${esc(c.name)}</b><span>${esc(c.phone)}</span></div><div class="n">${f(Math.abs(b))} ج</div><div class="l"><span>${b>0.001?'عليه':b<-0.001?'ليه عندنا (دفع زيادة)':'الحساب خالص ✓'}</span><span>${sc.length} فاتورة · اشترى بـ ${f(sum(sc,s=>s.total))}</span></div></div>
+<div class="card"><div class="seg"><button data-a="ctype" data-x="pay" id="ct_pay" class="${ctype==='pay'?'on':''}">دفع (نزّل من حسابه)</button><button data-a="ctype" data-x="add" id="ct_add" class="${ctype==='add'?'on':''}">عليه (زوّد على حسابه)</button></div>
+<div class="two"><div>${fld('cp_a','المبلغ','','num','placeholder="مثلاً 5000"')}</div><div>${fld('cp_date','التاريخ',new Date().toLocaleDateString('en-CA'),'date')}</div></div>
+${fld('cp_note','البيان','','text','placeholder="مثلاً: دفعة كاش / شيك / تحويل"')}
+<button class="btn" data-a="cpsave" data-x="${id}">تسجيل</button>
+<p class="mut" style="margin:4px 0 0">«دفع» بينزل من اللي عليه ويدخل الخزنة. «عليه» بيزوّد على حسابه (حساب قديم أو بضاعة من غير فاتورة).</p></div>
+<div class="card"><b>كشف الحساب</b>${mv.map(m=>`<div class="row" ${m.k==='sale'?`data-a="sview" data-x="${m.x}" style="cursor:pointer"`:''}><span class="grow">${esc(m.t)}${m.sub?`<br><span class="mut">${m.sub}</span>`:''}<br><span class="mut">${dt(m.d)} · الرصيد بعدها ${f(m.run)}</span></span><span class="num ${m.a>0?'debt':'okc'}">${m.a>0?'+':m.a<0?'−':''}${f(Math.abs(m.a))}</span>${m.k==='pay'||m.k==='add'?`<button class="btn sm r" style="padding:0 10px" data-a="cmdel" data-x="${m.k}|${m.x}|${id}" aria-label="حذف">✕</button>`:''}</div>`).join('')||'<div class="empty">لسه مفيش حركات</div>'}</div>
+<a class="btn g" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(c.phone,custText(c))}">${I(ic.wa)} ابعتله كشف حسابه واتساب</a>
+<button class="btn o" data-a="csale" data-x="${id}">+ فاتورة بيع جديدة له</button>
+<div class="two"><button class="btn o" data-a="go:cform" data-x="${id}">تعديل البيانات</button><button class="btn r" data-a="cdel" data-x="${id}">حذف العميل</button></div>`};
+function custText(c){const b=custBal(c.id);return `*${S.shop}*\nكشف حساب: ${c.name}\n-----\n`+custMoves(c.id).slice(0,20).reverse().map(m=>`${dt(m.d)} ${m.t}: ${m.a>0?'+':'-'}${f(Math.abs(m.a))}`).join('\n')+`\n-----\nالرصيد: ${f(Math.abs(b))} ج ${b>0.001?'عليكم':b<-0.001?'لكم':'(خالص)'}`}
 
 const FAB={products:'pform',sales:'sale',purchases:'purchase',customers:'cform',suppliers:'sform',expenses:'eform',returns:'retpick',debts:'dform'};
 function render(){const c=cur(),v=c.v;
@@ -395,7 +415,7 @@ padd:()=>{const pid=sv('pp'),qn=nv('pq'),c=nv('pcost')||P(pid)?.cw||0;if(!pid||q
 pdelline:x=>{pc.items.splice(+x,1);render()},
 pursave:()=>{pc.sid=sv('psup');if(!pc.sid)return toast('اختار المورد');const items=pc.items.map(i=>{const p=P(i.pid);return{pid:i.pid,name:p.name,unit:p.wu,qty:i.qty,cost:i.cost}});const total=r2(sum(items,i=>i.qty*i.cost)),paid=r2(pc.paid===''?total:Math.min(+pc.paid||0,total));
 items.forEach(i=>{const p=P(i.pid);p.stock=r2(p.stock+i.qty*p.per);p.cw=i.cost});const pu={no:S.seq.pur++,date:Date.now(),sid:+pc.sid,items,total,paid};S.purchases.push(pu);save();pc={sid:'',items:[],paid:''};toast('فاتورة الشراء اتحفظت والمخزن زاد ✓');st=[{v:'home'},{v:'purchases'}];render();purview(pu.no)},
-csave:x=>{const name=sv('c_name');if(!name)return toast('اكتب اسم العميل');let c=CU(x);if(!c){c={id:Date.now()};S.customers.push(c)}Object.assign(c,{name,phone:sv('c_phone'),addr:sv('c_addr')});save();toast('اتحفظ ✓');st.pop();if(cur().v==='sale')cart.cid=c.id;render()},
+csave:x=>{const name=sv('c_name');if(!name)return toast('اكتب اسم العميل');let c=CU(x);if(!c){c={id:Date.now()};S.customers.push(c)}Object.assign(c,{name,phone:sv('c_phone'),addr:sv('c_addr')});const isNew=!x;save();toast('اتحفظ ✓');st.pop();if(cur().v==='sale'){cart.cid=c.id;render()}else if(isNew&&cur().v==='customers')go('cpage',c.id);else render()},
 usave:x=>{const name=sv('u_name');if(!name)return toast('اكتب اسم المورد');let c=SU(x);if(!c){c={id:Date.now()};S.suppliers.push(c)}Object.assign(c,{name,phone:sv('u_phone')});save();toast('اتحفظ ✓');st.pop();if(cur().v==='purchase')pc.sid=c.id;render()},
 cpay:x=>{const a=nv('cpa');if(a<=0)return;S.cpay.push({cid:+x,a,date:Date.now()});save();render();cview(x);toast('اتحصّل '+f(a)+' ج ✓ — رصيدك '+f(cash()))},
 spay:x=>{const a=nv('spa');if(a<=0)return;S.spay.push({sid:+x,a,date:Date.now()});save();render();suview(x);toast('اتدفع '+f(a)+' ج ✓')},
@@ -405,12 +425,17 @@ dflt:x=>{dflt=x;render()},
 dtype:x=>{dtype=x;['a','s'].forEach(k=>$('#dt_'+k)?.classList.toggle('on',k===x));if($('#d_kind'))$('#d_kind').value=x==='a'?'goods':'cash'},
 dsave:x=>{const name=sv('dn_name');if(!name)return toast('اكتب الاسم');let p=DB(x);const isNew=!p;if(!p){p={id:Date.now(),c:Date.now(),e:[]};S.debts.push(p)}Object.assign(p,{name,phone:sv('dn_phone'),note:sv('dn_note')});
 if(isNew){const a=nv('dn_a');if(a>0)p.e.push({id:Date.now()+1,d:Date.now(),t:sv('dn_t')||'a',a,note:'رصيد سابق'})}save();toast('اتحفظ ✓');st.pop();if(isNew)go('dview',p.id);else render()},
-dadd:x=>{const p=DB(x),a=nv('d_a');if(a<=0)return toast('اكتب المبلغ');p.e.push({id:Date.now(),d:new Date(sv('d_date')+'T12:00').getTime()||Date.now(),t:dtype,k:sv('d_kind')||'goods',a,note:sv('d_note')});p.e.sort((m,n)=>m.d-n.d);save();render();toast(dtype==='a'?'اتسجل عليه '+f(a)+' ✓':'اتسجل دفع '+f(a)+' ✓')},
+dadd:x=>{const p=DB(x),a=nv('d_a');if(a<=0)return toast('اكتب المبلغ');p.e.push({id:Date.now(),d:pickD('d_date'),o:Date.now(),t:dtype,k:sv('d_kind')||'goods',a,note:sv('d_note')});p.e.sort((m,n)=>(m.d-n.d)||((m.o||m.id)-(n.o||n.id)));save();render();toast(dtype==='a'?'اتسجل عليه '+f(a)+' ✓':'اتسجل دفع '+f(a)+' ✓')},
 ddel:(x,el)=>{if(!el.dataset.sure){el.dataset.sure=1;el.textContent='تأكيد';return}const [pid,eid]=x.split('|'),p=DB(pid);p.e=p.e.filter(e=>e.id!=eid);save();render()},
 dpdel:(x,el)=>{if(!el.dataset.sure){el.dataset.sure=1;el.textContent='اضغط تاني للتأكيد';return}S.debts=S.debts.filter(p=>p.id!=x);save();back()},
 dcopy:x=>copyT(debtText(DB(x))),
 cmove:x=>{open(`<h2>${x==='in'?'إيداع في الخزنة':'سحب من الخزنة'}</h2><p class="mut">${x==='in'?'فلوس دخلت الخزنة من برّه المبيعات (مثلاً صاحب المصنع حط فلوس).':'فلوس خرجت من الخزنة مش مصروف (مثلاً صاحب المصنع أخد فلوس أو اتودعت في البنك).'}</p>${fld('cm_a','المبلغ','','num')}${fld('cm_note','البيان','','text',`placeholder="${x==='in'?'مثلاً: فلوس من صاحب المصنع':'مثلاً: إيداع في البنك'}"`)}<button class="btn" data-a="cmsave" data-x="${x}">حفظ</button><button class="btn o" data-a="close">إلغاء</button>`)},
 cmsave:x=>{const a=nv('cm_a');if(a<=0)return toast('اكتب المبلغ');S.cashm.push({d:Date.now(),t:x,a,note:sv('cm_note')});save();close();render();toast((x==='in'?'اتضاف ':'اتسحب ')+f(a)+' ✓ — رصيدك '+f(cash()))},
+ctype:x=>{ctype=x;['pay','add'].forEach(k=>$('#ct_'+k)?.classList.toggle('on',k===x))},
+cpsave:x=>{const a=nv('cp_a');if(a<=0)return toast('اكتب المبلغ');const d=pickD('cp_date');if(ctype==='pay')S.cpay.push({cid:+x,a,date:d,o:Date.now(),note:sv('cp_note')});else S.cadd.push({cid:+x,a,date:d,o:Date.now(),note:sv('cp_note')});save();render();toast(ctype==='pay'?`نزل ${f(a)} — الباقي عليه ${f(custBal(x))}`:`اتزود ${f(a)} — عليه دلوقتي ${f(custBal(x))}`)},
+cmdel:(x,el)=>{if(!el.dataset.sure){el.dataset.sure=1;el.textContent='تأكيد';return}const [k,i]=x.split('|');(k==='pay'?S.cpay:S.cadd).splice(+i,1);save();render()},
+cdel:(x,el)=>{if(S.sales.some(s=>s.cid==x))return toast('العميل ليه فواتير، مينفعش يتمسح');if(!el.dataset.sure){el.dataset.sure=1;el.textContent='اضغط تاني للتأكيد';return}S.customers=S.customers.filter(c=>c.id!=x);save();back()},
+csale:x=>{cart.cid=+x;go('sale')},
 per:x=>{per=x;render()},
 gsave:()=>{S.shop=sv('g_shop')||S.shop;S.opening=nv('g_open');S.valBy=sv('g_val')||'cost';save();toast('اتحفظ ✓')},
 bkdl:()=>dl(`الوليد-نسخة-${dkey(Date.now())}.json`,JSON.stringify(S),'application/json'),
