@@ -113,6 +113,7 @@ table.t{width:100%;border-collapse:collapse;font-size:17px}
 .bal{display:block;width:100%;text-align:start;border:0;background:linear-gradient(135deg,#3c6180,#2a465e);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:14px;box-shadow:0 6px 18px -8px #2a465e}
 .bal small{opacity:.85;font-size:15px}.bal b{display:block;font-size:clamp(32px,10vw,46px);font-weight:800;line-height:1.15;white-space:nowrap}
 .bal .l{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;opacity:.92;margin-top:4px}
+.wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin-top:8px}.wg div{background:#ffffff1a;border-radius:10px;padding:6px 8px}.wg small{display:block;font-size:12px;opacity:.85}.wg span{font-weight:800;font-size:16px;white-space:nowrap}
 .bal .bb{display:flex;gap:8px;margin-top:10px}.bal .bb button{flex:1;border:1px solid #ffffff55;background:#ffffff1a;color:#fff;border-radius:12px;min-height:42px;font:700 15px Cairo,sans-serif}
 .lines .row{align-items:flex-start}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -198,7 +199,9 @@ const opts=(arr,sel,blank)=>(blank?`<option value="">${blank}</option>`:'')+arr.
 /* ---------- views ---------- */
 const V={};
 V.home=()=>`<div class="sbox"><input id="hs" value="${esc(hq)}" placeholder="بحث" autocomplete="off">${I(ic.search)}<div id="dd"></div></div>
-${(()=>{const o=owed();return `<div class="bal" data-a="go" data-x="accounts"><small>رصيدك في الخزنة</small><b>${f(cash())} ج</b><div class="l"><span>لينا عند الناس: ${f(o.us)}</span><span>علينا: ${f(o.we)}</span></div><div class="bb"><button data-a="cmove" data-x="in">+ إيداع</button><button data-a="cmove" data-x="out">− سحب</button></div></div>`})()}<div class="tiles">${TILES.map(([k,t,v,w])=>`<button class="tile ${w?'wide':''}" data-a="go" data-x="${v}"><svg class="ill" viewBox="0 0 ${w?400:200} 160" preserveAspectRatio="xMidYMid slice">${ILL[k]}</svg><span>${t}</span></button>`).join('')}</div>`;
+${(()=>{const w=worth();return `<div class="bal" data-a="go" data-x="accounts"><small>إجمالي رصيدك</small><b>${f(w.tot)} ج</b>
+<div class="wg"><div><small>في الخزنة</small><span>${f(w.c)}</span></div><div><small>عند التجار</small><span>${f(w.us)}</span></div><div><small>البضاعة</small><span>${f(w.st)}</span></div>${w.we>0.001?`<div><small>علينا</small><span>− ${f(w.we)}</span></div>`:''}</div>
+<div class="bb"><button data-a="cmove" data-x="in">+ إيداع</button><button data-a="cmove" data-x="out">− سحب</button></div></div>`})()}<div class="tiles">${TILES.map(([k,t,v,w])=>`<button class="tile ${w?'wide':''}" data-a="go" data-x="${v}"><svg class="ill" viewBox="0 0 ${w?400:200} 160" preserveAspectRatio="xMidYMid slice">${ILL[k]}</svg><span>${t}</span></button>`).join('')}</div>`;
 function ddHtml(){if(!ddOpen)return'';const L=ACTS.filter(a=>(hcat==='all'||a[1]===hcat)&&(!hq||a[0].includes(hq)));
 return `<div class="dd"><div class="chips">${CATS.map(([k,t])=>`<button class="chip ${hcat===k?'on':''}" data-a="cat" data-x="${k}">${t}</button>`).join('')}</div>${L.map(a=>`<button class="it" data-a="go" data-x="${a[2]}">${a[0]}</button>`).join('')||'<div class="empty">لا توجد نتائج</div>'}</div>`}
 
@@ -265,9 +268,11 @@ V.eform=()=>`<div class="card"><div class="lbl">البند</div><select id="x_ca
 const cashParts=()=>{const dIn=sum(S.debts,p=>sum(p.e.filter(e=>e.k==='cash'&&e.t==='s'),e=>e.a)),dOut=sum(S.debts,p=>sum(p.e.filter(e=>e.k==='cash'&&e.t==='a'),e=>e.a));return[['رصيد أول المدة',+S.opening||0],['كاش المبيعات',sum(S.sales,s=>s.paid)],['تحصيل من العملاء',sum(S.cpay,p=>p.a)],['اتدفع في دفتر المديونات',dIn],['اتسلّف كاش من دفتر المديونات',-dOut],['مرتجعات اترد ثمنها كاش',-sum(S.returns.filter(r=>r.mode==='cash'),r=>r.total)],['المصروفات',-sum(S.expenses,e=>e.a)],['مدفوع للموردين',-sum(S.purchases,p=>p.paid)-sum(S.spay,p=>p.a)],['إيداع وسحب يدوي',sum(S.cashm,m=>m.t==='in'?m.a:-m.a)]]};
 const cash=()=>r2(sum(cashParts(),x=>x[1]));
 const owed=()=>{const db=S.debts.map(p=>sum(p.e,x=>x.t==='a'?x.a:-x.a));return{us:sum(S.customers.map(c=>custBal(c.id)).filter(b=>b>0),b=>b)+sum(db.filter(b=>b>0),b=>b),we:sum(S.suppliers.map(c=>supBal(c.id)).filter(b=>b>0),b=>b)-sum(db.filter(b=>b<0),b=>b)}};
+const stockVal=()=>r2(sum(S.products,p=>p.stock/p.per*(S.valBy==='sale'?p.wp:(p.cw||p.wp))));
+const worth=()=>{const o=owed(),c=cash(),st=stockVal();return{c,us:r2(o.us),st,we:r2(o.we),tot:r2(c+o.us+st-o.we)}};
 const cashOld=()=>r2(+S.opening+sum(S.sales,s=>s.paid)+sum(S.cpay,p=>p.a)-sum(S.returns.filter(r=>r.mode==='cash'),r=>r.total)-sum(S.expenses,e=>e.a)-sum(S.purchases,p=>p.paid)-sum(S.spay,p=>p.a));
-V.accounts=()=>{const cd=S.customers.map(c=>({c,b:custBal(c.id)})).filter(x=>x.b>0.001).sort((a,b)=>b.b-a.b),sd=S.suppliers.map(c=>({c,b:supBal(c.id)})).filter(x=>x.b>0.001);
-return `<div class="tot"><div class="l"><span>النقدية في الخزنة</span></div><div class="n">${f(cash())} ج</div><div class="l"><span>رصيد أول المدة ${f(S.opening)}</span></div></div>
+V.accounts=()=>{const w=worth();const wc=`<div class="card"><b>إجمالي رصيدك</b><div class="row"><span class="grow">الفلوس اللي في الخزنة</span><span class="num">${f(w.c)}</span></div><div class="row"><span class="grow">فلوسك عند التجار والعملاء</span><span class="num">+ ${f(w.us)}</span></div><div class="row"><span class="grow">قيمة البضاعة في المخزن (${S.valBy==='sale'?'بسعر بيع الجملة':'بسعر التكلفة'})</span><span class="num">+ ${f(w.st)}</span></div><div class="row"><span class="grow">فلوس علينا للناس</span><span class="num debt">− ${f(w.we)}</span></div><div class="row"><b class="grow">الإجمالي</b><b class="num">${f(w.tot)} ج</b></div></div>`;const cd=S.customers.map(c=>({c,b:custBal(c.id)})).filter(x=>x.b>0.001).sort((a,b)=>b.b-a.b),sd=S.suppliers.map(c=>({c,b:supBal(c.id)})).filter(x=>x.b>0.001);
+return `<div class="tot"><div class="l"><span>إجمالي رصيدك</span></div><div class="n">${f(w.tot)} ج</div></div>${wc}<div class="tot"><div class="l"><span>النقدية في الخزنة</span></div><div class="n">${f(cash())} ج</div><div class="l"><span>رصيد أول المدة ${f(S.opening)}</span></div></div>
 <div class="two" style="margin-bottom:12px"><button class="btn" style="margin:0" data-a="cmove" data-x="in">+ إيداع</button><button class="btn o" style="margin:0" data-a="cmove" data-x="out">− سحب</button></div>
 <div class="card"><b>الرصيد ده جه منين؟</b>${cashParts().filter(x=>Math.abs(x[1])>0.001||x[0]==='رصيد أول المدة').map(([t,v])=>`<div class="row"><span class="grow">${t}</span><span class="num ${v<0?'debt':'okc'}">${v<0?'−':'+'} ${f(Math.abs(v))}</span></div>`).join('')}<div class="row"><b class="grow">رصيدك دلوقتي</b><b class="num">${f(cash())} ج</b></div></div>
 ${S.cashm.length?`<div class="card"><b>آخر إيداع وسحب</b>${S.cashm.slice(-8).reverse().map(m=>`<div class="row"><span class="grow">${esc(m.note||(m.t==='in'?'إيداع':'سحب'))}<br><span class="mut">${dtt(m.d)}</span></span><span class="num ${m.t==='in'?'okc':'debt'}">${m.t==='in'?'+':'−'} ${f(m.a)}</span></div>`).join('')}</div>`:''}
@@ -286,7 +291,7 @@ return `<div class="seg"><button data-a="per" data-x="day" class="${per==='day'?
 ${low.length?`<div class="card"><b>منتجات قربت تخلص</b>${low.map(p=>`<div class="row"><span class="grow">${esc(p.name)}</span><span class="debt">${stockTxt(p)}</span></div>`).join('')}</div>`:''}
 <p class="mut">صافي الربح محسوب من سعر التكلفة المكتوب لكل منتج.</p>`};
 
-V.settings=()=>`<div class="card">${fld('g_shop','اسم الشركة (بيظهر في الفاتورة)',S.shop)}${fld('g_open','رصيد الخزنة أول المدة',S.opening,'num')}<button class="btn" data-a="gsave">حفظ</button></div>
+V.settings=()=>`<div class="card">${fld('g_shop','اسم الشركة (بيظهر في الفاتورة)',S.shop)}${fld('g_open','رصيد الخزنة أول المدة',S.opening,'num')}<div class="lbl">قيمة البضاعة في الرصيد تتحسب بـ</div><select id="g_val"><option value="cost" ${S.valBy!=='sale'?'selected':''}>سعر التكلفة</option><option value="sale" ${S.valBy==='sale'?'selected':''}>سعر بيع الجملة</option></select><button class="btn" data-a="gsave">حفظ</button></div>
 <div class="card"><b>نسخة احتياطية</b><p class="mut">كل البيانات محفوظة على الموبايل ده. نزّل نسخة احتياطية كل فترة وابعتها لنفسك.</p><button class="btn o" data-a="bkdl">تحميل نسخة احتياطية</button><button class="btn o" data-a="bkcp">نسخ النسخة كنص</button>
 <div class="lbl">استرجاع من ملف</div><input type="file" id="rsf" accept=".json,.txt"><button class="btn o" data-a="rsdo">استرجاع</button></div>
 <button class="btn r" data-a="wipe">مسح كل البيانات</button>`;
@@ -407,7 +412,7 @@ dcopy:x=>copyT(debtText(DB(x))),
 cmove:x=>{open(`<h2>${x==='in'?'إيداع في الخزنة':'سحب من الخزنة'}</h2><p class="mut">${x==='in'?'فلوس دخلت الخزنة من برّه المبيعات (مثلاً صاحب المصنع حط فلوس).':'فلوس خرجت من الخزنة مش مصروف (مثلاً صاحب المصنع أخد فلوس أو اتودعت في البنك).'}</p>${fld('cm_a','المبلغ','','num')}${fld('cm_note','البيان','','text',`placeholder="${x==='in'?'مثلاً: فلوس من صاحب المصنع':'مثلاً: إيداع في البنك'}"`)}<button class="btn" data-a="cmsave" data-x="${x}">حفظ</button><button class="btn o" data-a="close">إلغاء</button>`)},
 cmsave:x=>{const a=nv('cm_a');if(a<=0)return toast('اكتب المبلغ');S.cashm.push({d:Date.now(),t:x,a,note:sv('cm_note')});save();close();render();toast((x==='in'?'اتضاف ':'اتسحب ')+f(a)+' ✓ — رصيدك '+f(cash()))},
 per:x=>{per=x;render()},
-gsave:()=>{S.shop=sv('g_shop')||S.shop;S.opening=nv('g_open');save();toast('اتحفظ ✓')},
+gsave:()=>{S.shop=sv('g_shop')||S.shop;S.opening=nv('g_open');S.valBy=sv('g_val')||'cost';save();toast('اتحفظ ✓')},
 bkdl:()=>dl(`الوليد-نسخة-${dkey(Date.now())}.json`,JSON.stringify(S),'application/json'),
 bkcp:()=>copyT(JSON.stringify(S)),
 rsdo:()=>{const fl=$('#rsf').files[0];if(!fl)return toast('اختار ملف النسخة');const rd=new FileReader();rd.onload=e=>{try{const x=JSON.parse(e.target.result);if(!x.products||!x.sales)throw 0;S=x;norm();save();toast('البيانات رجعت ✓');home()}catch(er){toast('الملف ده مش نسخة صحيحة')}};rd.readAsText(fl)},
