@@ -1,1 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A-ELMASRY — AI Visual Creator</title>
+<meta name="description" content="A-ELMASRY — إعلانات سينمائية وأفلام منتجات وموشن جرافيك بالذكاء الاصطناعي.">
+<meta name="theme-color" content="#030714">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030714;--ink:#eef4ff;--mute:#8fa3cc;--b:#2f8cff;--c:#6fd3ff;--line:#5fb0ff22}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60vw 60vw at 85% 10%,#0d2a6e55,transparent 60%),radial-gradient(50vw 50vw at 0% 90%,#0a3fa833,transparent 60%),var(--bg)}
+.bg:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#5fb0ff0d 1px,transparent 1px),linear-gradient(90deg,#5fb0ff0d 1px,transparent 1px);background-size:60px 60px;-webkit-mask:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);mask:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);animation:gm 20s linear infinite}
+@keyframes gm{to{background-position:60px 60px,60px 60px}}
+.bg i{position:absolute;width:2px;height:2px;border-radius:50%;background:#bfe0ff;box-shadow:0 0 6px #6fd3ff;animation:fl linear infinite;opacity:.7}
+@keyframes fl{from{transform:translateY(105vh)}to{transform:translateY(-5vh)}}
+.neon{color:#fff;text-shadow:0 0 4px #ffffffaa,0 0 14px #7fc4ff,0 0 32px #2f8cffaa}
+.nb{color:#8fd0ff;text-shadow:0 0 4px #e6f4ff,0 0 14px #4fb3ff,0 0 34px #2f8cff}
+.eyebrow{font:600 12px Unbounded;letter-spacing:5px;color:#9fd8ff;text-shadow:0 0 10px #2f8cff;margin-bottom:16px}
+#hero-char{position:fixed;z-index:1;bottom:0;left:-4vw;height:100vh;aspect-ratio:.85;pointer-events:none;filter:drop-shadow(0 0 60px #2f8cff44);transition:opacity .6s,transform .8s cubic-bezier(.2,1,.3,1)}
+#face3d{width:100%;height:100%;display:block}
+body.deep #hero-char{opacity:.35;transform:scale(.9) translateX(-6vw)}
+@media(max-width:820px){#hero-char{height:58vh;left:50%;transform:translateX(-50%);bottom:-2vh;opacity:.9}body.deep #hero-char{opacity:.12;transform:translateX(-50%) scale(.9)}}
+#say{position:fixed;z-index:15;left:max(31vw,380px);top:12vh;width:min(380px,40vw);background:linear-gradient(160deg,#0c1a3ef0,#060c22f0);border:1px solid #5fb0ff55;border-radius:22px 22px 22px 6px;padding:16px 18px;box-shadow:0 0 40px #2f8cff33;backdrop-filter:blur(10px);font-size:17px;line-height:1.75;opacity:0;transform:translateY(10px) scale(.95);transition:.45s cubic-bezier(.2,1,.3,1);pointer-events:none}
+#say.on{opacity:1;transform:none}#say b{display:block;font:600 11px Unbounded;letter-spacing:3px;color:var(--c);margin-bottom:4px}
+@media(max-width:820px){#say{left:5vw;right:5vw;width:auto;top:auto;bottom:50vh}}
+#intro{position:fixed;inset:0;z-index:60;background:#000;display:none;opacity:1;transition:opacity 1.2s}#intro.on{display:block}#intro.out{opacity:0;pointer-events:none}#intro video{width:100%;height:100%;object-fit:cover}#skip{position:absolute;bottom:26px;left:26px;font:700 15px Tajawal;color:#fff;background:#0a1430aa;border:1px solid #5fb0ff55;border-radius:99px;padding:10px 20px;cursor:pointer;backdrop-filter:blur(8px)}
+#gate{position:fixed;inset:0;z-index:50;background:#030714f2;display:grid;place-items:center;text-align:center;transition:opacity .8s}
+#gate.out{opacity:0;pointer-events:none}
+#gate h1{font:900 clamp(40px,7vw,90px) Tajawal}
+#gate p{color:var(--mute);margin:14px 0 34px;font-size:18px}
+#enter{font:900 20px Tajawal;color:#fff;background:linear-gradient(90deg,#1f6fff,#41a6ff);border:0;border-radius:99px;padding:18px 44px;cursor:pointer;box-shadow:0 0 40px #2f8cff88;animation:pz 2s infinite}
+@keyframes pz{50%{box-shadow:0 0 70px #2f8cffcc;transform:scale(1.04)}}
+nav{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 4vw}
+.logo{font:800 14px Unbounded;letter-spacing:3px}
+.nl{display:flex;gap:4px;background:#0a1430aa;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:99px;padding:5px}
+.nl a,.nl button{font:inherit;font-size:14px;color:var(--ink);background:none;border:0;padding:8px 14px;border-radius:99px;cursor:pointer}
+.nl .cta{background:linear-gradient(90deg,#1f6fff,#41a6ff)}
+@media(max-width:820px){.nl a:not(.cta){display:none}}
+main{position:relative;z-index:5}
+.col{width:min(760px,92vw);margin-inline:auto}
+@media(min-width:821px){.col{margin-inline-start:4vw;margin-inline-end:38vw;width:auto;max-width:820px}}
+section{padding:14vh 0}
+#hero{min-height:100vh;display:flex;align-items:center}
+.h1{font-weight:900;font-size:clamp(52px,8vw,128px);line-height:1.05}
+.sub{font-size:20px;line-height:1.8;color:#d6e2ff;margin:26px 0 34px;max-width:560px}
+.btn{display:inline-flex;gap:8px;align-items:center;font:700 16px Tajawal;padding:15px 28px;border-radius:99px;border:1px solid var(--line);background:#0a1430aa;color:var(--ink);cursor:pointer;transition:.3s;backdrop-filter:blur(8px)}
+.btn.p{background:linear-gradient(90deg,#1f6fff,#41a6ff);border:0;box-shadow:0 8px 30px #2f8cff55}
+.btn:hover{transform:translateY(-3px)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+.stat{border:1px solid var(--line);background:#0a1430aa;border-radius:18px;padding:16px 22px;backdrop-filter:blur(8px)}
+.stat b{font:800 34px Unbounded;display:block}.stat span{color:var(--mute);font-size:14px}
+h2{font-weight:900;font-size:clamp(40px,5.5vw,84px);line-height:1.1;margin-bottom:10px}
+.reel-item{position:relative;margin:7vh 0;border-radius:24px;overflow:hidden;border:1px solid #5fb0ff33;background:#000;box-shadow:0 30px 80px #000a;opacity:.4;transform:scale(.94);transition:opacity .6s,transform .6s cubic-bezier(.2,1,.3,1),box-shadow .6s}
+.reel-item.act{opacity:1;transform:none;box-shadow:0 30px 80px #000a,0 0 60px #2f8cff44;border-color:#5fb0ff88}
+.reel-item .frame{position:relative;aspect-ratio:16/9;background:#050a18 center/cover no-repeat}
+.reel-item.v{width:min(420px,100%);margin-inline:auto}.reel-item.v .frame{aspect-ratio:9/16}
+.reel-item video,.reel-item iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
+.reel-item .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;background:#060c20}
+.reel-item .meta b{font-size:18px}.reel-item .meta small{color:var(--mute)}
+.reel-item .num{font:800 13px Unbounded;color:var(--c)}
+.reel-item .bar{position:absolute;bottom:0;left:0;height:3px;background:linear-gradient(90deg,#41a6ff,#6fd3ff);width:0;z-index:3;box-shadow:0 0 10px #2f8cff}
+.reel-item .tap{position:absolute;inset:0;display:grid;place-items:center;z-index:2;background:linear-gradient(transparent 50%,#000a);cursor:pointer}
+.reel-item .tap span{width:74px;height:74px;border-radius:50%;background:#ffffffe6;color:#000;display:grid;place-items:center;font-size:24px;box-shadow:0 0 40px #2f8cff}
+.reel-item.playing .tap{display:none}
+.tabs{display:flex;gap:8px;margin:20px 0 0;flex-wrap:wrap}
+.tabs button{font:inherit;color:var(--ink);background:#0a1430aa;border:1px solid var(--line);padding:9px 18px;border-radius:99px;cursor:pointer}
+.tabs button.on{background:var(--b);border-color:var(--b)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.svc div{border:1px solid var(--line);background:#0a1430aa;border-radius:20px;padding:22px;backdrop-filter:blur(8px)}
+.svc b{font-size:20px;display:block;margin:8px 0 6px}.svc p{color:var(--mute);line-height:1.7}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
+.ct{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+footer{position:relative;z-index:5;padding:30px 4vw;color:var(--mute);border-top:1px solid var(--line);font-size:14px}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
 
+<div id="hero-char" aria-hidden="true"><canvas id="face3d"></canvas></div>
+<div id="say"><b>NOVA · AI</b><span id="sayt"></span></div>
+
+<div id="intro"><video id="iv" src="intro.mp4" playsinline preload="auto"></video><button id="skip">تخطي ⏭</button></div>
+<div id="gate"><div>
+  <div class="eyebrow">A-ELMASRY · AI VISUAL CREATOR</div>
+  <h1 class="neon">أهلاً بيك 👋</h1>
+  <p>شغّل الصوت واستمتع بالتجربة</p>
+  <button id="enter">ادخل الموقع 🔊</button>
+</div></div>
+
+<nav>
+  <div class="logo neon">A-ELMASRY</div>
+  <div class="nl">
+    <a href="#work">الأعمال</a><a href="#services">الخدمات</a><a href="#about">عنّي</a>
+    <button id="mute" title="الصوت">🔊</button>
+    <a class="cta" href="https://wa.me/201027376707" target="_blank" rel="noopener">ابدأ مشروعك</a>
+  </div>
+</nav>
+
+<main>
+<section id="hero"><div class="col">
+  <div class="eyebrow">AI VISUAL CREATOR · ADVERTISING PRODUCER</div>
+  <h1 class="h1"><span class="neon">أفكارك،</span><br><span class="nb">بتتصوّر بالذكاء الاصطناعي.</span></h1>
+  <p class="sub">إعلانات سينمائية، أفلام منتجات، ومونتاج موشن جرافيك — معمولين بالكامل بالذكاء الاصطناعي، بنفس جودة وانضباط الأفلام الحقيقية.</p>
+  <a class="btn p" href="#work">شوف الأعمال ↓</a>
+  <div class="stats"><div class="stat"><b class="neon" id="nP">60+</b><span>مشروع</span></div><div class="stat"><b class="neon">2023</b><span>بداية الشغل بالـAI</span></div><div class="stat"><b class="neon">100%</b><span>ذكاء اصطناعي</span></div></div>
+</div></section>
+
+<section id="work"><div class="col">
+  <div class="eyebrow">SELECTED WORK</div>
+  <h2 class="neon rv">الأعمال <span class="nb">بتشتغل لوحدها.</span></h2>
+  <p class="sub rv" style="margin:10px 0 0">انزل بالراحة… كل فيديو هيشتغل لوحده بالصوت.</p>
+  <div class="tabs"><button class="on" data-t="p">إعلانات وأفلام</button><button data-t="e">موشن جرافيك</button></div>
+  <div id="reel"></div>
+</div></section>
+
+<section id="services"><div class="col">
+  <div class="eyebrow">SERVICES</div>
+  <h2 class="neon rv">استوديو واحد. <span class="nb">لكل اللي محتاجه.</span></h2>
+  <div class="svc">
+    <div class="rv">🎬<b class="neon">إعلانات بالذكاء الاصطناعي</b><p>إعلانات بجودة التلفزيون من السكريبت للنسخة النهائية.</p></div>
+    <div class="rv">🚗<b class="neon">سيارات ومنتجات</b><p>أفلام سينمائية لمنتجك من غير استوديو ولا تصوير.</p></div>
+    <div class="rv">✨<b class="neon">موشن جرافيك</b><p>ريلز بكلام عربي متحرك وشارتات ومؤثرات صوت.</p></div>
+    <div class="rv">🧑‍🚀<b class="neon">أفاتار وأفلام براند</b><p>فيديوهات بشكلك وصوتك من غير كاميرا.</p></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="col">
+  <div class="eyebrow">ABOUT</div>
+  <h2 class="neon rv">أهلاً، أنا <span class="nb">عبده.</span></h2>
+  <p class="sub rv">صانع محتوى بصري ومنتج إعلانات بالذكاء الاصطناعي من مصر، شغّال بالـAI من أول موجته في 2023. بحوّل الأفكار لإعلانات سينمائية وأفلام منتجات وموشن لبراندات في الوطن العربي.</p>
+</div></section>
+
+<section id="contact"><div class="col">
+  <div class="eyebrow">CONTACT</div>
+  <h2 class="neon rv">يلا نعمل <span class="nb">حاجة سينمائية.</span></h2>
+  <div class="ct"><a class="btn p" href="https://wa.me/201027376707" target="_blank" rel="noopener">💬 كلّمني واتساب</a><a class="btn" href="mailto:abdooelmasry4@gmail.com">abdooelmasry4@gmail.com</a></div>
+  <p class="sub" style="direction:ltr;text-align:right">+20 102 737 6707 · 01007703258</p>
+</div></section>
+</main>
+<footer>© A-ELMASRY · AI Visual Creator · Egypt </footer>
+
+<audio id="vo" preload="auto" src="nova.mp3"></audio>
+<script src="../data/projects.js"></script>
+<script src="../data/edits.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=window.PROJECTS||[],E=window.EDITS||[];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TH=id=>`https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
+$('#nP').textContent=(P.length+E.length)+'+';
+for(let i=0;i<28;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'vw';d.style.animationDuration=(14+Math.random()*20)+'s';d.style.animationDelay=(-Math.random()*30)+'s';$('#bg').appendChild(d)}
+
+let mx=.5,my=.5,talk=0,happy=0,analyser=null,data=null,muted=false;
+const vo=$('#vo');
+window.__amp=()=>{let a=0;if(analyser){analyser.getByteFrequencyData(data);let s=0;for(let i=2;i<20;i++)s+=data[i];a=s/18/255}if(talk>performance.now()&&a<.05)a=.2+Math.abs(Math.sin(performance.now()/70))*.25;return Math.min(1,a*2)};
+let ty;function say(txt,ms){const el=$('#sayt');$('#say').classList.add('on');clearInterval(ty);el.textContent='';let i=0;ty=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(ty)},24);talk=performance.now()+(ms||txt.length*50);clearTimeout(say.h);say.h=setTimeout(()=>$('#say').classList.remove('on'),(ms||txt.length*50)+2500)}
+let AC=null;function ac(){try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();analyser=AC.createAnalyser();analyser.fftSize=64;data=new Uint8Array(analyser.frequencyBinCount);analyser.connect(AC.destination);AC.createMediaElementSource(vo).connect(analyser)}AC.resume()}catch(e){}}
+
+/* ===== enter gate (unlocks sound) ===== */
+const WELCOME=`أهلاً بيك في عالم عبده المصري! أنا «نوفا»، المساعد الرقمي بتاعه. عبده عامل أكتر من ${P.length+E.length} مشروع بالذكاء الاصطناعي، وشغّال في المجال من 2023. انزل تحت… والفيديوهات هتشتغل لوحدها 🚀`;
+function afterIntro(){const it=$('#intro');if(it.dataset.done)return;it.dataset.done=1;it.classList.add('out');setTimeout(()=>{it.classList.remove('on');$('#iv').pause()},1300);
+  window.HEAD&&HEAD.start();setTimeout(()=>{happy=1;say(WELCOME,15000);vo.currentTime=0;vo.play().catch(()=>{})},1600)}
+$('#enter').onclick=()=>{ac();$('#gate').classList.add('out');const it=$('#intro'),iv=$('#iv');it.classList.add('on');iv.muted=muted;
+  iv.play().catch(()=>afterIntro());iv.onended=afterIntro;iv.ontimeupdate=()=>{if(iv.duration&&iv.currentTime>iv.duration-1.1)afterIntro()}};
+$('#skip').onclick=afterIntro;
+$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇':'🔊';vo.muted=muted;$$('video').forEach(v=>v.muted=muted)};
+
+/* ===== video reel: autoplay with sound while scrolling ===== */
+let mode='p',curItem=null;
+const vsrc=x=>x.video?(/^https?:/.test(x.video)?x.video:'../'+x.video):'';
+const gateOpen=()=>$('#gate').classList.contains('out');
+function build(){
+  const L=mode=='p'?P:E,v=mode=='e';
+  $('#reel').innerHTML=L.map((x,i)=>{const t=v?(x.titleAr||x.title):x.title,s=v?(x.tagAr||x.tag||''):(x.subtitle||x.category||'');
+    return `<div class="reel-item ${v?'v':''}" data-i="${i}"><div class="frame" style="background-image:url('${TH(x.driveId)}')"><div class="tap"><span>▶</span></div><div class="bar"></div></div>
+    <div class="meta"><div><b class="neon">${esc(t)}</b><br><small>${esc(s)}</small></div><span class="num">${String(i+1).padStart(2,'0')}</span></div></div>`}).join('');
+  $$('.reel-item').forEach(el=>{io.observe(el);el.querySelector('.tap').onclick=()=>{ac();activate(el,true)}});
+}
+function stop(){if(!curItem)return;curItem.querySelectorAll('video,iframe').forEach(n=>{try{n.pause&&n.pause()}catch(e){}n.remove()});curItem.classList.remove('act','playing');curItem=null}
+function activate(el,force){
+  if(curItem===el)return;stop();curItem=el;window.HEAD&&HEAD.look([.75,.6]);el.classList.add('act');vo.pause();
+  const L=mode=='p'?P:E,x=L[+el.dataset.i],f=el.querySelector('.frame'),s=vsrc(x);
+  if(s){const v=document.createElement('video');v.src=s;v.playsInline=true;v.preload='auto';v.muted=muted;v.poster=TH(x.driveId);f.prepend(v);
+    try{if(AC)AC.createMediaElementSource(v).connect(analyser)}catch(e){}
+    v.ontimeupdate=()=>{f.querySelector('.bar').style.width=(v.currentTime/v.duration*100||0)+'%'};
+    v.onended=()=>{const nx=el.nextElementSibling;if(nx)nx.scrollIntoView({behavior:'smooth',block:'center'})};
+    v.play().then(()=>el.classList.add('playing')).catch(()=>{v.muted=true;v.play().then(()=>el.classList.add('playing')).catch(()=>{})});
+  }else{
+    const fr=document.createElement('iframe');fr.src=`https://drive.google.com/file/d/${x.driveId}/preview?autoplay=1`;fr.allow='autoplay;fullscreen';fr.allowFullscreen=true;f.prepend(fr);el.classList.add('playing');
+  }
+  const t=mode=='p'?x.title:(x.titleAr||x.title);if(Math.random()<.45){happy=1;say(['ده من أحلى الشغل 🔥','ركّز في الإضاءة هنا 👀',`«${t}» — اتعمل كله بالـAI ✨`,'استنى آخره… 😉'][Math.floor(Math.random()*4)],2200)}
+}
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>=.6&&gateOpen())activate(en.target)})},{threshold:[.6]});
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x==b));mode=b.dataset.t;stop();build()});
+build();
+
+/* ===== section reactions ===== */
+const LINES={services:'دي الخدمات اللي عبده بيقدّمها 👇',about:'ده عبده… العقل اللي ورا كل الشغل ده 🧠',contact:'متتردّدش… دوس واتساب ونبدأ مشروعك دلوقتي 💬'};
+const io2=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.id;document.body.classList.toggle('deep',id=='work');if(id!='work'){stop();window.HEAD&&HEAD.look(id=='contact'?[.3,.42]:null)}if(LINES[id]&&gateOpen()){happy=1;say(LINES[id])}}),{threshold:.35});
+$$('section').forEach(s=>io2.observe(s));
+const io3=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io3.unobserve(en.target)}}),{threshold:.15});$$('.rv').forEach(e=>io3.observe(e));
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+/* Holographic thread head — Abdo 3D scan */
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const cv=document.getElementById('face3d'),MOB=innerWidth<820;
+const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'low-power'});R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.25:1.6));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.1,50);C.position.set(0,-.1,9.6);
+const U={t:{value:0},amp:{value:0},build:{value:0},scan:{value:-2},mouse:{value:new THREE.Vector2(-999,-999)},mouth:{value:new THREE.Vector3()},dens:{value:MOB?56.:76.},pr:{value:R.getPixelRatio()}};
+const vs=`uniform float t,amp;uniform vec3 mouth;varying vec3 vP;varying vec3 vN;varying vec3 vV;
+void main(){vec3 p=position;
+ float m=exp(-pow(length((p.xy-mouth.xy)*vec2(1.,2.2)),2.)*14.)*step(mouth.z-.35,p.z);
+ float below=smoothstep(mouth.y+.02,mouth.y-.12,p.y)*exp(-pow(p.x/.38,2.))*step(mouth.z-.45,p.z);
+ p.y-=below*amp*.10;
+ vP=p;vec4 mv=modelViewMatrix*vec4(p,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`;
+const fs=`uniform float t,amp,build,scan,dens,pr;uniform vec2 mouse;uniform vec3 mouth;varying vec3 vP;varying vec3 vN;varying vec3 vV;
+float hash(vec3 p){return fract(sin(dot(p,vec3(12.9,78.2,37.7)))*43758.5);}
+void main(){
+ float y=vP.y+.012*sin(vP.x*9.+t*1.4)+.008*sin(vP.z*11.-t*1.1);
+ float md=distance(gl_FragCoord.xy,mouse)/pr;float near=smoothstep(170.,0.,md);
+ float k=y*dens;float d=abs(fract(k)-.5);float w=fwidth(k);
+ float lw=.06+near*.06+amp*.05*exp(-pow(length(vP.xy-mouth.xy)*3.,2.));
+ float line=1.-smoothstep(lw,lw+w*1.2,d);
+ float vk=atan(vP.x,vP.z)*16.;float vd=abs(fract(vk)-.5);float vline=(1.-smoothstep(.03,.03+fwidth(vk),vd))*.22;
+ float fr=pow(1.-max(dot(normalize(vN),normalize(vV)),0.),2.2);
+ float sc=exp(-pow((vP.y-scan)*7.,2.));
+ float talkG=amp*exp(-pow(length((vP.xy-mouth.xy)*vec2(1.,1.6))*3.2,2.));
+ float edge=build-vP.y;float vis=smoothstep(0.,.04,edge);float bEdge=exp(-pow(edge*14.,2.))*step(build,1.4);
+ float a=(line*(.55+fr*.9)+vline*(.4+fr)+sc*.55*line+sc*.12+talkG*1.2*line+near*.25*line)*vis;
+ a+=bEdge*(.6+hash(floor(vP*60.))*.8);
+ vec3 col=mix(vec3(.30,.62,1.),vec3(.88,.96,1.),clamp(line*fr+sc+talkG+near*.6+bEdge,0.,1.));
+ if(a<.01)discard;gl_FragColor=vec4(col*a*1.25,a);}`;
+const head=new THREE.Group();S.add(head);
+const eyes=[];const glowT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.18,'#bfe6ffee');g.addColorStop(.45,'#4fa8ff55');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+let ready=false,mouthL=new THREE.Vector3();
+new GLTFLoader().load('head.glb',gl=>{
+ let mesh;gl.scene.traverse(o=>{if(o.isMesh&&!mesh)mesh=o});
+ const g=mesh.geometry.clone();g.computeBoundingBox();const bb=g.boundingBox,c=new THREE.Vector3();bb.getCenter(c);g.translate(-c.x,-c.y,-c.z);
+ const sz=new THREE.Vector3();bb.getSize(sz);const s=2.6/sz.y;g.scale(s,s,s);g.computeVertexNormals();
+ // find nose tip -> derive eyes and mouth
+ const p=g.attributes.position;let nose=new THREE.Vector3(0,0,-99);for(let i=0;i<p.count;i++){if(p.getZ(i)>nose.z&&Math.abs(p.getX(i))<.15)nose.set(p.getX(i),p.getY(i),p.getZ(i))}
+ const mouth=new THREE.Vector3(0,nose.y-.26,nose.z-.10);U.mouth.value.copy(mouth);mouthL.copy(mouth);
+ // depth pre-pass so back threads are hidden
+ const occ=new THREE.Mesh(g,new THREE.MeshBasicMaterial({colorWrite:false,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:8}));occ.renderOrder=0;head.add(occ);
+ const holo=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,extensions:{derivatives:true}}));holo.renderOrder=1;head.add(holo);
+ // occluder must follow the jaw too
+ occ.material.onBeforeCompile=sh=>{sh.uniforms.amp=U.amp;sh.uniforms.mouth=U.mouth;sh.vertexShader=sh.vertexShader.replace('void main() {','uniform float amp;uniform vec3 mouth;\nvoid main() {').replace('#include <begin_vertex>','#include <begin_vertex>\nfloat below=smoothstep(mouth.y+.02,mouth.y-.12,transformed.y)*exp(-pow(transformed.x/.38,2.))*step(mouth.z-.45,transformed.z);transformed.y-=below*amp*.10;')};
+ [-1,1].forEach(sd=>{const e=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:0x8fd6ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false}));
+  e.position.set(sd*.25,nose.y+.27,nose.z-.30);e.scale.setScalar(.26);e.material.opacity=0;head.add(e);eyes.push(e)});
+ // dust particles around head
+ const N=MOB?250:600,pg=new THREE.BufferGeometry(),pa=new Float32Array(N*3);for(let i=0;i<N;i++){const r=1.7+Math.random()*1.8,a=Math.random()*6.28,yy=(Math.random()-.5)*3.6;pa.set([Math.cos(a)*r,yy,Math.sin(a)*r],i*3)}
+ pg.setAttribute('position',new THREE.BufferAttribute(pa,3));const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:.035,color:0x8fc8ff,map:glowT,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(dust);window.__dust=dust;
+ ready=true;
+});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}size();addEventListener('resize',size);
+let mx=.5,my=.5,sx=.5,sy=.5,blink=0,nb=0,started=false,t0=0,look=null;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight;const r=cv.getBoundingClientRect();U.mouse.value.set((e.clientX-r.left),(r.bottom-e.clientY))});
+window.HEAD={start(){started=true;t0=performance.now()},look(v){look=v}};
+const clock=new THREE.Clock();
+(function loop(){
+ const t=clock.getElapsedTime(),now=performance.now();U.t.value=t;
+ if(ready){
+  // intro: build the head from the neck up
+  const k=started?Math.min(1,(now-t0)/2600):0;U.build.value=-1.5+k*3.1;
+  const tx=look?look[0]:mx,ty=look?look[1]:my;sx+=(tx-sx)*.05;sy+=(ty-sy)*.05;
+  head.rotation.y=(sx-.30)*1.15+Math.sin(t*.35)*.05;head.rotation.x=(sy-.45)*.45+Math.sin(t*.5)*.02;head.position.y=Math.sin(t*1.1)*.03;
+  const amp=window.__amp?window.__amp():0;U.amp.value+=(amp-U.amp.value)*.4;
+  U.scan.value=1.5-((t*.35)%1)*3.6;
+  if(now>nb){blink=1;nb=now+2500+Math.random()*3000}blink=Math.max(0,blink-.1);
+  eyes.forEach(e=>{e.material.opacity=(k>.85?(k-.85)/.15:0)*(.85+U.amp.value*.4);e.scale.set(.26,.26*(1-blink*.9),1)});
+  if(window.__dust)window.__dust.rotation.y=t*.03;
+ }
+ R.render(S,C);requestAnimationFrame(loop);
+})();
+</script>
+
+</body>
+</html>

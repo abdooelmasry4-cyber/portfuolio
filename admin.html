@@ -95,6 +95,15 @@ const mark=()=>{dirty=true;$('saveBtn').textContent='💾 حفظ ونشر •'};
 function inp(i,k,lab,wide,area){const v=esc(arr()[i][k]);
   return `<div class="${wide?'w':''}"><label>${lab}</label>${area?`<textarea data-i="${i}" data-k="${k}">${v}</textarea>`:`<input data-i="${i}" data-k="${k}" value="${v}">`}</div>`}
 
+
+function vid(i){const v=esc(arr()[i].video||'');return `<div class="w"><label>🎞️ ملف الفيديو MP4 (عشان يشتغل لوحده بالصوت في الموقع)</label><div style="display:flex;gap:6px"><input data-i="${i}" data-k="video" value="${v}" placeholder="assets/videos/..."><button type="button" onclick="upVid(${i})">⬆ ارفع فيديو</button></div></div>`}
+function upVid(i){const f=document.createElement('input');f.type='file';f.accept='video/mp4,video/webm';f.onchange=async()=>{const file=f.files[0];if(!file)return;
+  if(file.size>45e6)return toast('الفيديو أكبر من 45 ميجا — صغّره الأول',5000);
+  const name='assets/videos/'+Date.now().toString(36)+'-'+file.name.replace(/[^\w.-]+/g,'_');toast('⏳ بيرفع الفيديو...',60000);
+  try{const b=new Uint8Array(await file.arrayBuffer());let r='';for(let k=0;k<b.length;k+=0x8000)r+=String.fromCharCode(...b.subarray(k,k+0x8000));
+   const res=await fetch(API+name,{method:'PUT',headers:H(),body:JSON.stringify({message:'Upload video',content:btoa(r),branch:BR})});
+   if(!res.ok)throw new Error(res.status);arr()[i].video=name;mark();render();toast('✅ الفيديو اترفع — دوس «حفظ ونشر»',5000)}catch(e){toast('❌ الرفع فشل ('+e.message+')',5000)}};f.click()}
+
 function render(){
   const L=arr();let h='';
   if(cur==2){const c=data.EDITS_CLIENT;h+=`<div class="card" style="display:block"><b>بيانات القسم</b><div class="f" style="margin-top:8px">
@@ -109,10 +118,10 @@ function render(){
       h+=inp(i,'title','العنوان')+inp(i,'subtitle','السطر الصغير تحت العنوان')+
       `<div><label>التصنيف</label><select data-i="${i}" data-k="category">${CATS.map(c=>`<option ${c==p.category?'selected':''}>${c}</option>`).join('')}</select></div>`+
       inp(i,'driveId','لينك أو كود الفيديو على الدرايف')+inp(i,'desc','الوصف',1,1)+inp(i,'role','دورك في المشروع',1)+
-      inp(i,'altDriveId','نسخة تانية من الفيديو (اختياري)')+inp(i,'altLabel','اسم النسخة التانية (مثلاً AR)');
+      vid(i)+inp(i,'altDriveId','نسخة تانية من الفيديو (اختياري)')+inp(i,'altLabel','اسم النسخة التانية (مثلاً AR)');
     }else{
       h+=inp(i,'titleAr','العنوان (عربي)')+inp(i,'title','العنوان (English)')+inp(i,'tagAr','النوع (عربي)')+inp(i,'tag','النوع (English)')+
-      inp(i,'driveId','لينك أو كود الفيديو على الدرايف',1)+inp(i,'descAr','الوصف (عربي)',1,1)+inp(i,'desc','الوصف (English)',1,1);
+      inp(i,'driveId','لينك أو كود الفيديو على الدرايف',1)+vid(i)+inp(i,'descAr','الوصف (عربي)',1,1)+inp(i,'desc','الوصف (English)',1,1);
     }
     h+=`</div><div class="ops"><span class="num">#${i+1}</span>
       <button onclick="mv(${i},-1)">⬆ لفوق</button><button onclick="mv(${i},1)">⬇ لتحت</button>
