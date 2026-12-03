@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إعدادات البورتفوليو — A-ELMASRY</title>
+<style>
+:root{--bg:#060b1a;--card:#0d1630;--line:#1c2b55;--blue:#2f8cff;--glow:#5fb0ff;--txt:#e8efff;--mut:#8a9bc4;--red:#ff4d6a;--grn:#2ee59d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#10265c 0,transparent 60%),var(--bg);color:var(--txt);font:15px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:12px 18px;background:#060b1ae6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;flex:1;letter-spacing:.5px}header h1 b{color:var(--glow);text-shadow:0 0 12px var(--blue)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#12204a;color:var(--txt);border-radius:10px;padding:7px 14px}
+button:hover{border-color:var(--blue)}.pri{background:linear-gradient(90deg,#1f6fff,#3fa2ff);border:0;font-weight:700;box-shadow:0 0 18px #2f8cff66}
+.del{color:var(--red)}main{max-width:1000px;margin:auto;padding:18px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.tabs button.on{background:var(--blue);border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:170px 1fr;gap:14px}
+.card img{width:170px;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#000;border:1px solid var(--line)}
+.vert img{aspect-ratio:9/16;width:120px}.vert{grid-template-columns:120px 1fr}
+.f{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.f .w{grid-column:1/-1}
+label{font-size:12px;color:var(--mut);display:block}input,textarea,select{width:100%;font:inherit;color:var(--txt);background:#081127;border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+textarea{min-height:58px;resize:vertical}input:focus,textarea:focus{outline:0;border-color:var(--blue)}
+.ops{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center}.num{color:var(--glow);font-weight:800}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:460px;margin:60px auto}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#12204a;border:1px solid var(--blue);padding:10px 20px;border-radius:12px;display:none;z-index:9}
+.hint{color:var(--mut);font-size:13px}.chk{display:flex;gap:6px;align-items:center}.chk input{width:auto}
+@media(max-width:640px){.card,.vert{grid-template-columns:1fr}.card img{width:100%}.f{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="login" class="box">
+  <h2 style="margin-top:0">🔒 إعدادات البورتفوليو</h2>
+  <p class="hint">الصفحة دي ليك إنت بس. حط مفتاح GitHub مرة واحدة، وهيتحفظ على جهازك ده بس، ومش بيتبعت لأي حد غير GitHub.</p>
+  <label>مفتاح GitHub (Fine-grained token)</label>
+  <input id="tok" type="password" placeholder="github_pat_..." autocomplete="off">
+  <div class="ops"><button class="pri" onclick="login()">دخول</button></div>
+</div>
+
+<div id="app" style="display:none">
+<header>
+  <h1><b>A-ELMASRY</b> · إعدادات البورتفوليو</h1>
+  <button onclick="window.open('./','_blank')">👁 عرض الموقع</button>
+  <button class="pri" id="saveBtn" onclick="save()">💾 حفظ ونشر</button>
+  <button onclick="logout()">خروج</button>
+</header>
+<main>
+  <div class="tabs">
+    <button id="t1" class="on" onclick="tab(1)">🎬 أعمالي (الإعلانات)</button>
+    <button id="t2" onclick="tab(2)">✨ مونتاج الموشن</button>
+  </div>
+  <div id="list"></div>
+  <div class="ops"><button class="pri" onclick="add()">➕ إضافة فيديو جديد</button>
+  <span class="hint">الصق لينك الفيديو من جوجل درايف كامل، وهو هيطلّع الكود لوحده. خلي الفيديو على الدرايف «أي حد معاه اللينك».</span></div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const OWNER='abdooelmasry4-cyber', REPO='portfuolio', BR='main';
+const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const CATS=['Automotive','Product','Campaign','Commercial','Brand Film'];
+let TOKEN='', data={PROJECTS:[],EDITS:[],EDITS_CLIENT:{}}, sha={}, cur=1, dirty=false;
+
+const $=id=>document.getElementById(id);
+const toast=(m,ms=2600)=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._);t._=setTimeout(()=>t.style.display='none',ms)};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(r)};
+const driveId=v=>{v=(v||'').trim();const m=v.match(/\/d\/([\w-]{10,})/)||v.match(/[?&]id=([\w-]{10,})/);return m?m[1]:v};
+const H=()=>({Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json'});
+
+try{TOKEN=localStorage.getItem('pf_tok')||''}catch(e){}
+if(TOKEN)start();
+
+function login(){TOKEN=$('tok').value.trim();if(!TOKEN)return toast('حط المفتاح الأول');start()}
+function logout(){try{localStorage.removeItem('pf_tok')}catch(e){}location.reload()}
+
+async function getFile(p){const r=await fetch(API+p+'?ref='+BR+'&t='+Date.now(),{headers:H(),cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);const j=await r.json();sha[p]=j.sha;return b64d(j.content)}
+
+async function start(){
+  try{
+    const [pj,ej]=await Promise.all([getFile('data/projects.js'),getFile('data/edits.js')]);
+    const w={};new Function('window',pj+'\n'+ej)(w);
+    data.PROJECTS=w.PROJECTS||[];data.EDITS=w.EDITS||[];data.EDITS_CLIENT=w.EDITS_CLIENT||{};
+    try{localStorage.setItem('pf_tok',TOKEN)}catch(e){}
+    $('login').style.display='none';$('app').style.display='block';render();
+  }catch(e){toast(e.message=='401'?'المفتاح غلط أو منتهي':'مش قادر أوصل للريبو ('+e.message+')',4000);$('login').style.display='block'}
+}
+
+function tab(n){cur=n;$('t1').classList.toggle('on',n==1);$('t2').classList.toggle('on',n==2);render()}
+const arr=()=>cur==1?data.PROJECTS:data.EDITS;
+const mark=()=>{dirty=true;$('saveBtn').textContent='💾 حفظ ونشر •'};
+
+function inp(i,k,lab,wide,area){const v=esc(arr()[i][k]);
+  return `<div class="${wide?'w':''}"><label>${lab}</label>${area?`<textarea data-i="${i}" data-k="${k}">${v}</textarea>`:`<input data-i="${i}" data-k="${k}" value="${v}">`}</div>`}
+
+function render(){
+  const L=arr();let h='';
+  if(cur==2){const c=data.EDITS_CLIENT;h+=`<div class="card" style="display:block"><b>بيانات القسم</b><div class="f" style="margin-top:8px">
+   <div><label>اسم القسم (عربي)</label><input data-c="nameAr" value="${esc(c.nameAr)}"></div>
+   <div><label>اسم القسم (English)</label><input data-c="name" value="${esc(c.name)}"></div>
+   <div class="w"><label>الوصف (عربي)</label><input data-c="noteAr" value="${esc(c.noteAr)}"></div>
+   <div class="w"><label>الوصف (English)</label><input data-c="note" value="${esc(c.note)}"></div></div></div>`}
+  L.forEach((p,i)=>{
+    const img=p.thumb&&!/^https?:/.test(p.thumb)?p.thumb:`https://drive.google.com/thumbnail?id=${p.driveId}&sz=w400`;
+    h+=`<div class="card ${cur==2?'vert':''}"><img src="${esc(img)}" onerror="this.src='https://drive.google.com/thumbnail?id=${esc(p.driveId)}&sz=w400'"><div><div class="f">`;
+    if(cur==1){
+      h+=inp(i,'title','العنوان')+inp(i,'subtitle','السطر الصغير تحت العنوان')+
+      `<div><label>التصنيف</label><select data-i="${i}" data-k="category">${CATS.map(c=>`<option ${c==p.category?'selected':''}>${c}</option>`).join('')}</select></div>`+
+      inp(i,'driveId','لينك أو كود الفيديو على الدرايف')+inp(i,'desc','الوصف',1,1)+inp(i,'role','دورك في المشروع',1)+
+      inp(i,'altDriveId','نسخة تانية من الفيديو (اختياري)')+inp(i,'altLabel','اسم النسخة التانية (مثلاً AR)');
+    }else{
+      h+=inp(i,'titleAr','العنوان (عربي)')+inp(i,'title','العنوان (English)')+inp(i,'tagAr','النوع (عربي)')+inp(i,'tag','النوع (English)')+
+      inp(i,'driveId','لينك أو كود الفيديو على الدرايف',1)+inp(i,'descAr','الوصف (عربي)',1,1)+inp(i,'desc','الوصف (English)',1,1);
+    }
+    h+=`</div><div class="ops"><span class="num">#${i+1}</span>
+      <button onclick="mv(${i},-1)">⬆ لفوق</button><button onclick="mv(${i},1)">⬇ لتحت</button>
+      ${cur==1?`<label class="chk"><input type="checkbox" ${p.featured?'checked':''} onchange="arr()[${i}].featured=this.checked;mark()"> يظهر في «أهم الأعمال»</label>`:''}
+      <button onclick="window.open('https://drive.google.com/file/d/${esc(p.driveId)}/view','_blank')">▶ تشغيل</button>
+      <button class="del" onclick="rm(${i})">🗑 حذف</button></div></div></div>`;
+  });
+  $('list').innerHTML=h||'<p class="hint">مفيش فيديوهات لسه.</p>';
+}
+
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.c){data.EDITS_CLIENT[t.dataset.c]=t.value;return mark()}
+  if(t.dataset.k){let v=t.value;if(/driveId$/i.test(t.dataset.k))v=driveId(v);arr()[+t.dataset.i][t.dataset.k]=v;mark()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k&&/driveId$/i.test(t.dataset.k)){t.value=driveId(t.value);render()}});
+
+function mv(i,d){const L=arr(),j=i+d;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];mark();render()}
+function rm(i){if(!confirm('متأكد إنك عايز تحذف الفيديو ده من البورتفوليو؟'))return;arr().splice(i,1);mark();render()}
+function add(){
+  const link=prompt('الصق لينك الفيديو من جوجل درايف:');if(!link)return;const id=driveId(link);
+  if(cur==1)data.PROJECTS.unshift({id:'p-'+Date.now().toString(36),title:'مشروع جديد',subtitle:'',category:'Commercial',driveId:id,desc:'',role:'Concept, AI Production, Editing',featured:false});
+  else data.EDITS.unshift({titleAr:'فيديو جديد',title:'New video',tagAr:'موشن جرافيك',tag:'Motion graphics',driveId:id,descAr:'',desc:''});
+  mark();render();scrollTo({top:0,behavior:'smooth'});
+}
+
+const clean=L=>L.map(o=>{const r={};for(const k in o){const v=o[k];if(v!==''&&v!=null&&!(k=='featured'&&!v))r[k]=v}return r});
+async function put(p,content,msg){
+  const r=await fetch(API+p,{method:'PUT',headers:H(),body:JSON.stringify({message:msg,content:b64e(content),sha:sha[p],branch:BR})});
+  if(!r.ok)throw new Error(r.status==409?'الملف اتغيّر من مكان تاني، اعمل تحديث للصفحة':'GitHub رفض الحفظ ('+r.status+')');
+  sha[p]=(await r.json()).content.sha;
+}
+async function save(){
+  const b=$('saveBtn');b.disabled=true;b.textContent='⏳ بيحفظ...';
+  try{
+    const head='/* ملف ده بيتعدل تلقائي من صفحة الإعدادات admin.html */\n';
+    await put('data/projects.js',head+'window.PROJECTS = '+JSON.stringify(clean(data.PROJECTS),null,2)+';\n','Update projects from admin');
+    await put('data/edits.js',head+'window.EDITS_CLIENT = '+JSON.stringify(data.EDITS_CLIENT,null,2)+';\n\nwindow.EDITS = '+JSON.stringify(clean(data.EDITS),null,2)+';\n','Update edits from admin');
+    dirty=false;b.textContent='💾 حفظ ونشر';toast('✅ اتحفظ! الموقع هيتحدّث خلال دقيقة أو اتنين',4000);
+  }catch(e){b.textContent='💾 حفظ ونشر •';toast('❌ '+e.message,5000)}
+  b.disabled=false;
+}
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+</script>
+</body>
+</html>

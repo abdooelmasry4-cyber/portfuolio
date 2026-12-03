@@ -111,72 +111,7 @@
 
 <script src="data/projects.js"></script>
 <script src="data/projects-ar.js"></script>
-<script>
-/* =========================================================================
-   edits.js — قسم مونتاج الموشن جرافيك (عميل تداول)
-   لإضافة فيديو جديد: انسخ عنصر وغيّر driveId والعناوين والوصف.
-   driveId = الجزء اللي بعد /d/ في رابط الفيديو على الدرايف
-   thumb   = صورة الغلاف في assets/thumbnails (لو مش موجودة بياخد صورة من الدرايف)
-   ========================================================================= */
-
-window.EDITS_CLIENT = {
-  name: "Trading content creator",
-  nameAr: "صانع محتوى تداول",
-  note: "Trading education reels — avatar videos, AI animation and Arabic motion graphics.",
-  noteAr: "ريلز تعليم تداول — فيديوهات أفاتار، أنيميشن بالذكاء الاصطناعي، وموشن جرافيك عربي."
-};
-
-window.EDITS = [
-  { titleAr: "الاستاكوزا", title: "The Lobster", tagAr: "أنيميشن ورق", tag: "Paper animation",
-    driveId: "1Yeyb_VcpHsdczU3eLyizX_C893VnWHuV", thumb: "assets/thumbnails/ahmed-0.jpg",
-    descAr: "قصة بتتحكي كأنها مرسومة ومتقصوصة من ورق قديم. كل الرسومات والحركة اتعملت بالذكاء الاصطناعي، وبعدين في المونتاج ركّبنا الكلام اللي بيظهر مع الصوت والمؤثرات علشان الفكرة توصل بسرعة.",
-    desc: "A story told as if it were cut from old paper. Every drawing and movement was generated with AI; in the edit we added on-screen words synced to the voice, plus sound effects." },
-  { titleAr: "التعبان", title: "The Snake", tagAr: "سينما بالذكاء الاصطناعي", tag: "AI cinematic",
-    driveId: "1t4U9k0zoLuEtu_BekhBhua-OljCpTArC", thumb: "assets/thumbnails/ahmed-1.jpg",
-    descAr: "فيديو بشكل فيلم سينما: مشاهد واقعية جدًا لتعبان ومتداول قدام الشاشة — ومفيش ولا مشهد اتصور بكاميرا. كله اتولّد بالذكاء الاصطناعي، واحنا رتبناه في قصة ليها بداية ونهاية.",
-    desc: "A film-like piece: realistic scenes of a snake and a trader at his screens — none of it shot on a camera. All AI-generated, then cut into a story with a clear beginning and end." },
-  { titleAr: "الرافعة المالية", title: "Financial Leverage", tagAr: "موشن جرافيك", tag: "Motion graphics",
-    driveId: "1Ql942SxQQJviCfmOFhjv-UwUhj5rkJMk", thumb: "assets/thumbnails/ahmed-2.jpg",
-    descAr: "فكرة صعبة زي \"الرافعة المالية\" اتشرحت بأشكال ورسومات بسيطة بتتحرك على الشاشة — ميزان، أرقام، أسهم — علشان أي حد يفهمها حتى لو أول مرة يسمع عن التداول.",
-    desc: "A hard idea like financial leverage explained with simple moving shapes — a scale, numbers, arrows — so anyone gets it, even on day one." },
-  { titleAr: "الصفقة", title: "The Trade", tagAr: "موشن جرافيك", tag: "Motion graphics",
-    driveId: "1UE1AaxMRZwMigMhKteE5PYiQxyQb3bWS", thumb: "assets/thumbnails/ahmed-3.jpg",
-    descAr: "شارت تداول حقيقي اتحول لفيديو متحرك: بنوري خطوة بخطوة إمتى تدخل الصفقة وإمتى تخرج، والكلام المهم بيظهر ملوّن على الشاشة في نفس لحظة ما بيتقال.",
-    desc: "A real trading chart turned into motion: step by step, when to enter and when to exit, with key words popping on screen the moment they're spoken." },
-  { titleAr: "نفس الصفقة.. ربح مختلف", title: "Same Trade, Different Profit", tagAr: "موشن جرافيك", tag: "Motion graphics",
-    driveId: "1M9ee5EXb6KErAI1JOuYV06XCTaveUd_Z", thumb: "assets/thumbnails/ahmed-4.jpg",
-    descAr: "مقارنة بكروت وأرقام بتتحرك: إزاي نفس الصفقة بالظبط ممكن تجيبلك فلوس أكتر حسب الشركة اللي بتتعامل معاها. الأرقام بتتعد قدامك علشان الفرق يبان بعينك.",
-    desc: "A comparison built from animated cards and counters: how the exact same trade can earn more depending on the broker — the numbers count up so you see the gap." },
-  { titleAr: "الشنطة", title: "The Bag", tagAr: "أنيميشن ورق", tag: "Paper animation",
-    driveId: "1-mvSCFLphiS5CcEwbBBUAtXlIvi-_Uh8", thumb: "assets/thumbnails/ahmed-5.jpg",
-    descAr: "حكاية قصيرة بستايل الكتاب والورق القديم، كل صفحة بتقلب على مشهد جديد. الهدف إن الدرس يتحفظ كقصة مش كمعلومة جافة.",
-    desc: "A short tale in an old-book, paper style — every page turns to a new scene, so the lesson sticks as a story, not a dry fact." },
-  { titleAr: "تكمّل ولا تخرج؟", title: "Stay or Leave?", tagAr: "كرتون 2D", tag: "2D cartoon",
-    driveId: "1aUPbFqFXlNjKsVoNfjx8acFSDHErQ9vP", thumb: "assets/thumbnails/ahmed-6.jpg",
-    descAr: "شخصيات كرتون بتعيش الموقف قدامك: اتنين بيبدأوا بنفس الفلوس، وكل واحد بياخد قرار مختلف — وبتشوف النتيجة بنفسك. أسهل طريقة توصل بيها فكرة من غير ما تحس إنك بتذاكر.",
-    desc: "Cartoon characters act it out: two people start with the same money, make different choices — and you watch the result. The easiest way to land an idea without it feeling like a lesson." },
-  { titleAr: "الطريق المختصر", title: "The Shortcut", tagAr: "أنيميشن", tag: "Animation",
-    driveId: "13wYi7DXZYq-7n9NHuvfE2feBtg7m-0u6", thumb: "assets/thumbnails/ahmed-7.jpg",
-    descAr: "رسوم بسيطة لشخصيات بتطلع سلم النجاح، وواحد بيحاول ياخد طريق مختصر فيقع. 20 ثانية بس، بس الرسالة واضحة من غير ولا كلمة شرح زيادة.",
-    desc: "Simple stick figures climbing the ladder of success — one tries a shortcut and falls. Only 20 seconds, yet the message is crystal clear." },
-  { titleAr: "ردود على كومنتاتكم", title: "Answering Your Comments", tagAr: "أفاتار + موشن", tag: "Avatar + motion",
-    driveId: "1mGjHqCbXX7InJm8EyYmUto5A23DCF_Rn", thumb: "assets/thumbnails/ahmed-8.jpg",
-    descAr: "صاحب المحتوى بيرد على أسئلة المتابعين — بس من غير تصوير! ده \"أفاتار\": نسخة رقمية من صاحب المحتوى بشكله وصوته معمولة بالذكاء الاصطناعي. احنا ضفنا عليه شاشات وأيقونات وكلام متحرك بيوضّح كل إجابة.",
-    desc: "The client answers followers' questions — with no filming. It's an avatar: an AI digital twin with his face and voice. We layered in screens, icons and animated words that explain each answer." },
-  { titleAr: "الحلقة الأولى", title: "Episode 01", tagAr: "أفاتار + موشن", tag: "Avatar + motion",
-    driveId: "1877aqgEr8uBWCVs0nguj0dDcUexk2UCa", thumb: "assets/thumbnails/ahmed-9.jpg",
-    descAr: "أفاتار صاحب المحتوى بيتكلم، وبين كل جملة والتانية بتدخل شارتات وأرقام وكلمات ملوّنة تشد العين. ده بيخلّي الناس تكمّل الفيديو للآخر بدل ما تقلب.",
-    desc: "The client's avatar speaks while charts, numbers and colour-coded words cut in between lines — keeping viewers watching to the end instead of scrolling." },
-  { titleAr: "إدارة رأس المال", title: "Money Management", tagAr: "نصوص متحركة", tag: "Kinetic type",
-    driveId: "142fDQMxn8vi5QLcgHTJttPCwZHM_N3B0", thumb: "assets/thumbnails/ahmed-11.jpg",
-    descAr: "فيديو قايم على الكلام نفسه: كل كلمة مهمة بتنزل على الشاشة بحركة وإضاءة، بنفس إيقاع الصوت. ستايل بيخلّي حتى الكلام الطويل ممتع وسهل المتابعة.",
-    desc: "Built on the words themselves: every key word lands on screen with motion and light, on the rhythm of the voice — making even long talk easy to follow." },
-  { titleAr: "المتداول ولا المقامر؟", title: "Trader or Gambler?", tagAr: "موشن جرافيك", tag: "Motion graphics",
-    driveId: "1Sbpbi2TYd_zqtkhQJDGuVOnYaVHgUMHz", thumb: "assets/thumbnails/ahmed-12.jpg",
-    descAr: "مقارنة بين المتداول الصح واللي بيلعبها قمار — بكروت وأرقام وأيقونات بتتحرك بأسلوب الألعاب، علشان الفرق يبان في ثواني.",
-    desc: "The real trader versus the gambler — told with game-style animated cards, numbers and icons, so the difference is clear in seconds." }
-];
-</script>
+<script src="data/edits.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
