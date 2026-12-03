@@ -23,7 +23,7 @@ a{color:inherit;text-decoration:none}
 .eyebrow{font:600 12px Unbounded;letter-spacing:5px;color:#9fd8ff;text-shadow:0 0 10px #2f8cff;margin-bottom:16px}
 #hero-char{position:fixed;z-index:1;bottom:0;left:-4vw;height:100vh;aspect-ratio:.85;pointer-events:none;filter:drop-shadow(0 0 60px #2f8cff44);transition:opacity .6s,transform .8s cubic-bezier(.2,1,.3,1)}
 #face3d{width:100%;height:100%;display:block}
-body.deep #hero-char{opacity:.35;transform:scale(.9) translateX(-6vw)}
+body.deep #hero-char{opacity:.55}
 @media(max-width:820px){#hero-char{height:58vh;left:50%;transform:translateX(-50%);bottom:-2vh;opacity:.9}body.deep #hero-char{opacity:.12;transform:translateX(-50%) scale(.9)}}
 #say{position:fixed;z-index:15;left:max(31vw,380px);top:12vh;width:min(380px,40vw);background:linear-gradient(160deg,#0c1a3ef0,#060c22f0);border:1px solid #5fb0ff55;border-radius:22px 22px 22px 6px;padding:16px 18px;box-shadow:0 0 40px #2f8cff33;backdrop-filter:blur(10px);font-size:17px;line-height:1.75;opacity:0;transform:translateY(10px) scale(.95);transition:.45s cubic-bezier(.2,1,.3,1);pointer-events:none}
 #say.on{opacity:1;transform:none}#say b{display:block;font:600 11px Unbounded;letter-spacing:3px;color:var(--c);margin-bottom:4px}
@@ -104,19 +104,11 @@ footer{position:relative;z-index:5;padding:30px 4vw;color:var(--mute);border-top
 </nav>
 
 <main>
-<section id="hero"><div class="col">
-  <div class="eyebrow">AI VISUAL CREATOR · ADVERTISING PRODUCER</div>
-  <h1 class="h1"><span class="neon">أفكارك،</span><br><span class="nb">بتتصوّر بالذكاء الاصطناعي.</span></h1>
-  <p class="sub">إعلانات سينمائية، أفلام منتجات، ومونتاج موشن جرافيك — معمولين بالكامل بالذكاء الاصطناعي، بنفس جودة وانضباط الأفلام الحقيقية.</p>
-  <a class="btn p" href="#work">شوف الأعمال ↓</a>
-  <div class="stats"><div class="stat"><b class="neon" id="nP">60+</b><span>مشروع</span></div><div class="stat"><b class="neon">2023</b><span>بداية الشغل بالـAI</span></div><div class="stat"><b class="neon">100%</b><span>ذكاء اصطناعي</span></div></div>
-</div></section>
 
-<section id="work"><div class="col">
-  <div class="eyebrow">SELECTED WORK</div>
-  <h2 class="neon rv">الأعمال <span class="nb">بتشتغل لوحدها.</span></h2>
-  <p class="sub rv" style="margin:10px 0 0">انزل بالراحة… كل فيديو هيشتغل لوحده بالصوت.</p>
-  <div class="tabs"><button class="on" data-t="p">إعلانات وأفلام</button><button data-t="e">موشن جرافيك</button></div>
+
+<section id="work" style="padding-top:12vh"><div class="col">
+  <div class="eyebrow">A-ELMASRY · SELECTED WORK</div>
+  <div class="tabs" style="margin:0 0 2vh"><button class="on" data-t="p">إعلانات وأفلام</button><button data-t="e">موشن جرافيك</button></div>
   <div id="reel"></div>
 </div></section>
 
@@ -155,7 +147,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const P=window.PROJECTS||[],E=window.EDITS||[];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TH=id=>`https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
-$('#nP').textContent=(P.length+E.length)+'+';
+
 for(let i=0;i<28;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'vw';d.style.animationDuration=(14+Math.random()*20)+'s';d.style.animationDelay=(-Math.random()*30)+'s';$('#bg').appendChild(d)}
 
 let mx=.5,my=.5,talk=0,happy=0,analyser=null,data=null,muted=false;
@@ -165,9 +157,9 @@ let ty;function say(txt,ms){const el=$('#sayt');$('#say').classList.add('on');cl
 let AC=null;function ac(){try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();analyser=AC.createAnalyser();analyser.fftSize=64;data=new Uint8Array(analyser.frequencyBinCount);analyser.connect(AC.destination);AC.createMediaElementSource(vo).connect(analyser)}AC.resume()}catch(e){}}
 
 /* ===== enter gate (unlocks sound) ===== */
-const WELCOME=`أهلاً بيك في عالم عبده المصري! أنا «نوفا»، المساعد الرقمي بتاعه. عبده عامل أكتر من ${P.length+E.length} مشروع بالذكاء الاصطناعي، وشغّال في المجال من 2023. انزل تحت… والفيديوهات هتشتغل لوحدها 🚀`;
+const WELCOME=`أهلاً بيك في عالم عبده المصري! أنا «نوفا»، المساعد الرقمي بتاعه. عبده عامل أكتر من ${P.length+E.length} مشروع بالذكاء الاصطناعي، وشغّال في المجال من 2023. انزل وشوف الشغل… كل فيديو هيشتغل لوحده 🚀`;
 function afterIntro(){const it=$('#intro');if(it.dataset.done)return;it.dataset.done=1;it.classList.add('out');setTimeout(()=>{it.classList.remove('on');$('#iv').pause()},1300);
-  window.HEAD&&HEAD.start();setTimeout(()=>{happy=1;say(WELCOME,15000);vo.currentTime=0;vo.play().catch(()=>{})},1600)}
+  window.HEAD&&HEAD.start();setTimeout(()=>{happy=1;say(WELCOME,9000);vo.currentTime=0;vo.play().catch(()=>{})},1600);vo.onended=()=>{const f=$('.reel-item');if(f&&!curItem)activate(f)}}
 $('#enter').onclick=()=>{ac();$('#gate').classList.add('out');const it=$('#intro'),iv=$('#iv');it.classList.add('on');iv.muted=muted;
   iv.play().catch(()=>afterIntro());iv.onended=afterIntro;iv.ontimeupdate=()=>{if(iv.duration&&iv.currentTime>iv.duration-1.1)afterIntro()}};
 $('#skip').onclick=afterIntro;
@@ -188,7 +180,7 @@ function stop(){if(!curItem)return;curItem.querySelectorAll('video,iframe').forE
 function activate(el,force){
   if(curItem===el)return;stop();curItem=el;window.HEAD&&HEAD.look([.75,.6]);el.classList.add('act');vo.pause();
   const L=mode=='p'?P:E,x=L[+el.dataset.i],f=el.querySelector('.frame'),s=vsrc(x);
-  if(s){const v=document.createElement('video');v.src=s;v.playsInline=true;v.preload='auto';v.muted=muted;v.poster=TH(x.driveId);f.prepend(v);
+  if(s){const v=document.createElement('video');v.src=s;v.playsInline=true;v.preload='auto';v.setAttribute('preload','auto');v.muted=muted;v.poster=TH(x.driveId);f.prepend(v);
     try{if(AC)AC.createMediaElementSource(v).connect(analyser)}catch(e){}
     v.ontimeupdate=()=>{f.querySelector('.bar').style.width=(v.currentTime/v.duration*100||0)+'%'};
     v.onended=()=>{const nx=el.nextElementSibling;if(nx)nx.scrollIntoView({behavior:'smooth',block:'center'})};
@@ -198,13 +190,13 @@ function activate(el,force){
   }
   const t=mode=='p'?x.title:(x.titleAr||x.title);if(Math.random()<.45){happy=1;say(['ده من أحلى الشغل 🔥','ركّز في الإضاءة هنا 👀',`«${t}» — اتعمل كله بالـAI ✨`,'استنى آخره… 😉'][Math.floor(Math.random()*4)],2200)}
 }
-const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>=.6&&gateOpen())activate(en.target)})},{threshold:[.6]});
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>=.5&&gateOpen())activate(en.target)})},{threshold:[.5]});
 $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x==b));mode=b.dataset.t;stop();build()});
 build();
 
 /* ===== section reactions ===== */
 const LINES={services:'دي الخدمات اللي عبده بيقدّمها 👇',about:'ده عبده… العقل اللي ورا كل الشغل ده 🧠',contact:'متتردّدش… دوس واتساب ونبدأ مشروعك دلوقتي 💬'};
-const io2=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.id;document.body.classList.toggle('deep',id=='work');if(id!='work'){stop();window.HEAD&&HEAD.look(id=='contact'?[.3,.42]:null)}if(LINES[id]&&gateOpen()){happy=1;say(LINES[id])}}),{threshold:.35});
+const io2=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.id;document.body.classList.toggle('deep',id=='work');if(id!='work'){stop();window.HEAD&&HEAD.look(id=='contact'?[.3,.42]:null)}if(LINES[id]&&gateOpen()){happy=1;say(LINES[id])}}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
 $$('section').forEach(s=>io2.observe(s));
 const io3=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io3.unobserve(en.target)}}),{threshold:.15});$$('.rv').forEach(e=>io3.observe(e));
 })();
