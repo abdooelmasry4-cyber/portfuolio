@@ -507,12 +507,13 @@ if(id==='sdisc'){cart.disc=t.value;render()}else if(id==='spaid'){cart.paid=t.va
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='scust')cart.cid=+e.target.value||0;else if(id==='psup')pc.sid=e.target.value;else if(id==='xf'&&e.target.files[0])readX(e.target.files[0])});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
 render();
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')}catch(e){}
 
 /* ---------- 3D: tilt ---------- */
 document.addEventListener('pointermove',e=>{const t=e.target.closest?.('.tile,.bal');if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.transform=`perspective(700px) rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*12}deg) translateZ(6px)`;t.style.setProperty('--mx',x*100+'%');t.style.setProperty('--my',y*100+'%')},{passive:true});
 document.addEventListener('pointerout',e=>{const t=e.target.closest?.('.tile,.bal');if(t&&!t.contains(e.relatedTarget))t.style.transform=''},{passive:true});
 /* ---------- 3D: background scene ---------- */
-(function(){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=()=>{try{run()}catch(e){}};document.head.appendChild(sc);
+(function(){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(window.THREE){try{run()}catch(e){}}else{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=()=>{try{run()}catch(e){}};document.head.appendChild(sc)}
 function run(){const T=THREE,cv=$('#bg'),R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));
 const scene=new T.Scene();scene.fog=new T.Fog(0x06100d,8,26);const cam=new T.PerspectiveCamera(55,1,.1,60);cam.position.set(0,0,12);
 scene.add(new T.AmbientLight(0x406a5c,1.1));const d1=new T.DirectionalLight(0xffe2a0,1.6);d1.position.set(5,8,6);scene.add(d1);const p1=new T.PointLight(0x17a37c,2.2,30);p1.position.set(-6,-4,4);scene.add(p1);
