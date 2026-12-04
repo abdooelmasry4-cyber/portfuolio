@@ -42,7 +42,7 @@ a{color:inherit;text-decoration:none}
 .term{position:absolute;top:calc(100% + 70px);width:min(420px,88vw);font:500 12px ui-monospace,Consolas,monospace;color:#6fa8e8;direction:ltr;text-align:left;line-height:1.8;min-height:90px}
 .term i{color:#6fd3ff;font-style:normal}.term .okk{color:#2ee59d}
 #enter{position:absolute;top:calc(100% + 70px);font:900 20px Tajawal;color:#fff;background:linear-gradient(90deg,#1f6fff,#41a6ff);border:0;border-radius:99px;padding:16px 42px;cursor:pointer;box-shadow:0 0 40px #2f8cff88;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:.6s cubic-bezier(.2,1,.3,1);animation:pz 2s infinite;white-space:nowrap}
-#gate.ready #enter{opacity:1;transform:none;pointer-events:auto}#gate.ready .term{opacity:0;transition:.3s}
+#gate.ready #enter{opacity:1;transform:none;pointer-events:auto}#gate.ready .term{display:none}.term{pointer-events:none}
 #gate.ready .pct b{animation:fl2 .5s}@keyframes fl2{50%{color:#6fd3ff}}
 .corner{position:absolute;width:40px;height:40px;border:2px solid #6fd3ff;opacity:.6}.c1{top:24px;left:24px;border-right:0;border-bottom:0}.c2{top:24px;right:24px;border-left:0;border-bottom:0}.c3{bottom:24px;left:24px;border-right:0;border-top:0}.c4{bottom:24px;right:24px;border-left:0;border-top:0}
 @keyframes pz{50%{box-shadow:0 0 70px #2f8cffcc;transform:scale(1.04)}}
@@ -260,82 +260,104 @@ const io3=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-/* Holographic thread head — Abdo 3D scan */
+/* Holographic full-body host (Mixamo X Bot rig) woven from light threads */
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
 const cv=document.getElementById('face3d'),MOB=innerWidth<820;
 const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'low-power'});R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.25:1.6));
-const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.1,50);C.position.set(0,-.1,9.6);
-const U={t:{value:0},amp:{value:0},build:{value:0},scan:{value:-2},mouse:{value:new THREE.Vector2(-999,-999)},mouth:{value:new THREE.Vector3()},dens:{value:MOB?56.:76.},pr:{value:R.getPixelRatio()}};
-const vs=`uniform float t,amp;uniform vec3 mouth;varying vec3 vP;varying vec3 vN;varying vec3 vV;
-void main(){vec3 p=position;
- float m=exp(-pow(length((p.xy-mouth.xy)*vec2(1.,2.2)),2.)*14.)*step(mouth.z-.35,p.z);
- float below=smoothstep(mouth.y+.02,mouth.y-.12,p.y)*exp(-pow(p.x/.38,2.))*step(mouth.z-.45,p.z);
- p.y-=below*amp*.10;
- vP=p;vec4 mv=modelViewMatrix*vec4(p,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`;
-const fs=`uniform float t,amp,build,scan,dens,pr;uniform vec2 mouse;uniform vec3 mouth;varying vec3 vP;varying vec3 vN;varying vec3 vV;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.1,80);C.position.set(0,0,12);
+const U={t:{value:0},amp:{value:0},build:{value:-10},scan:{value:-50},mouse:{value:new THREE.Vector2(-999,-999)},dens:{value:MOB?.42:.55},pr:{value:R.getPixelRatio()}};
+const vs=`#include <common>
+#include <skinning_pars_vertex>
+varying vec3 vP;varying vec3 vN;varying vec3 vV;
+void main(){
+ #include <skinbase_vertex>
+ #include <begin_vertex>
+ #include <beginnormal_vertex>
+ #include <skinnormal_vertex>
+ #include <skinning_vertex>
+ vP=transformed;vec4 mv=modelViewMatrix*vec4(transformed,1.);vN=normalize(normalMatrix*objectNormal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`;
+const fs=`uniform float t,amp,build,scan,dens,pr;uniform vec2 mouse;varying vec3 vP;varying vec3 vN;varying vec3 vV;
 float hash(vec3 p){return fract(sin(dot(p,vec3(12.9,78.2,37.7)))*43758.5);}
 void main(){
- float y=vP.y+.012*sin(vP.x*9.+t*1.4)+.008*sin(vP.z*11.-t*1.1);
- float md=distance(gl_FragCoord.xy,mouse)/pr;float near=smoothstep(170.,0.,md);
+ float y=vP.y+.6*sin(vP.x*.35+t*1.4)+.4*sin(vP.z*.4-t*1.1);
+ float md=distance(gl_FragCoord.xy,mouse)/pr;float near=smoothstep(150.,0.,md);
  float k=y*dens;float d=abs(fract(k)-.5);float w=fwidth(k);
- float lw=.06+near*.06+amp*.05*exp(-pow(length(vP.xy-mouth.xy)*3.,2.));
+ float lw=.07+near*.07+amp*.04;
  float line=1.-smoothstep(lw,lw+w*1.2,d);
- float vk=atan(vP.x,vP.z)*16.;float vd=abs(fract(vk)-.5);float vline=(1.-smoothstep(.03,.03+fwidth(vk),vd))*.22;
- float fr=pow(1.-max(dot(normalize(vN),normalize(vV)),0.),2.2);
- float sc=exp(-pow((vP.y-scan)*7.,2.));
- float talkG=amp*exp(-pow(length((vP.xy-mouth.xy)*vec2(1.,1.6))*3.2,2.));
- float edge=build-vP.y;float vis=smoothstep(0.,.04,edge);float bEdge=exp(-pow(edge*14.,2.))*step(build,1.4);
- float a=(line*(.55+fr*.9)+vline*(.4+fr)+sc*.55*line+sc*.12+talkG*1.2*line+near*.25*line)*vis;
- a+=bEdge*(.6+hash(floor(vP*60.))*.8);
- vec3 col=mix(vec3(.30,.62,1.),vec3(.88,.96,1.),clamp(line*fr+sc+talkG+near*.6+bEdge,0.,1.));
- if(a<.01)discard;gl_FragColor=vec4(col*a*1.25,a);}`;
-const head=new THREE.Group();S.add(head);
-const eyes=[];const glowT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.18,'#bfe6ffee');g.addColorStop(.45,'#4fa8ff55');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
-let ready=false,mouthL=new THREE.Vector3();
-new GLTFLoader().load('head.glb',gl=>{
- let mesh;gl.scene.traverse(o=>{if(o.isMesh&&!mesh)mesh=o});
- const g=mesh.geometry.clone();g.computeBoundingBox();const bb=g.boundingBox,c=new THREE.Vector3();bb.getCenter(c);g.translate(-c.x,-c.y,-c.z);
- const sz=new THREE.Vector3();bb.getSize(sz);const s=2.6/sz.y;g.scale(s,s,s);g.computeVertexNormals();
- // find nose tip -> derive eyes and mouth
- const p=g.attributes.position;let nose=new THREE.Vector3(0,0,-99);for(let i=0;i<p.count;i++){if(p.getZ(i)>nose.z&&Math.abs(p.getX(i))<.15)nose.set(p.getX(i),p.getY(i),p.getZ(i))}
- const mouth=new THREE.Vector3(0,nose.y-.26,nose.z-.10);U.mouth.value.copy(mouth);mouthL.copy(mouth);
- // depth pre-pass so back threads are hidden
- const occ=new THREE.Mesh(g,new THREE.MeshBasicMaterial({colorWrite:false,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:8}));occ.renderOrder=0;head.add(occ);
- const holo=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,extensions:{derivatives:true}}));holo.renderOrder=1;head.add(holo);
- // occluder must follow the jaw too
- occ.material.onBeforeCompile=sh=>{sh.uniforms.amp=U.amp;sh.uniforms.mouth=U.mouth;sh.vertexShader=sh.vertexShader.replace('void main() {','uniform float amp;uniform vec3 mouth;\nvoid main() {').replace('#include <begin_vertex>','#include <begin_vertex>\nfloat below=smoothstep(mouth.y+.02,mouth.y-.12,transformed.y)*exp(-pow(transformed.x/.38,2.))*step(mouth.z-.45,transformed.z);transformed.y-=below*amp*.10;')};
- [-1,1].forEach(sd=>{const e=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:0x8fd6ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false}));
-  e.position.set(sd*.25,nose.y+.27,nose.z-.30);e.scale.setScalar(.26);e.material.opacity=0;head.add(e);eyes.push(e)});
- // dust particles around head
- const N=MOB?250:600,pg=new THREE.BufferGeometry(),pa=new Float32Array(N*3);for(let i=0;i<N;i++){const r=1.7+Math.random()*1.8,a=Math.random()*6.28,yy=(Math.random()-.5)*3.6;pa.set([Math.cos(a)*r,yy,Math.sin(a)*r],i*3)}
- pg.setAttribute('position',new THREE.BufferAttribute(pa,3));const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:.035,color:0x8fc8ff,map:glowT,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(dust);window.__dust=dust;
+ float fr=pow(1.-max(dot(normalize(vN),normalize(vV)),0.),2.);
+ float sc=exp(-pow((vP.y-scan)*.12,2.));
+ float edge=build-vP.y;float vis=smoothstep(0.,2.,edge);float bEdge=exp(-pow(edge*.25,2.))*step(build,185.);
+ float a=(line*(.5+fr*1.1)+sc*.6*line+sc*.1+near*.3*line+amp*.25*line)*vis;
+ a+=bEdge*(.6+hash(floor(vP*1.5))*.8);
+ vec3 col=mix(vec3(.30,.62,1.),vec3(.9,.97,1.),clamp(line*fr+sc+near*.6+bEdge,0.,1.));
+ if(a<.01)discard;gl_FragColor=vec4(col*a*1.3,a);}`;
+const body=new THREE.Group();S.add(body);
+const glowT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.18,'#bfe6ffee');g.addColorStop(.45,'#4fa8ff55');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+const eyes=[0,1].map(()=>{const e=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:0x8fd6ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false}));e.material.opacity=0;S.add(e);return e});
+const core=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:0x6fd3ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));core.material.opacity=0;S.add(core);
+let ready=false;const B={},REST=new Map();
+const SC=.02; // 180cm -> 3.6 units
+new FBXLoader().load('bot.fbx',o=>{
+ o.traverse(n=>{if(n.isBone){const k=n.name.replace('mixamorig','').replace(':','');(B[k]=B[k]||[]).push(n);REST.set(n,n.rotation.clone())}
+  if(n.isSkinnedMesh){n.frustumCulled=false;
+   const occ=n.clone();occ.material=new THREE.MeshBasicMaterial({colorWrite:false,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:8});occ.renderOrder=0;occ.bind(n.skeleton,n.bindMatrix);occ.frustumCulled=false;n.parent.add(occ);
+   n.material=new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,extensions:{derivatives:true}});n.renderOrder=1}});
+ o.scale.setScalar(SC);body.add(o);
+ const N=MOB?200:450,pg=new THREE.BufferGeometry(),pa=new Float32Array(N*3);for(let i=0;i<N;i++){const r=1.3+Math.random()*1.6,a=Math.random()*6.28,yy=Math.random()*4;pa.set([Math.cos(a)*r,yy,Math.sin(a)*r],i*3)}
+ pg.setAttribute('position',new THREE.BufferAttribute(pa,3));const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:.035,color:0x8fc8ff,map:glowT,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));body.add(dust);body.userData.dust=dust;
  ready=true;window.__headLoaded=true;
-});
+},undefined,()=>{window.__headLoaded=true});
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}size();addEventListener('resize',size);
-let mx=.5,my=.5,sx=.5,sy=.5,blink=0,nb=0,started=false,t0=0,look=null;
-addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight;const r=cv.getBoundingClientRect();U.mouse.value.set((e.clientX-r.left),(r.bottom-e.clientY))});
-const POSES={hero:[-.42,-.12,1],host:[-.87,-.55,.27],side:[-.55,-.1,.8],center:[0,-.05,.95]};let P0=[-.42,-.12,1],PT=P0.slice(),flashT=0;
-if(MOB){POSES.hero=[0,.12,.8];POSES.host=[-.62,-.66,.34];POSES.side=[0,.25,.5];POSES.center=[0,.2,.7]}
-window.HEAD={start(){started=true;t0=performance.now()},look(v){look=v},pose(n){PT=(POSES[n]||POSES.side).slice()},flash(){flashT=performance.now()},
- eyeXY(){if(!eyes.length)return[innerWidth*.12,innerHeight*.8];const v=new THREE.Vector3();eyes[0].getWorldPosition(v);const w=new THREE.Vector3();eyes[1].getWorldPosition(w);v.add(w).multiplyScalar(.5).project(C);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]}};
-const clock=new THREE.Clock();
+let mx=.5,my=.5,sx=.5,sy=.5,blink=0,nb=0,started=false,t0=0,look=null,waveT=-99,pointT=-99,flashT=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight;U.mouse.value.set(e.clientX,innerHeight-e.clientY)});
+// poses: [x (−1..1 of half width), feet y (−1..1 of half height), scale]
+const POSES={hero:[-.45,-.92,1],host:[-.88,-.98,.3],side:[-.6,-.9,.85],center:[0,-.9,.95]};
+if(MOB){POSES.hero=[0,-.95,.75];POSES.host=[-.7,-1,.36];POSES.side=[0,-.95,.55];POSES.center=[0,-.95,.7]}
+let P0=POSES.hero.slice(),PT=P0.slice(),walk=0,phase=0,face=0;
+window.HEAD={start(){started=true;t0=performance.now();waveT=performance.now()+2200},look(v){look=v},pose(n){PT=(POSES[n]||POSES.side).slice();if(n=='center')waveT=performance.now()+600},
+ flash(){flashT=performance.now();pointT=performance.now()},wave(){waveT=performance.now()},
+ eyeXY(){const v=eyes[0].position.clone().add(eyes[1].position).multiplyScalar(.5).project(C);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]}};
+function rot(name,x=0,y=0,z=0){(B[name]||[]).forEach(b=>{const r=REST.get(b);b.rotation.set(r.x+x,r.y+y,r.z+z)})}
+const clock=new THREE.Clock(),hv=new THREE.Vector3();
 (function loop(){
- const t=clock.getElapsedTime(),now=performance.now();U.t.value=t;
+ const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,now=performance.now();U.t.value=t;
  if(ready){
-  // intro: build the head from the neck up
-  const k=started?Math.min(1,(now-t0)/2600):0;U.build.value=-1.5+k*3.1;
-  const tx=look?look[0]:mx,ty=look?look[1]:my;sx+=(tx-sx)*.05;sy+=(ty-sy)*.05;
-  for(let q=0;q<3;q++)P0[q]+=(PT[q]-P0[q])*.06;
+  const k=started?Math.min(1,(now-t0)/2600):0;U.build.value=-5+k*195;
+  // move between poses (walk when far)
+  const dx=PT[0]-P0[0],dy=PT[1]-P0[1],dist=Math.hypot(dx,dy);
+  const sp=dist>.04?.028:.08;for(let q=0;q<3;q++)P0[q]+=(PT[q]-P0[q])*sp;
+  walk+=((dist>.04?1:0)-walk)*.1;phase+=dt*7*walk;
+  face+=((dist>.04?Math.sign(dx)*1.1:0)-face)*.08;
   const hH=Math.tan(C.fov*Math.PI/360)*C.position.z,hW=hH*C.aspect;
-  head.position.set(P0[0]*hW,P0[1]*hH+Math.sin(t*1.1)*.03,0);head.scale.setScalar(P0[2]);
-  if(window.__dust){window.__dust.position.copy(head.position);window.__dust.scale.setScalar(P0[2])}
-  const hx=(P0[0]+1)/2;head.rotation.y=(sx-hx)*1.2+Math.sin(t*.35)*.05;head.rotation.x=(sy-.45)*.45+Math.sin(t*.5)*.02;
-  const amp=window.__amp?window.__amp():0;U.amp.value+=(amp-U.amp.value)*.4;
-  U.scan.value=1.5-((t*.35)%1)*3.6;
-  if(now>nb){blink=1;nb=now+2500+Math.random()*3000}blink=Math.max(0,blink-.1);
-  const fl=Math.max(0,1-(now-flashT)/700);eyes.forEach(e=>{e.material.opacity=Math.min(1,(k>.85?(k-.85)/.15:0)*(.85+U.amp.value*.4)+fl);const z=.26*(1+fl*2.5);e.scale.set(z,z*(1-blink*.9*(1-fl)),1)});
-  if(window.__dust)window.__dust.rotation.y=t*.03;
+  body.position.set(P0[0]*hW,P0[1]*hH,0);body.scale.setScalar(P0[2]);
+  const amp=window.__amp?window.__amp():0;U.amp.value+=(amp-U.amp.value)*.3;const a=U.amp.value;
+  // look at mouse (head/neck) — screen x of body
+  const bx=(P0[0]+1)/2,tx=look?look[0]:mx,ty=look?look[1]:my;sx+=(tx-sx)*.06;sy+=(ty-sy)*.06;
+  body.rotation.y=face+(sx-bx)*.35*(1-walk);
+  const br=Math.sin(t*1.6)*.03;
+  rot('Hips');body.children[0]&&(body.children[0].position.y=Math.abs(Math.sin(phase))*3*walk*SC);
+  rot('Spine',.04+br*.5+a*.05*Math.sin(t*4),0,0);rot('Spine1',br*.4);rot('Spine2',br*.3);
+  rot('Neck',(sy-.45)*.25,(sx-bx)*.6*(1-walk),0);rot('Head',(sy-.45)*.25+a*.08*Math.sin(t*7),(sx-bx)*.4*(1-walk),Math.sin(t*.7)*.04);
+  // legs: walk cycle
+  const s1=Math.sin(phase);rot('LeftUpLeg',-s1*.55*walk);rot('RightUpLeg',s1*.55*walk);
+  rot('LeftLeg',Math.max(0,s1)*.9*walk);rot('RightLeg',Math.max(0,-s1)*.9*walk);
+  // arms: idle / talk / wave / point / walk swing
+  const wv=Math.max(0,Math.min(1,(now-waveT)/300))*Math.max(0,Math.min(1,(waveT+2600-now)/300));
+  const pt=Math.max(0,Math.min(1,(now-pointT)/350))*Math.max(0,Math.min(1,(pointT+2200-now)/400));
+  const swing=s1*.35*walk,talkR=a*(.5+.4*Math.sin(t*5.3)),talkL=a*(.5+.4*Math.sin(t*4.4+1.3));
+  rot('RightArm',(1.25+br)*(1-wv)+(.05)*wv,0,swing*(1-wv)+talkR*.3);
+  rot('RightForeArm',-1.45*wv,0,(.25+talkR*.9)*(1-wv)+Math.sin(t*11)*.35*wv);
+  rot('LeftArm',(1.25+br)*(1-pt)+.3*pt,0,-swing*(1-pt)+.6*pt+talkL*.0);
+  rot('LeftForeArm',(.25+talkL*.9)*(1-pt)+.05*pt,0,0);
+  // eyes + core glow follow bones
+  const hb=(B.Head||[])[0];if(hb){hb.getWorldPosition(hv);const sc=body.scale.x;const fwd=new THREE.Vector3(Math.sin(body.rotation.y),0,Math.cos(body.rotation.y));const side=new THREE.Vector3(fwd.z,0,-fwd.x);
+   if(now>nb){blink=1;nb=now+2500+Math.random()*3000}blink=Math.max(0,blink-.12);const fl=Math.max(0,1-(now-flashT)/700);
+   eyes.forEach((e,i)=>{e.position.copy(hv).addScaledVector(side,(i?1:-1)*.075*sc).addScaledVector(fwd,.17*sc).add(new THREE.Vector3(0,.16*sc,0));
+    const z=.16*sc*(1+fl*2.5);e.scale.set(z,z*(1-blink*.9*(1-fl)),1);e.material.opacity=Math.min(1,(k>.9?(k-.9)*10:0)*(.85+a*.4)+fl)})}
+  const sp2=(B.Spine2||[])[0];if(sp2){sp2.getWorldPosition(hv);core.position.copy(hv).add(new THREE.Vector3(Math.sin(body.rotation.y),0,Math.cos(body.rotation.y)).multiplyScalar(.2*body.scale.x));core.scale.setScalar((.5+a*.6+Math.sin(t*3)*.05)*body.scale.x);core.material.opacity=k>.6?.8:0}
+  U.scan.value=190-((t*.3)%1)*220;
+  if(body.userData.dust)body.userData.dust.rotation.y=t*.04;
  }
  R.render(S,C);requestAnimationFrame(loop);
 })();
