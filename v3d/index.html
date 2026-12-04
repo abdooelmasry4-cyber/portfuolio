@@ -55,28 +55,30 @@ section{padding:14vh 0}
 h2{font-weight:900;font-size:clamp(40px,5.5vw,84px);line-height:1.1;margin-bottom:10px}
 html{scroll-snap-type:y proximity}
 #work{padding:0}#work .col{width:100%;max-width:none;margin:0}
+.reel-item.v .meta{inset-inline-start:18px;bottom:18px}.reel-item.v .meta b{font-size:22px}
 .wtabs{position:fixed;top:74px;left:50%;transform:translateX(-50%);z-index:19;display:flex;gap:6px;background:#0a1430aa;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:99px;padding:5px;opacity:0;pointer-events:none;transition:.4s}
 body.inwork .wtabs{opacity:1;pointer-events:auto}
 .wtabs button{font:inherit;font-size:14px;color:var(--ink);background:none;border:0;padding:7px 16px;border-radius:99px;cursor:pointer}.wtabs button.on{background:var(--b)}
-.reel-item{position:relative;height:100vh;height:100svh;scroll-snap-align:start;overflow:hidden;background:#02040c}
-.reel-item .frame{position:absolute;inset:0;background:#02040c center/cover no-repeat;clip-path:circle(0% at var(--cx,20%) var(--cy,60%));transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+.reel-item{position:relative;height:100vh;height:100svh;scroll-snap-align:center;display:grid;place-items:center}
+.reel-item .card{position:relative;width:min(1120px,72vw);aspect-ratio:16/9;max-height:74vh;border-radius:26px;overflow:hidden;background:#050a18;border:1px solid #5fb0ff44;box-shadow:0 40px 120px #000c,0 0 70px #2f8cff33;transform:scale(.92);opacity:.5;transition:transform 1s cubic-bezier(.2,1,.3,1),opacity .8s,box-shadow .8s}
+.reel-item.act .card{transform:none;opacity:1;box-shadow:0 40px 120px #000c,0 0 90px #2f8cff66;border-color:#6fd3ff99}
+.reel-item.v .card{aspect-ratio:9/16;width:auto;height:78vh}
+.reel-item .frame{position:absolute;inset:0;background:#050a18 center/cover no-repeat;clip-path:circle(0% at var(--cx,20%) var(--cy,60%));transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
 .reel-item.act .frame{clip-path:circle(150% at var(--cx,20%) var(--cy,60%))}
-.reel-item .ghost{position:absolute;inset:0;background:center/cover no-repeat;filter:blur(30px) brightness(.35);transform:scale(1.1)}
+.reel-item .ghost{position:absolute;inset:0;background:center/cover no-repeat;filter:blur(18px) brightness(.5);transform:scale(1.1)}
 .reel-item video,.reel-item iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:transparent}
-.reel-item.v video{object-fit:contain}
-.reel-item.v .frame{background-size:contain;background-color:transparent}
-.reel-item .meta{position:absolute;z-index:4;bottom:7vh;inset-inline-start:5vw;max-width:60vw;opacity:0;transform:translateY(30px);transition:1s .7s cubic-bezier(.2,1,.3,1);text-align:start}
+.reel-item .meta{position:absolute;z-index:4;bottom:26px;inset-inline-start:28px;max-width:70%;opacity:0;transform:translateY(30px);transition:1s .7s cubic-bezier(.2,1,.3,1);text-align:start}
 .reel-item.act .meta{opacity:1;transform:none}
-.reel-item .meta b{display:block;font-size:clamp(30px,4.5vw,64px);font-weight:900;line-height:1.1}
+.reel-item .meta b{display:block;font-size:clamp(22px,3vw,44px);font-weight:900;line-height:1.1}
 .reel-item .meta small{font-size:17px;color:#cfe0ff;text-shadow:0 2px 12px #000}
-.reel-item .num{position:absolute;z-index:4;top:13vh;inset-inline-start:5vw;font:800 15px Unbounded;color:var(--c);letter-spacing:3px;text-shadow:0 0 10px #2f8cff}
+.reel-item .num{position:absolute;z-index:4;top:22px;inset-inline-start:28px;font:800 15px Unbounded;color:var(--c);letter-spacing:3px;text-shadow:0 0 10px #2f8cff}
 .reel-item .shade{position:absolute;inset:0;z-index:3;background:linear-gradient(0deg,#000c,transparent 40%),linear-gradient(180deg,#0008,transparent 25%);pointer-events:none}
 .reel-item .bar{position:absolute;bottom:0;left:0;height:3px;background:linear-gradient(90deg,#41a6ff,#6fd3ff);width:0;z-index:5;box-shadow:0 0 12px #2f8cff}
 .reel-item .tap{position:absolute;inset:0;z-index:4;display:grid;place-items:center;cursor:pointer}
 .reel-item .tap span{width:84px;height:84px;border-radius:50%;background:#ffffffe6;color:#000;display:grid;place-items:center;font-size:26px;box-shadow:0 0 50px #2f8cff}
 .reel-item.playing .tap{display:none}
-.reel-item .snd{position:absolute;z-index:5;bottom:7vh;inset-inline-end:5vw;width:50px;height:50px;border-radius:50%;border:1px solid #ffffff44;background:#0008;color:#fff;font-size:18px;cursor:pointer}
-body.inwork #say{left:3vw;right:auto;top:auto;bottom:33vh;width:min(330px,80vw)}
+.reel-item .snd{position:absolute;z-index:5;bottom:24px;inset-inline-end:24px;width:50px;height:50px;border-radius:50%;border:1px solid #ffffff44;background:#0008;color:#fff;font-size:18px;cursor:pointer}
+body.inwork #say{left:1.5vw;right:auto;top:auto;bottom:40vh;width:min(250px,80vw);font-size:15px}
 .reel-item:not(.act) .tap{display:none}
 #burst{position:fixed;z-index:13;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;pointer-events:none;opacity:0;box-shadow:0 0 30px 12px #9fe0ff,0 0 120px 60px #2f8cff88;background:#fff}
 #burst.go{animation:bu .9s ease-out}@keyframes bu{0%{opacity:1;transform:scale(.3)}60%{opacity:.9}100%{opacity:0;transform:scale(6)}}
@@ -119,6 +121,14 @@ footer{position:relative;z-index:5;padding:30px 4vw;color:var(--mute);border-top
 <main>
 
 
+<section id="hero"><div class="col">
+  <div class="eyebrow">AI VISUAL CREATOR · ADVERTISING PRODUCER</div>
+  <h1 class="h1"><span class="neon">أفكارك،</span><br><span class="nb">بتتصوّر بالذكاء الاصطناعي.</span></h1>
+  <p class="sub">إعلانات سينمائية، أفلام منتجات، ومونتاج موشن جرافيك — معمولين بالكامل بالذكاء الاصطناعي، بنفس جودة وانضباط الأفلام الحقيقية.</p>
+  <a class="btn p" href="#work">شوف الأعمال ↓</a>
+  <div class="stats"><div class="stat"><b class="neon" id="nP">60+</b><span>مشروع</span></div><div class="stat"><b class="neon">2023</b><span>بداية الشغل بالـAI</span></div><div class="stat"><b class="neon">100%</b><span>ذكاء اصطناعي</span></div></div>
+</div></section>
+
 <section id="work" style="padding-top:12vh"><div class="col">
   
   <div class="wtabs"><button class="on" data-t="p">إعلانات وأفلام</button><button data-t="e">موشن جرافيك</button></div>
@@ -159,6 +169,7 @@ footer{position:relative;z-index:5;padding:30px 4vw;color:var(--mute);border-top
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const P=(window.PROJECTS||[]).filter(x=>!x.hidden),E=(window.EDITS||[]).filter(x=>!x.hidden);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const _np=()=>{const e=document.getElementById('nP');if(e)e.textContent=(P.length+E.length)+'+'};setTimeout(_np);
 const TH=x=>x.poster?'../'+x.poster:`https://drive.google.com/thumbnail?id=${x.driveId}&sz=w1600`;
 
 for(let i=0;i<28;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'vw';d.style.animationDuration=(14+Math.random()*20)+'s';d.style.animationDelay=(-Math.random()*30)+'s';$('#bg').appendChild(d)}
@@ -170,24 +181,24 @@ let ty;function say(txt,ms){const el=$('#sayt');$('#say').classList.add('on');cl
 let AC=null;function ac(){try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();analyser=AC.createAnalyser();analyser.fftSize=64;data=new Uint8Array(analyser.frequencyBinCount);analyser.connect(AC.destination);AC.createMediaElementSource(vo).connect(analyser)}AC.resume()}catch(e){}}
 
 /* ===== enter gate (unlocks sound) ===== */
-const WELCOME=`أهلاً بيك في عالم عبده المصري! أنا «نوفا»، المساعد الرقمي بتاعه. عبده عامل أكتر من ${P.length+E.length} مشروع بالذكاء الاصطناعي، وشغّال في المجال من 2023. انزل وشوف الشغل… كل فيديو هيشتغل لوحده 🚀`;
+const WELCOME=`أهلاً بيك في عالم عبده المصري! أنا «نوفا»، المساعد الرقمي بتاعه. عبده عامل أكتر من ${P.length+E.length} مشروع بالذكاء الاصطناعي، وشغّال في المجال من 2023. انزل تحت وشوف الشغل… كل فيديو هيشتغل لوحده 🚀`;
 function afterIntro(){const it=$('#intro');if(it.dataset.done)return;it.dataset.done=1;it.classList.add('out');setTimeout(()=>{it.classList.remove('on');$('#iv').pause()},1300);
-  window.HEAD&&HEAD.start();window.HEAD&&HEAD.pose('hero');setTimeout(()=>{happy=1;say(WELCOME,9000);vo.currentTime=0;vo.play().catch(()=>{})},1600);const go=()=>{if(welcomed)return;welcomed=true;const f=$('.reel-item');if(f&&!curItem)activate(f)};vo.onended=go;setTimeout(go,16000);addEventListener('scroll',()=>{if(scrollY>40&&!welcomed){go()}},{passive:true})}
+  window.HEAD&&HEAD.start();window.HEAD&&HEAD.pose('hero');setTimeout(()=>{happy=1;say(WELCOME,9000);vo.currentTime=0;vo.play().catch(()=>{})},1600);}
 $('#enter').onclick=()=>{ac();$('#gate').classList.add('out');const it=$('#intro'),iv=$('#iv');it.classList.add('on');iv.muted=muted;
   iv.play().catch(()=>afterIntro());iv.onended=afterIntro;iv.ontimeupdate=()=>{if(iv.duration&&iv.currentTime>iv.duration-1.1)afterIntro()}};
 $('#skip').onclick=afterIntro;
 $('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇':'🔊';vo.muted=muted;$$('video').forEach(v=>v.muted=muted)};
 
 /* ===== video reel: autoplay with sound while scrolling ===== */
-let mode='p',curItem=null,welcomed=false;
+let mode='p',curItem=null,welcomed=true;
 const vsrc=x=>x.video?(/^https?:/.test(x.video)?x.video:'../'+x.video):'';
 const gateOpen=()=>$('#gate').classList.contains('out');
 function build(){
   const L=mode=='p'?P:E,v=mode=='e';
   $('#reel').innerHTML=L.map((x,i)=>{const t=v?(x.titleAr||x.title):x.title,s=v?(x.tagAr||x.tag||''):(x.subtitle||x.category||'');
-    return `<div class="reel-item ${v?'v':''}" data-i="${i}">${v?`<div class="ghost" style="background-image:url('${TH(x)}')"></div>`:''}<div class="frame" style="background-image:url('${TH(x)}')"></div><div class="shade"></div>
+    return `<div class="reel-item ${v?'v':''}" data-i="${i}"><div class="card">${v?`<div class="ghost" style="background-image:url('${TH(x)}')"></div>`:''}<div class="frame" style="background-image:url('${TH(x)}')"></div><div class="shade"></div>
     <span class="num">${String(i+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}</span>
-    <div class="meta"><b class="neon">${esc(t)}</b><small>${esc(s)}</small></div><div class="tap"><span>▶</span></div><button class="snd">${muted?'🔇':'🔊'}</button><div class="bar"></div></div>`}).join('');
+    <div class="meta"><b class="neon">${esc(t)}</b><small>${esc(s)}</small></div><div class="tap"><span>▶</span></div><button class="snd">${muted?'🔇':'🔊'}</button><div class="bar"></div></div></div>`}).join('');
   $$('.reel-item').forEach(el=>{io.observe(el);el.querySelector('.tap').onclick=()=>{ac();activate(el,true)};el.querySelector('.snd').onclick=()=>$('#mute').click()});
 }
 function stop(){if(!curItem)return;const it=curItem;it.querySelectorAll('video,iframe').forEach(n=>{try{n.pause&&n.pause()}catch(e){}n.remove()});it.classList.remove('act','playing');curItem=null}
@@ -196,8 +207,8 @@ function activate(el,force){
   window.HEAD&&HEAD.pose('host');
   const L=mode=='p'?P:E,x=L[+el.dataset.i],f=el.querySelector('.frame'),s=vsrc(x);
   // the hologram "projects" the video from its eyes
-  const r=el.getBoundingClientRect(),e=window.HEAD&&HEAD.eyeXY?HEAD.eyeXY():[innerWidth*.15,innerHeight*.75];
-  el.style.setProperty('--cx',(e[0]-r.left)+'px');el.style.setProperty('--cy',(e[1]-r.top)+'px');
+  const r=el.querySelector('.card').getBoundingClientRect(),e=window.HEAD&&HEAD.eyeXY?HEAD.eyeXY():[innerWidth*.15,innerHeight*.75];
+  el.querySelector('.card').style.setProperty('--cx',(e[0]-r.left)+'px');el.querySelector('.card').style.setProperty('--cy',(e[1]-r.top)+'px');
   const b=$('#burst');b.style.left=e[0]+'px';b.style.top=e[1]+'px';b.classList.remove('go');void b.offsetWidth;b.classList.add('go');window.HEAD&&HEAD.flash();
   requestAnimationFrame(()=>el.classList.add('act'));
   setTimeout(()=>{if(curItem!==el)return;
@@ -217,7 +228,7 @@ build();
 
 /* ===== section reactions ===== */
 const LINES={services:'دي الخدمات اللي عبده بيقدّمها 👇',about:'ده عبده… العقل اللي ورا كل الشغل ده 🧠',contact:'متتردّدش… دوس واتساب ونبدأ مشروعك دلوقتي 💬'};
-const io2=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.id;document.body.classList.toggle('inwork',id=='work');if(id!='work'){stop();window.HEAD&&HEAD.pose(id=='contact'?'center':'side');window.HEAD&&HEAD.look(id=='contact'?[.5,.42]:null)}if(LINES[id]&&gateOpen()){happy=1;say(LINES[id])}}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
+const io2=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.id;document.body.classList.toggle('inwork',id=='work');if(id!='work'){stop();window.HEAD&&HEAD.pose(id=='hero'?'hero':id=='contact'?'center':'side');window.HEAD&&HEAD.look(id=='contact'?[.5,.42]:null)}if(LINES[id]&&gateOpen()){happy=1;say(LINES[id])}}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
 $$('section').forEach(s=>io2.observe(s));
 const io3=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io3.unobserve(en.target)}}),{threshold:.15});$$('.rv').forEach(e=>io3.observe(e));
 })();
@@ -279,7 +290,7 @@ new GLTFLoader().load('head.glb',gl=>{
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}size();addEventListener('resize',size);
 let mx=.5,my=.5,sx=.5,sy=.5,blink=0,nb=0,started=false,t0=0,look=null;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight;const r=cv.getBoundingClientRect();U.mouse.value.set((e.clientX-r.left),(r.bottom-e.clientY))});
-const POSES={hero:[-.42,-.12,1],host:[-.82,-.6,.3],side:[-.55,-.1,.8],center:[0,-.05,.95]};let P0=[-.42,-.12,1],PT=P0.slice(),flashT=0;
+const POSES={hero:[-.42,-.12,1],host:[-.87,-.55,.27],side:[-.55,-.1,.8],center:[0,-.05,.95]};let P0=[-.42,-.12,1],PT=P0.slice(),flashT=0;
 if(MOB){POSES.hero=[0,.12,.8];POSES.host=[-.62,-.66,.34];POSES.side=[0,.25,.5];POSES.center=[0,.2,.7]}
 window.HEAD={start(){started=true;t0=performance.now()},look(v){look=v},pose(n){PT=(POSES[n]||POSES.side).slice()},flash(){flashT=performance.now()},
  eyeXY(){if(!eyes.length)return[innerWidth*.12,innerHeight*.8];const v=new THREE.Vector3();eyes[0].getWorldPosition(v);const w=new THREE.Vector3();eyes[1].getWorldPosition(w);v.add(w).multiplyScalar(.5).project(C);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]}};
