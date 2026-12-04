@@ -54,7 +54,7 @@ main{max-width:860px;margin:auto;padding:18px}
 <div id="app" style="display:none">
 <header>
   <h1>🎬 استوديو <b>A-ELMASRY</b></h1>
-  <button class="ghost" onclick="open('v3d/','_blank')">👁 الموقع</button>
+  <button class="ghost" onclick="open('v3d/','_blank')">👁 الموقع</button><button class="ghost" onclick="relog()">🔑 تغيير المفتاح</button>
   <button class="save" id="saveBtn" onclick="save()">💾 حفظ ونشر</button>
 </header>
 <main>
@@ -83,6 +83,7 @@ const titleOf=x=>cur==1?x.title:(x.titleAr||x.title);
 
 try{TOKEN=localStorage.getItem('pf_tok')||''}catch(e){}
 if(TOKEN)start();
+function relog(){try{localStorage.removeItem('pf_tok')}catch(e){}location.reload()}
 function login(){TOKEN=$('tok').value.trim();if(TOKEN)start()}
 async function getFile(p){const r=await fetch(API+p+'?ref='+BR+'&t='+Date.now(),{headers:H(),cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();sha[p]=j.sha;return b64d(j.content)}
 async function start(){try{const[a,b]=await Promise.all([getFile('data/projects.js'),getFile('data/edits.js')]);const w={};new Function('window',a+'\n'+b)(w);
@@ -149,13 +150,13 @@ async function upload(x,f){
     const pb=await posterOf(f);if(pb){const p=base.replace(/\.[^.]+$/,'')+'.jpg';await putRaw(p,new Uint8Array(await pb.arrayBuffer()),'Upload poster');x.poster=p}
     await putRaw(base,new Uint8Array(await f.arrayBuffer()),'Upload video '+f.name,p=>{x._up=Math.round(p*100);const it=document.querySelector(`.item[data-i="${arr().indexOf(x)}"] .prog i`);if(it)it.style.width=x._up+'%'});
     x.video=base;delete x._up;mark();render();toast('✅ «'+titleOf(x)+'» اترفع — متنساش «حفظ ونشر»',4000);
-  }catch(e){delete x._up;render();toast('❌ الرفع فشل ('+e.message+') — جرّب تاني',6000)}
+  }catch(e){delete x._up;render();toast(e.message=='403'||e.message=='401'?'❌ المفتاح مش معاه صلاحية الكتابة — دوس «🔑 تغيير المفتاح»':'❌ الرفع فشل ('+e.message+') — جرّب تاني',8000)}
   uploading--;
 }
 
 const clean=L=>L.map(o=>{const r={};for(const k in o){if(k[0]=='_')continue;const v=o[k];if(v!==''&&v!=null&&v!==false)r[k]=v}return r});
 async function put(p,content,msg){const r=await fetch(API+p,{method:'PUT',headers:H(),body:JSON.stringify({message:msg,content:b64e(new TextEncoder().encode(content)),sha:sha[p],branch:BR})});
-  if(!r.ok)throw new Error(r.status==409?'الملف اتغيّر من مكان تاني — اعمل تحديث للصفحة':'GitHub رفض الحفظ ('+r.status+')');sha[p]=(await r.json()).content.sha}
+  if(!r.ok)throw new Error(r.status==409?'الملف اتغيّر من مكان تاني — اعمل تحديث للصفحة':r.status==403||r.status==401?'المفتاح مش معاه صلاحية الكتابة (403) — دوس «🔑 تغيير المفتاح» وحط مفتاح فيه Contents: Read and write':'GitHub رفض الحفظ ('+r.status+')');sha[p]=(await r.json()).content.sha}
 async function save(){
   if(uploading)return toast('⏳ استنى لحد ما الفيديوهات تخلص رفع');
   const b=$('saveBtn');b.disabled=true;b.textContent='⏳ بيحفظ…';
