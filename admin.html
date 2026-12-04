@@ -4,165 +4,168 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>إعدادات البورتفوليو — A-ELMASRY</title>
+<title>استوديو البورتفوليو — A-ELMASRY</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#060b1a;--card:#0d1630;--line:#1c2b55;--blue:#2f8cff;--glow:#5fb0ff;--txt:#e8efff;--mut:#8a9bc4;--red:#ff4d6a;--grn:#2ee59d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#10265c 0,transparent 60%),var(--bg);color:var(--txt);font:15px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif}
-header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:12px 18px;background:#060b1ae6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header h1{font-size:17px;margin:0;flex:1;letter-spacing:.5px}header h1 b{color:var(--glow);text-shadow:0 0 12px var(--blue)}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#12204a;color:var(--txt);border-radius:10px;padding:7px 14px}
-button:hover{border-color:var(--blue)}.pri{background:linear-gradient(90deg,#1f6fff,#3fa2ff);border:0;font-weight:700;box-shadow:0 0 18px #2f8cff66}
-.del{color:var(--red)}main{max-width:1000px;margin:auto;padding:18px}
-.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.tabs button.on{background:var(--blue);border-color:var(--blue)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:170px 1fr;gap:14px}
-.card img{width:170px;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#000;border:1px solid var(--line)}
-.vert img{aspect-ratio:9/16;width:120px}.vert{grid-template-columns:120px 1fr}
-.f{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.f .w{grid-column:1/-1}
-label{font-size:12px;color:var(--mut);display:block}input,textarea,select{width:100%;font:inherit;color:var(--txt);background:#081127;border:1px solid var(--line);border-radius:8px;padding:6px 9px}
-textarea{min-height:58px;resize:vertical}input:focus,textarea:focus{outline:0;border-color:var(--blue)}
-.ops{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center}.num{color:var(--glow);font-weight:800}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:460px;margin:60px auto}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#12204a;border:1px solid var(--blue);padding:10px 20px;border-radius:12px;display:none;z-index:9}
-.hint{color:var(--mut);font-size:13px}.chk{display:flex;gap:6px;align-items:center}.chk input{width:auto}
-@media(max-width:640px){.card,.vert{grid-template-columns:1fr}.card img{width:100%}.f{grid-template-columns:1fr}}
+:root{--bg:#050a18;--card:#0c1530;--line:#1d2d58;--b:#2f8cff;--c:#6fd3ff;--t:#eef4ff;--m:#8fa3cc;--r:#ff5470;--g:#2ee59d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 90% -10%,#12306e,transparent 60%),var(--bg);color:var(--t);font:16px/1.6 Tajawal,system-ui,sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;color:var(--t)}
+input{width:100%;font:inherit;color:var(--t);background:#071027;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+input:focus{outline:0;border-color:var(--b)}
+header{position:sticky;top:0;z-index:9;display:flex;gap:10px;align-items:center;padding:12px 18px;background:#050a18e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header h1{flex:1;margin:0;font-size:19px;font-weight:900}header h1 b{color:var(--c);text-shadow:0 0 12px var(--b)}
+.save{background:linear-gradient(90deg,#1f6fff,#41a6ff);padding:11px 22px;font-weight:900;font-size:17px;box-shadow:0 0 20px #2f8cff66}
+.save.dirty{animation:pz 1.4s infinite}@keyframes pz{50%{box-shadow:0 0 40px #2f8cffcc}}
+.ghost{background:#13224a;padding:10px 16px}
+main{max-width:860px;margin:auto;padding:18px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1;background:var(--card);border:1px solid var(--line);padding:14px;font-size:17px;font-weight:700}
+.tabs button.on{background:var(--b);border-color:var(--b)}
+.drop{border:2px dashed #3a5fae;border-radius:20px;padding:30px;text-align:center;background:#0a1430;cursor:pointer;transition:.2s;margin-bottom:18px}
+.drop:hover,.drop.over{border-color:var(--c);background:#0e1d45}
+.drop b{font-size:22px;display:block}.drop small{color:var(--m)}
+.item{display:grid;grid-template-columns:34px 150px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;transition:.15s}
+.item.drag{opacity:.4}.item.over{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.item.off{opacity:.45}
+.handle{cursor:grab;font-size:22px;color:var(--m);text-align:center;user-select:none}
+.num{display:block;font-weight:900;color:var(--c);font-size:14px}
+.th{width:150px;aspect-ratio:16/9;border-radius:12px;object-fit:cover;background:#000;border:1px solid var(--line)}
+.v .th{aspect-ratio:9/16;width:90px;margin-inline:30px}
+.f input{margin-bottom:6px;font-weight:700}
+.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;margin-top:2px}
+.ok{background:#0f3b2c;color:var(--g)}.warn{background:#3b2a0f;color:#ffc35c}
+.acts{display:flex;flex-direction:column;gap:6px}
+.acts button{background:#13224a;padding:7px 12px;font-size:14px;white-space:nowrap}
+.acts .del{color:var(--r)}
+.prog{height:6px;background:#13224a;border-radius:9px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#41a6ff,#6fd3ff);transition:width .3s}
+.box{max-width:460px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#13224a;border:1px solid var(--b);padding:12px 22px;border-radius:14px;display:none;z-index:20;font-weight:700}
+.hint{color:var(--m);font-size:14px}
+@media(max-width:640px){.item{grid-template-columns:28px 1fr}.item .th{grid-column:2;width:100%}.v .th{width:120px;margin:0}.item .f,.item .acts{grid-column:1/-1}.acts{flex-direction:row;flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <div id="login" class="box">
-  <h2 style="margin-top:0">🔒 إعدادات البورتفوليو</h2>
-  <p class="hint">الصفحة دي ليك إنت بس. حط مفتاح GitHub مرة واحدة، وهيتحفظ على جهازك ده بس، ومش بيتبعت لأي حد غير GitHub.</p>
-  <label>مفتاح GitHub (Fine-grained token)</label>
+  <h2 style="margin-top:0">🔒 استوديو البورتفوليو</h2>
+  <p class="hint">حط مفتاح GitHub مرة واحدة بس. بيتحفظ على جهازك ده بس.</p>
   <input id="tok" type="password" placeholder="github_pat_..." autocomplete="off">
-  <div class="ops"><button class="pri" onclick="login()">دخول</button></div>
+  <p><button class="save" onclick="login()" style="width:100%">دخول</button></p>
 </div>
 
 <div id="app" style="display:none">
 <header>
-  <h1><b>A-ELMASRY</b> · إعدادات البورتفوليو</h1>
-  <button onclick="window.open('./','_blank')">👁 عرض الموقع</button>
-  <button class="pri" id="saveBtn" onclick="save()">💾 حفظ ونشر</button>
-  <button onclick="logout()">خروج</button>
+  <h1>🎬 استوديو <b>A-ELMASRY</b></h1>
+  <button class="ghost" onclick="open('v3d/','_blank')">👁 الموقع</button>
+  <button class="save" id="saveBtn" onclick="save()">💾 حفظ ونشر</button>
 </header>
 <main>
-  <div class="tabs">
-    <button id="t1" class="on" onclick="tab(1)">🎬 أعمالي (الإعلانات)</button>
-    <button id="t2" onclick="tab(2)">✨ مونتاج الموشن</button>
-  </div>
+  <div class="tabs"><button id="t1" class="on" onclick="tab(1)">🎬 إعلانات وأفلام</button><button id="t2" onclick="tab(2)">✨ موشن جرافيك</button></div>
+  <div class="drop" id="drop"><b>⬆ اسحب الفيديوهات هنا أو دوس واختار من جهازك</b><small>تقدر تختار كذا فيديو مرة واحدة · لحد 90 ميجا للفيديو · بيترفع بجودته الأصلية</small></div>
+  <input type="file" id="fi" accept="video/mp4,video/webm,video/quicktime" multiple hidden>
+  <p class="hint">↕ اسحب أي فيديو من العلامة <b>⋮⋮</b> عشان ترتّبه، أو استخدم ⬆⬇ — اللي فوق بيظهر الأول في الموقع.</p>
   <div id="list"></div>
-  <div class="ops"><button class="pri" onclick="add()">➕ إضافة فيديو جديد</button>
-  <span class="hint">الصق لينك الفيديو من جوجل درايف كامل، وهو هيطلّع الكود لوحده. خلي الفيديو على الدرايف «أي حد معاه اللينك».</span></div>
 </main>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-const OWNER='abdooelmasry4-cyber', REPO='portfuolio', BR='main';
-const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
-const CATS=['Automotive','Product','Campaign','Commercial','Brand Film'];
-let TOKEN='', data={PROJECTS:[],EDITS:[],EDITS_CLIENT:{}}, sha={}, cur=1, dirty=false;
-
+const OWNER='abdooelmasry4-cyber',REPO='portfuolio',BR='main',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+let TOKEN='',D={PROJECTS:[],EDITS:[],EDITS_CLIENT:{}},sha={},cur=1,dirty=false,uploading=0;
 const $=id=>document.getElementById(id);
-const toast=(m,ms=2600)=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._);t._=setTimeout(()=>t.style.display='none',ms)};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
-const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(r)};
-const driveId=v=>{v=(v||'').trim();const m=v.match(/\/d\/([\w-]{10,})/)||v.match(/[?&]id=([\w-]{10,})/);return m?m[1]:v};
+const toast=(m,ms=3000)=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._);t._=setTimeout(()=>t.style.display='none',ms)};
 const H=()=>({Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json'});
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64e=u8=>{let r='';for(let i=0;i<u8.length;i+=0x8000)r+=String.fromCharCode(...u8.subarray(i,i+0x8000));return btoa(r)};
+const arr=()=>cur==1?D.PROJECTS:D.EDITS;
+const mark=()=>{dirty=true;$('saveBtn').classList.add('dirty');$('saveBtn').textContent='💾 حفظ ونشر •'};
+const thumb=x=>x.poster?x.poster:(x.driveId?`https://drive.google.com/thumbnail?id=${x.driveId}&sz=w400`:'');
+const titleOf=x=>cur==1?x.title:(x.titleAr||x.title);
 
 try{TOKEN=localStorage.getItem('pf_tok')||''}catch(e){}
 if(TOKEN)start();
-
-function login(){TOKEN=$('tok').value.trim();if(!TOKEN)return toast('حط المفتاح الأول');start()}
-function logout(){try{localStorage.removeItem('pf_tok')}catch(e){}location.reload()}
-
-async function getFile(p){const r=await fetch(API+p+'?ref='+BR+'&t='+Date.now(),{headers:H(),cache:'no-store'});
-  if(!r.ok)throw new Error(r.status);const j=await r.json();sha[p]=j.sha;return b64d(j.content)}
-
-async function start(){
-  try{
-    const [pj,ej]=await Promise.all([getFile('data/projects.js'),getFile('data/edits.js')]);
-    const w={};new Function('window',pj+'\n'+ej)(w);
-    data.PROJECTS=w.PROJECTS||[];data.EDITS=w.EDITS||[];data.EDITS_CLIENT=w.EDITS_CLIENT||{};
-    try{localStorage.setItem('pf_tok',TOKEN)}catch(e){}
-    $('login').style.display='none';$('app').style.display='block';render();
-  }catch(e){toast(e.message=='401'?'المفتاح غلط أو منتهي':'مش قادر أوصل للريبو ('+e.message+')',4000);$('login').style.display='block'}
-}
-
+function login(){TOKEN=$('tok').value.trim();if(TOKEN)start()}
+async function getFile(p){const r=await fetch(API+p+'?ref='+BR+'&t='+Date.now(),{headers:H(),cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();sha[p]=j.sha;return b64d(j.content)}
+async function start(){try{const[a,b]=await Promise.all([getFile('data/projects.js'),getFile('data/edits.js')]);const w={};new Function('window',a+'\n'+b)(w);
+  D.PROJECTS=w.PROJECTS||[];D.EDITS=w.EDITS||[];D.EDITS_CLIENT=w.EDITS_CLIENT||{};try{localStorage.setItem('pf_tok',TOKEN)}catch(e){}
+  $('login').style.display='none';$('app').style.display='block';render()}catch(e){toast(e.message=='401'?'المفتاح غلط أو منتهي':'مش قادر أوصل ('+e.message+')',5000)}}
 function tab(n){cur=n;$('t1').classList.toggle('on',n==1);$('t2').classList.toggle('on',n==2);render()}
-const arr=()=>cur==1?data.PROJECTS:data.EDITS;
-const mark=()=>{dirty=true;$('saveBtn').textContent='💾 حفظ ونشر •'};
-
-function inp(i,k,lab,wide,area){const v=esc(arr()[i][k]);
-  return `<div class="${wide?'w':''}"><label>${lab}</label>${area?`<textarea data-i="${i}" data-k="${k}">${v}</textarea>`:`<input data-i="${i}" data-k="${k}" value="${v}">`}</div>`}
-
-
-function vid(i){const v=esc(arr()[i].video||'');return `<div class="w"><label>🎞️ ملف الفيديو MP4 (عشان يشتغل لوحده بالصوت في الموقع)</label><div style="display:flex;gap:6px"><input data-i="${i}" data-k="video" value="${v}" placeholder="assets/videos/..."><button type="button" onclick="upVid(${i})">⬆ ارفع فيديو</button></div></div>`}
-function upVid(i){const f=document.createElement('input');f.type='file';f.accept='video/mp4,video/webm';f.onchange=async()=>{const file=f.files[0];if(!file)return;
-  if(file.size>45e6)return toast('الفيديو أكبر من 45 ميجا — صغّره الأول',5000);
-  const name='assets/videos/'+Date.now().toString(36)+'-'+file.name.replace(/[^\w.-]+/g,'_');toast('⏳ بيرفع الفيديو...',60000);
-  try{const b=new Uint8Array(await file.arrayBuffer());let r='';for(let k=0;k<b.length;k+=0x8000)r+=String.fromCharCode(...b.subarray(k,k+0x8000));
-   const res=await fetch(API+name,{method:'PUT',headers:H(),body:JSON.stringify({message:'Upload video',content:btoa(r),branch:BR})});
-   if(!res.ok)throw new Error(res.status);arr()[i].video=name;mark();render();toast('✅ الفيديو اترفع — دوس «حفظ ونشر»',5000)}catch(e){toast('❌ الرفع فشل ('+e.message+')',5000)}};f.click()}
 
 function render(){
-  const L=arr();let h='';
-  if(cur==2){const c=data.EDITS_CLIENT;h+=`<div class="card" style="display:block"><b>بيانات القسم</b><div class="f" style="margin-top:8px">
-   <div><label>اسم القسم (عربي)</label><input data-c="nameAr" value="${esc(c.nameAr)}"></div>
-   <div><label>اسم القسم (English)</label><input data-c="name" value="${esc(c.name)}"></div>
-   <div class="w"><label>الوصف (عربي)</label><input data-c="noteAr" value="${esc(c.noteAr)}"></div>
-   <div class="w"><label>الوصف (English)</label><input data-c="note" value="${esc(c.note)}"></div></div></div>`}
-  L.forEach((p,i)=>{
-    const img=p.thumb&&!/^https?:/.test(p.thumb)?p.thumb:`https://drive.google.com/thumbnail?id=${p.driveId}&sz=w400`;
-    h+=`<div class="card ${cur==2?'vert':''}"><img src="${esc(img)}" onerror="this.src='https://drive.google.com/thumbnail?id=${esc(p.driveId)}&sz=w400'"><div><div class="f">`;
-    if(cur==1){
-      h+=inp(i,'title','العنوان')+inp(i,'subtitle','السطر الصغير تحت العنوان')+
-      `<div><label>التصنيف</label><select data-i="${i}" data-k="category">${CATS.map(c=>`<option ${c==p.category?'selected':''}>${c}</option>`).join('')}</select></div>`+
-      inp(i,'driveId','لينك أو كود الفيديو على الدرايف')+inp(i,'desc','الوصف',1,1)+inp(i,'role','دورك في المشروع',1)+
-      vid(i)+inp(i,'altDriveId','نسخة تانية من الفيديو (اختياري)')+inp(i,'altLabel','اسم النسخة التانية (مثلاً AR)');
-    }else{
-      h+=inp(i,'titleAr','العنوان (عربي)')+inp(i,'title','العنوان (English)')+inp(i,'tagAr','النوع (عربي)')+inp(i,'tag','النوع (English)')+
-      inp(i,'driveId','لينك أو كود الفيديو على الدرايف',1)+vid(i)+inp(i,'descAr','الوصف (عربي)',1,1)+inp(i,'desc','الوصف (English)',1,1);
-    }
-    h+=`</div><div class="ops"><span class="num">#${i+1}</span>
+  const L=arr();
+  $('list').innerHTML=L.map((x,i)=>`<div class="item ${cur==2?'v':''} ${x.hidden?'off':''}" draggable="true" data-i="${i}">
+    <div class="handle" title="اسحب للترتيب">⋮⋮<span class="num">${i+1}</span></div>
+    ${x._local?`<video class="th" src="${x._local}" muted></video>`:`<img class="th" src="${esc(thumb(x))}" alt="" onerror="this.style.opacity=.2">`}
+    <div class="f"><input value="${esc(titleOf(x))}" placeholder="اسم الفيديو" oninput="setTitle(${i},this.value)">
+      <input value="${esc(cur==1?(x.subtitle||''):(x.tagAr||''))}" placeholder="سطر صغير (اختياري)" oninput="setSub(${i},this.value)" style="font-weight:500">
+      ${x._up!=null?`<div class="prog"><i style="width:${x._up}%"></i></div><span class="hint">⏳ بيترفع…</span>`:
+        x.video?'<span class="badge ok">✔ جودة عالية · بيشتغل لوحده</span>':'<span class="badge warn">⚠ من درايف — دوس «🔁 ارفع ملف» عشان الجودة</span>'}
+    </div>
+    <div class="acts">
       <button onclick="mv(${i},-1)">⬆ لفوق</button><button onclick="mv(${i},1)">⬇ لتحت</button>
-      ${cur==1?`<label class="chk"><input type="checkbox" ${p.featured?'checked':''} onchange="arr()[${i}].featured=this.checked;mark()"> يظهر في «أهم الأعمال»</label>`:''}
-      <button onclick="window.open('https://drive.google.com/file/d/${esc(p.driveId)}/view','_blank')">▶ تشغيل</button>
-      <button class="del" onclick="rm(${i})">🗑 حذف</button></div></div></div>`;
-  });
-  $('list').innerHTML=h||'<p class="hint">مفيش فيديوهات لسه.</p>';
+      <button onclick="toggle(${i})">${x.hidden?'👁 إظهار':'🙈 إخفاء'}</button>
+      <button onclick="replace(${i})">🔁 ارفع ملف</button>
+      <button class="del" onclick="rm(${i})">🗑 حذف</button>
+    </div></div>`).join('')||'<p class="hint" style="text-align:center">مفيش فيديوهات لسه — ارفع أول فيديو من فوق 👆</p>';
+  bindDrag();
 }
-
-document.addEventListener('input',e=>{const t=e.target;
-  if(t.dataset.c){data.EDITS_CLIENT[t.dataset.c]=t.value;return mark()}
-  if(t.dataset.k){let v=t.value;if(/driveId$/i.test(t.dataset.k))v=driveId(v);arr()[+t.dataset.i][t.dataset.k]=v;mark()}});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k&&/driveId$/i.test(t.dataset.k)){t.value=driveId(t.value);render()}});
-
+function setTitle(i,v){const x=arr()[i];if(cur==1)x.title=v;else{x.titleAr=v;if(!x.title)x.title=v}mark()}
+function setSub(i,v){const x=arr()[i];if(cur==1)x.subtitle=v;else x.tagAr=v;mark()}
 function mv(i,d){const L=arr(),j=i+d;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];mark();render()}
-function rm(i){if(!confirm('متأكد إنك عايز تحذف الفيديو ده من البورتفوليو؟'))return;arr().splice(i,1);mark();render()}
-function add(){
-  const link=prompt('الصق لينك الفيديو من جوجل درايف:');if(!link)return;const id=driveId(link);
-  if(cur==1)data.PROJECTS.unshift({id:'p-'+Date.now().toString(36),title:'مشروع جديد',subtitle:'',category:'Commercial',driveId:id,desc:'',role:'Concept, AI Production, Editing',featured:false});
-  else data.EDITS.unshift({titleAr:'فيديو جديد',title:'New video',tagAr:'موشن جرافيك',tag:'Motion graphics',driveId:id,descAr:'',desc:''});
-  mark();render();scrollTo({top:0,behavior:'smooth'});
+function toggle(i){arr()[i].hidden=!arr()[i].hidden;mark();render()}
+function rm(i){if(confirm('تحذف الفيديو ده من الموقع؟')){arr().splice(i,1);mark();render()}}
+
+let dragI=null;
+function bindDrag(){document.querySelectorAll('.item').forEach(el=>{
+  el.ondragstart=e=>{if(e.target.tagName=='INPUT'){e.preventDefault();return}dragI=+el.dataset.i;el.classList.add('drag');e.dataTransfer.effectAllowed='move'};
+  el.ondragend=()=>{dragI=null;document.querySelectorAll('.item').forEach(x=>x.classList.remove('over','drag'))};
+  el.ondragover=e=>{if(dragI==null)return;e.preventDefault();el.classList.add('over')};
+  el.ondragleave=()=>el.classList.remove('over');
+  el.ondrop=e=>{if(dragI==null)return;e.preventDefault();const to=+el.dataset.i,L=arr(),[m]=L.splice(dragI,1);L.splice(to,0,m);dragI=null;mark();render()};
+})}
+
+const drop=$('drop'),fi=$('fi');let replaceIdx=null;
+drop.onclick=()=>{replaceIdx=null;fi.multiple=true;fi.click()};
+drop.ondragover=e=>{if(dragI!=null)return;e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{if(dragI!=null)return;e.preventDefault();drop.classList.remove('over');addFiles([...e.dataTransfer.files])};
+fi.onchange=()=>{const fs=[...fi.files];fi.value='';if(replaceIdx!=null){upload(arr()[replaceIdx],fs[0]);replaceIdx=null}else addFiles(fs)};
+function replace(i){replaceIdx=i;fi.multiple=false;fi.click()}
+function addFiles(fs){fs.filter(f=>f.type.startsWith('video')).forEach(f=>{
+  const name=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');
+  const x=cur==1?{id:'p-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),title:name,subtitle:'',category:'Commercial',featured:true}:{title:name,titleAr:name,tagAr:'موشن جرافيك',tag:'Motion graphics'};
+  arr().unshift(x);upload(x,f)});render()}
+function posterOf(file){return new Promise(res=>{const v=document.createElement('video');v.muted=true;v.preload='auto';v.src=URL.createObjectURL(file);
+  v.onloadeddata=()=>{v.currentTime=Math.min(1.2,(v.duration||2)/3)};
+  v.onseeked=()=>{const c=document.createElement('canvas');const w=Math.min(1280,v.videoWidth);c.width=w;c.height=Math.round(v.videoHeight*w/v.videoWidth);c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>res(b),'image/jpeg',.85)};
+  v.onerror=()=>res(null);setTimeout(()=>res(null),15000)})}
+function putRaw(path,u8,msg,onp){return new Promise((ok,bad)=>{const x=new XMLHttpRequest();x.open('PUT',API+path);x.setRequestHeader('Authorization','Bearer '+TOKEN);x.setRequestHeader('Accept','application/vnd.github+json');
+  x.upload.onprogress=e=>{if(e.lengthComputable&&onp)onp(e.loaded/e.total)};x.onload=()=>x.status<300?ok(JSON.parse(x.responseText)):bad(new Error(x.status));x.onerror=()=>bad(new Error('net'));
+  x.send(JSON.stringify({message:msg,content:b64e(u8),branch:BR}))})}
+async function upload(x,f){
+  if(!f)return;if(f.size>90e6){toast('❌ «'+f.name+'» أكبر من 90 ميجا — صغّره الأول',6000);return}
+  uploading++;x._local=URL.createObjectURL(f);x._up=0;render();
+  const base='assets/videos/'+Date.now().toString(36)+'-'+f.name.replace(/[^\w.-]+/g,'_').slice(-40);
+  try{
+    const pb=await posterOf(f);if(pb){const p=base.replace(/\.[^.]+$/,'')+'.jpg';await putRaw(p,new Uint8Array(await pb.arrayBuffer()),'Upload poster');x.poster=p}
+    await putRaw(base,new Uint8Array(await f.arrayBuffer()),'Upload video '+f.name,p=>{x._up=Math.round(p*100);const it=document.querySelector(`.item[data-i="${arr().indexOf(x)}"] .prog i`);if(it)it.style.width=x._up+'%'});
+    x.video=base;delete x._up;mark();render();toast('✅ «'+titleOf(x)+'» اترفع — متنساش «حفظ ونشر»',4000);
+  }catch(e){delete x._up;render();toast('❌ الرفع فشل ('+e.message+') — جرّب تاني',6000)}
+  uploading--;
 }
 
-const clean=L=>L.map(o=>{const r={};for(const k in o){const v=o[k];if(v!==''&&v!=null&&!(k=='featured'&&!v))r[k]=v}return r});
-async function put(p,content,msg){
-  const r=await fetch(API+p,{method:'PUT',headers:H(),body:JSON.stringify({message:msg,content:b64e(content),sha:sha[p],branch:BR})});
-  if(!r.ok)throw new Error(r.status==409?'الملف اتغيّر من مكان تاني، اعمل تحديث للصفحة':'GitHub رفض الحفظ ('+r.status+')');
-  sha[p]=(await r.json()).content.sha;
-}
+const clean=L=>L.map(o=>{const r={};for(const k in o){if(k[0]=='_')continue;const v=o[k];if(v!==''&&v!=null&&v!==false)r[k]=v}return r});
+async function put(p,content,msg){const r=await fetch(API+p,{method:'PUT',headers:H(),body:JSON.stringify({message:msg,content:b64e(new TextEncoder().encode(content)),sha:sha[p],branch:BR})});
+  if(!r.ok)throw new Error(r.status==409?'الملف اتغيّر من مكان تاني — اعمل تحديث للصفحة':'GitHub رفض الحفظ ('+r.status+')');sha[p]=(await r.json()).content.sha}
 async function save(){
-  const b=$('saveBtn');b.disabled=true;b.textContent='⏳ بيحفظ...';
-  try{
-    const head='/* ملف ده بيتعدل تلقائي من صفحة الإعدادات admin.html */\n';
-    await put('data/projects.js',head+'window.PROJECTS = '+JSON.stringify(clean(data.PROJECTS),null,2)+';\n','Update projects from admin');
-    await put('data/edits.js',head+'window.EDITS_CLIENT = '+JSON.stringify(data.EDITS_CLIENT,null,2)+';\n\nwindow.EDITS = '+JSON.stringify(clean(data.EDITS),null,2)+';\n','Update edits from admin');
-    dirty=false;b.textContent='💾 حفظ ونشر';toast('✅ اتحفظ! الموقع هيتحدّث خلال دقيقة أو اتنين',4000);
-  }catch(e){b.textContent='💾 حفظ ونشر •';toast('❌ '+e.message,5000)}
-  b.disabled=false;
-}
-addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+  if(uploading)return toast('⏳ استنى لحد ما الفيديوهات تخلص رفع');
+  const b=$('saveBtn');b.disabled=true;b.textContent='⏳ بيحفظ…';
+  try{const h='/* بيتعدل تلقائي من صفحة الاستوديو admin.html */\n';
+    await put('data/projects.js',h+'window.PROJECTS = '+JSON.stringify(clean(D.PROJECTS),null,2)+';\n','Update projects');
+    await put('data/edits.js',h+'window.EDITS_CLIENT = '+JSON.stringify(D.EDITS_CLIENT,null,2)+';\n\nwindow.EDITS = '+JSON.stringify(clean(D.EDITS),null,2)+';\n','Update edits');
+    dirty=false;b.classList.remove('dirty');b.textContent='💾 حفظ ونشر';toast('✅ اتحفظ! الموقع هيتحدّث خلال دقيقتين',5000)
+  }catch(e){b.textContent='💾 حفظ ونشر •';toast('❌ '+e.message,6000)}
+  b.disabled=false}
+addEventListener('beforeunload',e=>{if(dirty||uploading){e.preventDefault();e.returnValue=''}});
 </script>
 </body>
 </html>

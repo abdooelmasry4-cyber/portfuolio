@@ -144,9 +144,9 @@ footer{position:relative;z-index:5;padding:30px 4vw;color:var(--mute);border-top
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const P=window.PROJECTS||[],E=window.EDITS||[];
+const P=(window.PROJECTS||[]).filter(x=>!x.hidden),E=(window.EDITS||[]).filter(x=>!x.hidden);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TH=id=>`https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
+const TH=x=>x.poster?'../'+x.poster:`https://drive.google.com/thumbnail?id=${x.driveId}&sz=w1600`;
 
 for(let i=0;i<28;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'vw';d.style.animationDuration=(14+Math.random()*20)+'s';d.style.animationDelay=(-Math.random()*30)+'s';$('#bg').appendChild(d)}
 
@@ -172,7 +172,7 @@ const gateOpen=()=>$('#gate').classList.contains('out');
 function build(){
   const L=mode=='p'?P:E,v=mode=='e';
   $('#reel').innerHTML=L.map((x,i)=>{const t=v?(x.titleAr||x.title):x.title,s=v?(x.tagAr||x.tag||''):(x.subtitle||x.category||'');
-    return `<div class="reel-item ${v?'v':''}" data-i="${i}"><div class="frame" style="background-image:url('${TH(x.driveId)}')"><div class="tap"><span>▶</span></div><div class="bar"></div></div>
+    return `<div class="reel-item ${v?'v':''}" data-i="${i}"><div class="frame" style="background-image:url('${TH(x)}')"><div class="tap"><span>▶</span></div><div class="bar"></div></div>
     <div class="meta"><div><b class="neon">${esc(t)}</b><br><small>${esc(s)}</small></div><span class="num">${String(i+1).padStart(2,'0')}</span></div></div>`}).join('');
   $$('.reel-item').forEach(el=>{io.observe(el);el.querySelector('.tap').onclick=()=>{ac();activate(el,true)}});
 }
@@ -180,7 +180,7 @@ function stop(){if(!curItem)return;curItem.querySelectorAll('video,iframe').forE
 function activate(el,force){
   if(curItem===el)return;stop();curItem=el;window.HEAD&&HEAD.look([.75,.6]);el.classList.add('act');vo.pause();
   const L=mode=='p'?P:E,x=L[+el.dataset.i],f=el.querySelector('.frame'),s=vsrc(x);
-  if(s){const v=document.createElement('video');v.src=s;v.playsInline=true;v.preload='auto';v.setAttribute('preload','auto');v.muted=muted;v.poster=TH(x.driveId);f.prepend(v);
+  if(s){const v=document.createElement('video');v.src=s;v.playsInline=true;v.preload='auto';v.setAttribute('preload','auto');v.muted=muted;v.poster=TH(x);f.prepend(v);
     try{if(AC)AC.createMediaElementSource(v).connect(analyser)}catch(e){}
     v.ontimeupdate=()=>{f.querySelector('.bar').style.width=(v.currentTime/v.duration*100||0)+'%'};
     v.onended=()=>{const nx=el.nextElementSibling;if(nx)nx.scrollIntoView({behavior:'smooth',block:'center'})};
