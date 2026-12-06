@@ -139,6 +139,30 @@ table.t{width:100%;border-collapse:collapse;font-size:16px}
 .due b{font-size:17px}.due .r{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid #ffffff33;font-size:15px}.due .r:first-of-type{border:0}
 .lines .row{align-items:flex-start}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#prt{display:none}
+@media print{body>*:not(#prt){display:none!important}html,body{background:#fff!important}#prt{display:block}}
+#prt,#prt *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+#prt{direction:rtl;font-family:Cairo,system-ui,sans-serif;color:#14221d;background:#fff}
+.iv{padding:0}
+.iv .top{display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:3px solid #0b5a47;position:relative}
+.iv .top:after{content:"";position:absolute;bottom:-7px;right:0;width:120px;height:4px;background:#c9972f;border-radius:2px}
+.iv .top img{width:78px;height:78px;object-fit:cover;border-radius:16px}
+.iv .co{flex:1}.iv .co b{display:block;font-size:22px;font-weight:800;color:#0b5a47;line-height:1.3}.iv .co span{display:block;font-size:12.5px;color:#55635d}
+.iv .tt{text-align:left}.iv .tt h1{margin:0;font-size:26px;font-weight:800;color:#c9972f;letter-spacing:.5px}.iv .tt div{font-size:13px;color:#33413b}.iv .tt .pill{display:inline-block;margin-top:4px;padding:2px 12px;border-radius:20px;background:#0b5a47;color:#fff;font-size:12px;font-weight:700}
+.iv .meta{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin:18px 0}
+.iv .box{border:1px solid #d9e2de;border-radius:10px;padding:10px 14px;background:#f6f9f8}.iv .box small{display:block;color:#7a8781;font-size:11.5px}.iv .box b{font-size:15px}.iv .box .l{display:flex;justify-content:space-between;font-size:13px;padding:1px 0}
+.iv table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;border:1px solid #d9e2de;border-radius:10px;overflow:hidden}
+.iv th{background:#0b5a47;color:#fff;font-weight:700;padding:9px 8px;text-align:right}.iv th.n,.iv td.n{text-align:center}
+.iv td{padding:8px;border-top:1px solid #e6ecea}.iv tbody tr:nth-child(even) td{background:#f7faf9}
+.iv .sum{display:flex;justify-content:space-between;gap:16px;margin-top:16px;align-items:flex-start}
+.iv .note{flex:1;font-size:12.5px;color:#55635d}
+.iv .ivt{width:290px;border:1px solid #d9e2de;border-radius:10px;overflow:hidden}.iv .ivt .l{display:flex;justify-content:space-between;padding:7px 12px;font-size:14px;border-top:1px solid #e6ecea}.iv .ivt .l:first-child{border:0}
+.iv .ivt .g{background:#0b5a47;color:#fff;font-size:17px;font-weight:800}.iv .ivt .g span:last-child{color:#f3d27a}.iv .ivt .d{color:#b4232a;font-weight:700}
+.iv .sig{display:flex;justify-content:space-between;margin-top:46px;font-size:13px;color:#33413b}.iv .sig div{width:38%;text-align:center;border-top:1px dashed #9aa6a1;padding-top:6px}
+.iv .ft{margin-top:26px;text-align:center;font-size:12px;color:#7a8781;border-top:1px solid #e6ecea;padding-top:8px}
+.rc{width:100%;font-size:12.5px;color:#000}.rc .c{text-align:center}.rc img{width:58px;height:58px;object-fit:cover;border-radius:10px;filter:grayscale(1) contrast(1.3)}
+.rc h2{margin:2px 0;font-size:15px;font-weight:800}.rc .hr{border-top:1px dashed #000;margin:6px 0}.rc .l{display:flex;justify-content:space-between;gap:6px}
+.rc .it{margin:3px 0}.rc .it b{display:block;font-weight:700}.rc .g{font-size:16px;font-weight:800;border-top:2px solid #000;border-bottom:2px solid #000;padding:3px 0;margin:4px 0}
 </style>
 </head>
 <body>
@@ -148,7 +172,7 @@ table.t{width:100%;border-collapse:collapse;font-size:16px}
 <div id="fabw"></div>
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div class="drawer" id="drawer"><div class="bg" data-a="dclose"></div><nav id="dnav"></nav></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast"></div><div id="prt"></div>
 <script>
 {
 const KEY='alwaleed-pos-v2';
@@ -318,7 +342,7 @@ return `<div class="seg"><button data-a="per" data-x="day" class="${per==='day'?
 ${low.length?`<div class="card"><b>منتجات قربت تخلص</b>${low.map(p=>`<div class="row"><span class="grow">${esc(p.name)}</span><span class="debt">${stockTxt(p)}</span></div>`).join('')}</div>`:''}
 <p class="mut">صافي الربح محسوب من سعر التكلفة المكتوب لكل منتج.</p>`};
 
-V.settings=()=>`<div class="card">${fld('g_shop','اسم الشركة (بيظهر في الفاتورة)',S.shop)}${fld('g_open','رصيد الخزنة أول المدة',S.opening,'num')}<div class="lbl">قيمة البضاعة في الرصيد تتحسب بـ</div><select id="g_val"><option value="cost" ${S.valBy!=='sale'?'selected':''}>سعر التكلفة</option><option value="sale" ${S.valBy==='sale'?'selected':''}>سعر بيع الجملة</option></select><button class="btn" data-a="gsave">حفظ</button></div>
+V.settings=()=>`<div class="card">${fld('g_shop','اسم الشركة (بيظهر في الفاتورة)',S.shop)}${fld('g_open','رصيد الخزنة أول المدة',S.opening,'num')}<div class="lbl">قيمة البضاعة في الرصيد تتحسب بـ</div><select id="g_val"><option value="cost" ${S.valBy!=='sale'?'selected':''}>سعر التكلفة</option><option value="sale" ${S.valBy==='sale'?'selected':''}>سعر بيع الجملة</option></select></div><div class="card"><b>الطباعة</b>${fld('g_addr','العنوان (بيظهر في الفاتورة)',S.addr||'')}${fld('g_tel','أرقام التليفون',S.tel||'','tel')}${fld('g_pnote','جملة آخر الفاتورة',S.pnote||'شكراً لتعاملكم معنا')}<div class="lbl">نوع الطابعة / مقاس الورق</div><select id="g_prt"><option value="a4" ${(S.prt||'a4')==='a4'?'selected':''}>ورق A4 عادي (فاتورة كاملة)</option><option value="80" ${S.prt==='80'?'selected':''}>طابعة كاشير (ريسيت 80 مم)</option><option value="58" ${S.prt==='58'?'selected':''}>طابعة كاشير صغيرة (58 مم)</option></select><button class="btn" data-a="gsave">حفظ</button></div>
 <div class="card"><b>نسخة احتياطية</b><p class="mut">كل البيانات محفوظة على الموبايل ده. نزّل نسخة احتياطية كل فترة وابعتها لنفسك.</p><button class="btn o" data-a="bkdl">تحميل نسخة احتياطية</button><button class="btn o" data-a="bkcp">نسخ النسخة كنص</button>
 <div class="lbl">استرجاع من ملف</div><input type="file" id="rsf" accept=".json,.txt"><button class="btn o" data-a="rsdo">استرجاع</button></div>
 <button class="btn r" data-a="wipe">مسح كل البيانات</button>`;
@@ -413,7 +437,7 @@ open(`<div class="slip"><div class="hd"><b>${esc(S.shop)}</b><div class="mut">ف
 ${s.items.map(l=>`<div class="row"><span class="grow">${esc(l.name)}<br><span class="mut">${f(l.qty)} ${esc(l.unit)} × ${f(l.price)}</span></span><span class="num">${f(l.sum)}</span></div>`).join('')}
 ${s.disc?`<div class="row"><span class="grow">خصم</span><span class="num">− ${f(s.disc)}</span></div>`:''}
 <div class="row"><b class="grow">الإجمالي</b><b class="num">${f(s.total)} ج</b></div><div class="row"><span class="grow">المدفوع</span><span class="okc num">${f(s.paid)}</span></div>${s.total-s.paid>0.001?`<div class="row"><span class="grow">آجل</span><span class="debt num">${f(s.total-s.paid)}</span></div>`:''}</div>
-<a class="btn g" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(CU(s.cid)?.phone,saleText(s))}">${I(ic.wa)} إرسال واتساب</a>
+<button class="btn" data-a="prt" data-x="${s.no}">🖨️ طباعة الفاتورة</button><a class="btn g" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(CU(s.cid)?.phone,saleText(s))}">${I(ic.wa)} إرسال واتساب</a>
 <div class="two"><button class="btn o" data-a="copy" data-x="${s.no}">${I(ic.copy)} نسخ</button><button class="btn o" data-a="go:retform" data-x="${s.no}">مرتجع</button></div><button class="btn o" data-a="close">قفل</button>`)}
 function pview(id){const p=P(id);if(!p)return;open(`<h2>${esc(p.name)}</h2><div class="card"><div class="row"><span class="grow">الكمية</span><b>${stockTxt(p)}</b></div><div class="row"><span class="grow">سعر الجملة / ${esc(p.wu)}</span><b>${f(p.wp)}</b></div><div class="row"><span class="grow">سعر القطاعي / ${esc(p.ru)}</span><b>${f(p.rp)}</b></div><div class="row"><span class="grow">التكلفة / ${esc(p.wu)}</span><b>${f(p.cw)}</b></div><div class="row"><span class="grow">${esc(p.wu)} = </span><b>${f(p.per)} ${esc(p.ru)}</b></div></div><button class="btn" data-a="go:pform" data-x="${p.id}">تعديل</button><button class="btn o" data-a="close">قفل</button>`)}
 function cview(id){const c=CU(id);if(!c)return;const b=custBal(id);
@@ -457,12 +481,33 @@ open(`<h2>${esc(m.name)}</h2><div class="card"><div class="row"><span class="gro
 <div class="two"><button class="btn" style="margin:0" data-a="mbuy" data-x="${id}">+ شراء كمية</button><button class="btn o" style="margin:0" data-a="muse" data-x="${id}">− صرف للتعبئة</button></div>
 ${mv.length?`<div class="card" style="margin-top:12px"><b>آخر الحركات</b>${mv.map(x=>`<div class="row"><span class="grow">${x.t==='in'?'شراء':'صرف للتعبئة'}${x.note?' · '+esc(x.note):''}<br><span class="mut">${dtt(x.d)}${x.t==='in'?` · ${f(x.cost)} ج للواحد${x.paid?' · من الخزنة':''}`:''}</span></span><span class="num ${x.t==='in'?'okc':'debt'}">${x.t==='in'?'+':'−'} ${f(x.q)}</span></div>`).join('')}</div>`:''}
 <button class="btn o" data-a="go:mform" data-x="${id}">تعديل</button><button class="btn o" data-a="close">قفل</button>`)}
+
+/* ---------- printing ---------- */
+function invHtml(s){const c=CU(s.cid),sub=r2(sum(s.items,l=>l.sum)),rest=r2(s.total-s.paid),sz=S.prt||'a4';
+if(sz!=='a4'){return `<div class="rc"><div class="c"><img src="shield-big.png" alt=""><h2>${esc(S.shop)}</h2>${S.addr?`<div>${esc(S.addr)}</div>`:''}${S.tel?`<div>${esc(S.tel)}</div>`:''}</div><div class="hr"></div>
+<div class="l"><span>فاتورة بيع رقم</span><b>${s.no}</b></div><div class="l"><span>التاريخ</span><span>${dtt(s.date)}</span></div><div class="l"><span>النوع</span><span>${s.type==='w'?'جملة':'قطاعي'}</span></div><div class="l"><span>العميل</span><span>${esc(cname(s.cid))}</span></div><div class="hr"></div>
+${s.items.map(l=>`<div class="it"><b>${esc(l.name)}</b><div class="l"><span>${f(l.qty)} ${esc(l.unit)} × ${f(l.price)}</span><span>${f(l.sum)}</span></div></div>`).join('')}<div class="hr"></div>
+${s.disc?`<div class="l"><span>المجموع</span><span>${f(sub)}</span></div><div class="l"><span>خصم</span><span>− ${f(s.disc)}</span></div>`:''}<div class="l g"><span>الإجمالي</span><span>${f(s.total)} ج</span></div>
+<div class="l"><span>المدفوع</span><span>${f(s.paid)}</span></div>${rest>0.001?`<div class="l"><span>الباقي آجل</span><b>${f(rest)}</b></div>`:''}${s.cid?`<div class="l"><span>إجمالي حسابك</span><b>${f(custBal(s.cid))}</b></div>`:''}
+<div class="hr"></div><div class="c">${esc(S.pnote||'شكراً لتعاملكم معنا')}</div></div>`}
+return `<div class="iv"><div class="top"><img src="shield-big.png" alt=""><div class="co"><b>${esc(S.shop)}</b>${S.addr?`<span>${esc(S.addr)}</span>`:''}${S.tel?`<span>تليفون: ${esc(S.tel)}</span>`:''}</div><div class="tt"><h1>فاتورة بيع</h1><div>رقم <b>${s.no}</b></div><div>${dtt(s.date)}</div><span class="pill">${s.type==='w'?'جملة':'قطاعي'}</span></div></div>
+<div class="meta"><div class="box"><small>العميل</small><b>${esc(cname(s.cid))}</b>${c?.phone?`<div class="l"><span>الموبايل</span><span>${esc(c.phone)}</span></div>`:''}${c?.addr?`<div class="l"><span>العنوان</span><span>${esc(c.addr)}</span></div>`:''}</div>
+<div class="box"><div class="l"><span>عدد الأصناف</span><b>${s.items.length}</b></div><div class="l"><span>طريقة الدفع</span><b>${rest>0.001?(s.paid>0.001?'جزء نقدي وجزء آجل':'آجل'):'نقدي'}</b></div>${s.cid?`<div class="l"><span>إجمالي حساب العميل</span><b>${f(custBal(s.cid))} ج</b></div>`:''}</div></div>
+<table><thead><tr><th class="n" style="width:40px">م</th><th>الصنف</th><th class="n">الكمية</th><th class="n">الوحدة</th><th class="n">السعر</th><th class="n">الإجمالي</th></tr></thead><tbody>
+${s.items.map((l,i)=>`<tr><td class="n">${i+1}</td><td><b>${esc(l.name)}</b></td><td class="n">${f(l.qty)}</td><td class="n">${esc(l.unit)}</td><td class="n">${f(l.price)}</td><td class="n"><b>${f(l.sum)}</b></td></tr>`).join('')}</tbody></table>
+<div class="sum"><div class="note">${esc(S.pnote||'شكراً لتعاملكم معنا')}<br>البضاعة المباعة تُرد أو تُستبدل حسب سياسة الشركة.</div><div class="ivt"><div class="l"><span>المجموع</span><span>${f(sub)}</span></div>${s.disc?`<div class="l"><span>خصم</span><span>− ${f(s.disc)}</span></div>`:''}<div class="l g"><span>الإجمالي</span><span>${f(s.total)} ج</span></div><div class="l"><span>المدفوع</span><span>${f(s.paid)}</span></div>${rest>0.001?`<div class="l d"><span>الباقي آجل</span><span>${f(rest)} ج</span></div>`:''}</div></div>
+<div class="sig"><div>توقيع المستلم</div><div>توقيع الشركة</div></div><div class="ft">${esc(S.shop)}${S.tel?' · '+esc(S.tel):''}</div></div>`}
+function printSale(no){const s=S.sales.find(x=>x.no==no);if(!s)return;const sz=S.prt||'a4',w={a4:'',80:'72mm',58:'50mm'}[sz];
+let st=$('#prtpage');if(!st){st=document.createElement('style');st.id='prtpage';document.head.appendChild(st)}
+st.textContent=sz==='a4'?'@page{size:A4;margin:14mm}':`@page{size:${sz}mm auto;margin:3mm}#prt{width:${w}}`;
+const P=$('#prt');P.innerHTML=invHtml(s);const im=[...P.querySelectorAll('img')];
+Promise.all(im.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>(document.fonts?.ready||Promise.resolve())).then(()=>setTimeout(()=>window.print(),150))}
 /* ---------- actions ---------- */
 const A={
 go:x=>go(x),back,menu:drawer,dclose:()=>$('#drawer').classList.remove('on'),dhome:()=>{$('#drawer').classList.remove('on');home()},dgo:x=>{$('#drawer').classList.remove('on');st=[{v:'home'}];go(x)},
 cat:x=>{hcat=x;$('#dd').innerHTML=ddHtml()},
 sort:x=>{const [id,k]=x.split('|'),s=sorts[id];sorts[id]=s&&s.k===k?{k,d:-s.d}:{k,d:1};render()},
-close,pview,sview,cview,suview,purview,rview,eview,mview,
+prt:x=>printSale(x),close,pview,sview,cview,suview,purview,rview,eview,mview,
 msave:x=>{const name=sv('m_name');if(!name)return toast('اكتب اسم الصنف');let m=MT(x);if(!m){m={id:Date.now()};S.mats.push(m)}Object.assign(m,{name,unit:sv('m_unit')||'كيس',cost:nv('m_cost'),qty:nv('m_qty'),min:nv('m_min')});save();toast('اتحفظ ✓');back()},
 mdel:(x,el)=>{if(!el.dataset.sure){el.dataset.sure=1;el.textContent='اضغط تاني للتأكيد';return}S.mats=S.mats.filter(m=>m.id!=x);S.mmov=S.mmov.filter(m=>m.mid!=x);save();back()},
 mbuy:x=>{const m=MT(x);if(!m)return;open(`<h2>شراء ${esc(m.name)}</h2>${fld('mb_q','الكمية (عدد ال'+esc(m.unit)+')','','num')}${fld('mb_c','تمن الواحد (ج)',m.cost,'num')}<label class="row" style="gap:10px;cursor:pointer"><input type="checkbox" id="mb_p" checked style="width:22px;height:22px"><span class="grow">اتدفع تمنها من الخزنة</span></label><button class="btn" data-a="mbuydo" data-x="${x}">حفظ</button><button class="btn o" data-a="close">إلغاء</button>`)},
@@ -512,7 +557,7 @@ csale:x=>{cart.cid=+x;go('sale')},
 remadd:x=>{const [w,pid]=x.split('|'),d=sv('rm_d'),a=nv('rm_a');if(!d)return toast('اختار اليوم');if(a<=0)return toast('اكتب المبلغ');S.rem.push({id:Date.now(),w,pid:+pid,date:d,a,note:sv('rm_n'),done:false});save();render();toast('اتسجل المعاد ✓ دوس «تقويم الآيفون» عشان يجيلك إشعار')},
 remdone:x=>{const r=S.rem.find(v=>v.id==x);if(r){r.done=true;save();render();toast('تمام ✓ سجّل الدفعة في صفحته')}},
 per:x=>{per=x;render()},
-gsave:()=>{S.shop=sv('g_shop')||S.shop;S.opening=nv('g_open');S.valBy=sv('g_val')||'cost';save();toast('اتحفظ ✓')},
+gsave:()=>{S.shop=sv('g_shop')||S.shop;S.opening=nv('g_open');S.valBy=sv('g_val')||'cost';if($('#g_prt')){S.prt=sv('g_prt');S.addr=sv('g_addr');S.tel=sv('g_tel');S.pnote=sv('g_pnote')}save();toast('اتحفظ ✓')},
 bkdl:()=>dl(`الوليد-نسخة-${dkey(Date.now())}.json`,JSON.stringify(S),'application/json'),
 bkcp:()=>copyT(JSON.stringify(S)),
 rsdo:()=>{const fl=$('#rsf').files[0];if(!fl)return toast('اختار ملف النسخة');const rd=new FileReader();rd.onload=e=>{try{const x=JSON.parse(e.target.result);if(!x.products||!x.sales)throw 0;S=x;norm();save();toast('البيانات رجعت ✓');home()}catch(er){toast('الملف ده مش نسخة صحيحة')}};rd.readAsText(fl)},
