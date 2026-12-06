@@ -1,12 +1,6 @@
 /* بيتعدل تلقائي من صفحة الاستوديو admin.html */
 window.PROJECTS = [
   {
-    "id": "p-mx9bfo6dmv0",
-    "title": "انشاء الله نهائي ( الافتتاح )",
-    "category": "Commercial",
-    "featured": true
-  },
-  {
     "id": "falcon-car",
     "title": "A Falcon & a Car",
     "subtitle": "Cinematic Automotive Short",

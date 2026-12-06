@@ -140,7 +140,7 @@ function posterOf(file){return new Promise(res=>{const v=document.createElement(
   v.onseeked=()=>{const c=document.createElement('canvas');const w=Math.min(1280,v.videoWidth);c.width=w;c.height=Math.round(v.videoHeight*w/v.videoWidth);c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>res(b),'image/jpeg',.85)};
   v.onerror=()=>res(null);setTimeout(()=>res(null),15000)})}
 function putRaw(path,u8,msg,onp){return new Promise((ok,bad)=>{const x=new XMLHttpRequest();x.open('PUT',API+path);x.setRequestHeader('Authorization','Bearer '+TOKEN);x.setRequestHeader('Accept','application/vnd.github+json');
-  x.upload.onprogress=e=>{if(e.lengthComputable&&onp)onp(e.loaded/e.total)};x.onload=()=>x.status<300?ok(JSON.parse(x.responseText)):bad(new Error(x.status));x.onerror=()=>bad(new Error('net'));
+  x.upload.onprogress=e=>{if(e.lengthComputable&&onp)onp(e.loaded/e.total)};x.onload=()=>x.status<300?ok(JSON.parse(x.responseText)):bad(new Error(x.status));x.onerror=()=>bad(new Error('net'));x.ontimeout=()=>bad(new Error('timeout'));
   x.send(JSON.stringify({message:msg,content:b64e(u8),branch:BR}))})}
 async function upload(x,f){
   if(!f)return;if(f.size>90e6){toast('❌ «'+f.name+'» أكبر من 90 ميجا — صغّره الأول',6000);return}
@@ -150,11 +150,11 @@ async function upload(x,f){
     const pb=await posterOf(f);if(pb){const p=base.replace(/\.[^.]+$/,'')+'.jpg';await putRaw(p,new Uint8Array(await pb.arrayBuffer()),'Upload poster');x.poster=p}
     await putRaw(base,new Uint8Array(await f.arrayBuffer()),'Upload video '+f.name,p=>{x._up=Math.round(p*100);const it=document.querySelector(`.item[data-i="${arr().indexOf(x)}"] .prog i`);if(it)it.style.width=x._up+'%'});
     x.video=base;delete x._up;mark();render();toast('✅ «'+titleOf(x)+'» اترفع — متنساش «حفظ ونشر»',4000);
-  }catch(e){delete x._up;render();toast(e.message=='403'||e.message=='401'?'❌ المفتاح مش معاه صلاحية الكتابة — دوس «🔑 تغيير المفتاح»':'❌ الرفع فشل ('+e.message+') — جرّب تاني',8000)}
+  }catch(e){delete x._up;x._failed=1;render();toast(e.message=='403'||e.message=='401'?'❌ المفتاح مش معاه صلاحية الكتابة — دوس «🔑 تغيير المفتاح»':'❌ الرفع فشل ('+e.message+') — الفيديو ممكن يكون كبير، صغّره لأقل من 40 ميجا وجرّب تاني',8000)}
   uploading--;
 }
 
-const clean=L=>L.map(o=>{const r={};for(const k in o){if(k[0]=='_')continue;const v=o[k];if(v!==''&&v!=null&&v!==false)r[k]=v}return r});
+const clean=L=>L.filter(o=>!(o.id&&String(o.id).startsWith('p-')&&!o.video&&!o.driveId)).map(o=>{const r={};for(const k in o){if(k[0]=='_')continue;const v=o[k];if(v!==''&&v!=null&&v!==false)r[k]=v}return r});
 async function put(p,content,msg){const r=await fetch(API+p,{method:'PUT',headers:H(),body:JSON.stringify({message:msg,content:b64e(new TextEncoder().encode(content)),sha:sha[p],branch:BR})});
   if(!r.ok)throw new Error(r.status==409?'الملف اتغيّر من مكان تاني — اعمل تحديث للصفحة':r.status==403||r.status==401?'المفتاح مش معاه صلاحية الكتابة (403) — دوس «🔑 تغيير المفتاح» وحط مفتاح فيه Contents: Read and write':'GitHub رفض الحفظ ('+r.status+')');sha[p]=(await r.json()).content.sha}
 async function save(){
