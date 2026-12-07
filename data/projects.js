@@ -11,7 +11,9 @@ window.PROJECTS = [
     "altLabel": "AR",
     "desc": "A cinematic AI-crafted short pairing a falcon's precision with the poise of a car. Built entirely with AI-generated imagery, motion, and sound design.",
     "role": "Concept, Creative Direction, AI Production, Editing",
-    "featured": true
+    "featured": true,
+    "video": "assets/videos/p00-falcon-car.mp4",
+    "poster": "assets/videos/p00-falcon-car.jpg"
   },
   {
     "id": "maxxol-engine-oil",
@@ -21,7 +23,9 @@ window.PROJECTS = [
     "driveId": "155TXsnEefRWT1aKgNU2lSmqIFftHbuVe",
     "desc": "The flagship product film for MAXXOL Engine Oil. Positioning the brand as a premium performance lubricant through a fully AI-generated commercial.",
     "role": "Creative Direction, AI Production, Post",
-    "featured": true
+    "featured": true,
+    "video": "assets/videos/p01-maxxol-engine-oil.mp4",
+    "poster": "assets/videos/p01-maxxol-engine-oil.jpg"
   },
   {
     "id": "egypt-cairo-alex",
@@ -31,7 +35,9 @@ window.PROJECTS = [
     "driveId": "1UhbL-XlgGCflNhdGNh0vF-ObZu2NyA9G",
     "desc": "Regional campaign film for MAXXOL in Egypt. A cross-country journey narrative connecting the brand to Egyptian roads and drivers.",
     "role": "Creative Direction, AI Production, Editing",
-    "featured": true
+    "featured": true,
+    "video": "assets/videos/p02-egypt-cairo-alex.mp4",
+    "poster": "assets/videos/p02-egypt-cairo-alex.jpg"
   },
   {
     "id": "spare-parts",
@@ -40,7 +46,9 @@ window.PROJECTS = [
     "category": "Automotive",
     "driveId": "1jl-4q5CGE9CKAfXoVef314qEEUVrVisr",
     "desc": "AI-produced commercial for an automotive spare parts brand, emphasizing precision engineering and reliability.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p03-spare-parts.mp4",
+    "poster": "assets/videos/p03-spare-parts.jpg"
   },
   {
     "id": "maxxol-trucks",
@@ -49,7 +57,9 @@ window.PROJECTS = [
     "category": "Product",
     "driveId": "1HzkVdqTlj_9o9y9wh01H9Mtj9agcEA26",
     "desc": "Product film for the MAXXOL heavy-duty line — built for trucks. Focus on durability, load-bearing performance, and long-haul reliability.",
-    "role": "Creative Direction, AI Production, Editing"
+    "role": "Creative Direction, AI Production, Editing",
+    "video": "assets/videos/p04-maxxol-trucks.mp4",
+    "poster": "assets/videos/p04-maxxol-trucks.jpg"
   },
   {
     "id": "maxxol-5w30",
@@ -58,7 +68,9 @@ window.PROJECTS = [
     "category": "Product",
     "driveId": "12RszyH8YrCVBZYFLp02w8zN3Xy8B7MI3",
     "desc": "Launch film for MAXXOL 5W-30 — introducing the viscosity grade through AI-generated cinematic product visuals.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p05-maxxol-5w30.mp4",
+    "poster": "assets/videos/p05-maxxol-5w30.jpg"
   },
   {
     "id": "maxxol-5w30-farm",
@@ -67,7 +79,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1lOLzYnxhHrzF2IB-K2_5m6vQaYNTiSm5",
     "desc": "A narrative commercial set in a rural farm environment, positioning MAXXOL 5W-30 as the choice for machinery that works the land.",
-    "role": "Concept, Creative Direction, AI Production, Editing"
+    "role": "Concept, Creative Direction, AI Production, Editing",
+    "video": "assets/videos/p06-maxxol-5w30-farm.mp4",
+    "poster": "assets/videos/p06-maxxol-5w30-farm.jpg"
   },
   {
     "id": "maxxol-5w40-truck",
@@ -76,7 +90,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1GU_eDpWFRckID5jEEympG5W2fIh6yC69",
     "desc": "A cinematic truck-driven commercial for MAXXOL 5W-40. Highway, weight, engine — grounded in a driver's story.",
-    "role": "Concept, Creative Direction, AI Production, Editing"
+    "role": "Concept, Creative Direction, AI Production, Editing",
+    "video": "assets/videos/p07-maxxol-5w40-truck.mp4",
+    "poster": "assets/videos/p07-maxxol-5w40-truck.jpg"
   },
   {
     "id": "maxxol-saudi",
@@ -85,7 +101,9 @@ window.PROJECTS = [
     "category": "Campaign",
     "driveId": "1Lrpf9ADSKcYLtvAMzvts76801u5wK9sU",
     "desc": "MAXXOL regional adaptation for the Saudi market — leveraging local landscape and cultural texture.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p08-maxxol-saudi.mp4",
+    "poster": "assets/videos/p08-maxxol-saudi.jpg"
   },
   {
     "id": "maxxol-mountain-journey",
@@ -94,7 +112,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1EvOZQVY34uSaOj-52rrAPjQ8_UphQkmD",
     "desc": "A cinematic MAXXOL commercial: three men in traditional Saudi attire take a black SUV through steep winding mountain passes.",
-    "role": "Creative Direction, AI Production, Editing"
+    "role": "Creative Direction, AI Production, Editing",
+    "video": "assets/videos/p09-maxxol-mountain-jour.mp4",
+    "poster": "assets/videos/p09-maxxol-mountain-jour.jpg"
   },
   {
     "id": "maxxol-iraq",
@@ -103,7 +123,9 @@ window.PROJECTS = [
     "category": "Campaign",
     "driveId": "1_TXROqzrJ5PQJiFC0UdRV5eZlxXIgMhe",
     "desc": "MAXXOL regional adaptation for the Iraqi market.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p10-maxxol-iraq.mp4",
+    "poster": "assets/videos/p10-maxxol-iraq.jpg"
   },
   {
     "id": "maxxol-lebanon",
@@ -112,7 +134,9 @@ window.PROJECTS = [
     "category": "Campaign",
     "driveId": "1tUAS7B70QnBADEgJ2K01nzO7dBsfxGlb",
     "desc": "MAXXOL regional adaptation for the Lebanese market.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p11-maxxol-lebanon.mp4",
+    "poster": "assets/videos/p11-maxxol-lebanon.jpg"
   },
   {
     "id": "maxxol-sudan",
@@ -121,7 +145,9 @@ window.PROJECTS = [
     "category": "Campaign",
     "driveId": "10ZRjpjRse8ylK120u_0KUbr3BgnAdNvp",
     "desc": "MAXXOL regional adaptation for the Sudanese market.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p12-maxxol-sudan.mp4",
+    "poster": "assets/videos/p12-maxxol-sudan.jpg"
   },
   {
     "id": "yemeni-coffee",
@@ -130,7 +156,9 @@ window.PROJECTS = [
     "category": "Product",
     "driveId": "1f4QetUjVPWPvi6CBSbFPvYEm88Y19P0G",
     "desc": "A product film celebrating Yemeni coffee — heritage, aroma, and origin, told through AI-generated cinematography.",
-    "role": "Creative Direction, AI Production, Editing"
+    "role": "Creative Direction, AI Production, Editing",
+    "video": "assets/videos/p13-yemeni-coffee.mp4",
+    "poster": "assets/videos/p13-yemeni-coffee.jpg"
   },
   {
     "id": "skewer-grand-tour",
@@ -139,7 +167,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1jJlNqOZvxGm050hBuMJk79zo7iEXTdhH",
     "desc": "A whimsical AI-animated journey: a cartoon boy takes a grilled meat skewer from airports and pyramids to a red carpet before serving it in a sandwich.",
-    "role": "Concept, Creative Direction, AI Production, Editing"
+    "role": "Concept, Creative Direction, AI Production, Editing",
+    "video": "assets/videos/p14-skewer-grand-tour.mp4",
+    "poster": "assets/videos/p14-skewer-grand-tour.jpg"
   },
   {
     "id": "qashtouta-ramadan",
@@ -148,7 +178,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1HaiPkCCN_hraZ-ufnvB0rD9wBLboepRy",
     "desc": "A historical street leading to a mosque transitions into a festive family Ramadan feast featuring traditional desserts.",
-    "role": "Creative Direction, AI Production, Editing"
+    "role": "Creative Direction, AI Production, Editing",
+    "video": "assets/videos/p15-qashtouta-ramadan.mp4",
+    "poster": "assets/videos/p15-qashtouta-ramadan.jpg"
   },
   {
     "id": "raboua-alsham",
@@ -157,7 +189,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "11lqiLj2CW0awLNux4KOb956Hy58IaMJo",
     "desc": "Animated nuts and coffee beans celebrate and dance inside and outside a Raboua Alsham storefront for Ramadan.",
-    "role": "Concept, Creative Direction, AI Production"
+    "role": "Concept, Creative Direction, AI Production",
+    "video": "assets/videos/p16-raboua-alsham.mp4",
+    "poster": "assets/videos/p16-raboua-alsham.jpg"
   },
   {
     "id": "al-mohandes-food",
@@ -166,7 +200,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1E98-X1GUGvivHgkOMwzGXFvOf-mNCcvF",
     "desc": "A chef presents various appetizers and dishes from Al Mohandes Food against a festive Ramadan backdrop.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p17-al-mohandes-food.mp4",
+    "poster": "assets/videos/p17-al-mohandes-food.jpg"
   },
   {
     "id": "engineer-food",
@@ -175,7 +211,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1-FmklxyfszoYs_QDNx1r4eq82vAr6afd",
     "desc": "Animated food characters dance and sing in front of a restaurant to showcase its diverse menu items.",
-    "role": "Concept, Creative Direction, AI Production"
+    "role": "Concept, Creative Direction, AI Production",
+    "video": "assets/videos/p18-engineer-food.mp4",
+    "poster": "assets/videos/p18-engineer-food.jpg"
   },
   {
     "id": "wajha-gateway-ideas",
@@ -184,7 +222,9 @@ window.PROJECTS = [
     "category": "Brand Film",
     "driveId": "1JaW5Zp_Tq0rYrzjXXQNfZHK3BA5NqHEr",
     "desc": "A whimsical journey: a man discovers a magical lightbulb portal that transports him into a cinematic world of gears and interactive advertisements.",
-    "role": "Concept, Creative Direction, AI Production, Editing"
+    "role": "Concept, Creative Direction, AI Production, Editing",
+    "video": "assets/videos/p19-wajha-gateway-ideas.mp4",
+    "poster": "assets/videos/p19-wajha-gateway-ideas.jpg"
   },
   {
     "id": "wajhat-connect",
@@ -193,7 +233,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1U4DOMTrYH6BapTwRr6Hn_kKLo2ii4Dhy",
     "desc": "A dynamic commercial showcasing Wajhat as the premier destination for jobs, services, and local advertising across digital platforms.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p20-wajhat-connect.mp4",
+    "poster": "assets/videos/p20-wajhat-connect.jpg"
   },
   {
     "id": "wajha-digital-hub",
@@ -202,7 +244,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1wPnTv57pZLd8HHP-8a023FYQUE74ZCNp",
     "desc": "A team of professionals interact with digital screens showcasing the Wajha online magazine and local advertisements.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p21-wajha-digital-hub.mp4",
+    "poster": "assets/videos/p21-wajha-digital-hub.jpg"
   },
   {
     "id": "wajhat-ramadan-lights",
@@ -211,7 +255,9 @@ window.PROJECTS = [
     "category": "Brand Film",
     "driveId": "1C7i89Vwjavr-l6XkK4RoGyIV93u-jn-I",
     "desc": "An animated magazine character holding a lantern walks through a narrow, festively lit historical street to celebrate Ramadan.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p22-wajhat-ramadan-light.mp4",
+    "poster": "assets/videos/p22-wajhat-ramadan-light.jpg"
   },
   {
     "id": "elmasry-heritage-modernity",
@@ -220,7 +266,9 @@ window.PROJECTS = [
     "category": "Product",
     "driveId": "1yJXVQhUUipMfXW1ZnfIT-L8BfQ_LLqe9",
     "desc": "A minimalist showcase of ELMASRY apparel blending Egyptian hieroglyphics and the Eye of Horus with contemporary streetwear aesthetics.",
-    "role": "Concept, Creative Direction, AI Production, Editing"
+    "role": "Concept, Creative Direction, AI Production, Editing",
+    "video": "assets/videos/p23-elmasry-heritage-mod.mp4",
+    "poster": "assets/videos/p23-elmasry-heritage-mod.jpg"
   },
   {
     "id": "elmasry-heritage-resilience",
@@ -229,7 +277,9 @@ window.PROJECTS = [
     "category": "Campaign",
     "driveId": "1eAiEC2Kvy5hsJTzTAe9GTWMfB8LqFihc",
     "desc": "A poignant showcase of ELMASRY hoodies featuring calligraphic artwork of the Palestinian map — culturally symbolic apparel meets modern fashion.",
-    "role": "Concept, Creative Direction, AI Production"
+    "role": "Concept, Creative Direction, AI Production",
+    "video": "assets/videos/p24-elmasry-heritage-res.mp4",
+    "poster": "assets/videos/p24-elmasry-heritage-res.jpg"
   },
   {
     "id": "elmasry-urban-dragon",
@@ -238,7 +288,9 @@ window.PROJECTS = [
     "category": "Product",
     "driveId": "1bXqgXg7S1ku_o7lrvnqerq5KPkIFwfRT",
     "desc": "Hoodies featuring dragon and eye graphics showcased through cinematic transitions and dramatic spotlighting.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p25-elmasry-urban-dragon.mp4",
+    "poster": "assets/videos/p25-elmasry-urban-dragon.jpg"
   },
   {
     "id": "elmasry-eagle-heart",
@@ -247,7 +299,9 @@ window.PROJECTS = [
     "category": "Product",
     "driveId": "1BlJcR2DE5mxRPLHeGAGRtS93aO0llypf",
     "desc": "A model showcases ELMASRY hoodies featuring an eagle logo and heart motif, styled against a scenic coastal backdrop.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p26-elmasry-eagle-heart.mp4",
+    "poster": "assets/videos/p26-elmasry-eagle-heart.jpg"
   },
   {
     "id": "sobhy-zeer-dental",
@@ -256,7 +310,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1SyJ8RuhxsMFrxJY6PSvRYpw-CWKcfbJj",
     "desc": "A modern dental clinic transitions into an animated sequence of cheerful teeth celebrating Ramadan.",
-    "role": "Concept, Creative Direction, AI Production"
+    "role": "Concept, Creative Direction, AI Production",
+    "video": "assets/videos/p27-sobhy-zeer-dental.mp4",
+    "poster": "assets/videos/p27-sobhy-zeer-dental.jpg"
   },
   {
     "id": "infinity-clinic",
@@ -265,7 +321,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1p724tdtOwsCdhXPYf6NFeUSGvy92N1CV",
     "desc": "A festive drum-playing scene transitions into a woman presenting skincare treatments in a luxurious clinic setting.",
-    "role": "Creative Direction, AI Production, Editing"
+    "role": "Creative Direction, AI Production, Editing",
+    "video": "assets/videos/p28-infinity-clinic.mp4",
+    "poster": "assets/videos/p28-infinity-clinic.jpg"
   },
   {
     "id": "noamany-rocket",
@@ -274,7 +332,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1o_Rgn5i41IXFSTAMylldIOntX0lIGSrD",
     "desc": "A rocket branded with Noamany Fitness descends over an urban riverfront and explodes into glowing Ramadan lanterns.",
-    "role": "Concept, Creative Direction, AI Production, Editing"
+    "role": "Concept, Creative Direction, AI Production, Editing",
+    "video": "assets/videos/p29-noamany-rocket.mp4",
+    "poster": "assets/videos/p29-noamany-rocket.jpg"
   },
   {
     "id": "noamany-rhythm-strength",
@@ -283,7 +343,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1dOA7vOVHhPuPS6Yxe95R00iJMjuh_U_b",
     "desc": "Three animated gym weights dance and interact inside a fitness center to promote a special membership offer.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p30-noamany-rhythm-stren.mp4",
+    "poster": "assets/videos/p30-noamany-rhythm-stren.jpg"
   },
   {
     "id": "al-hafez-furniture",
@@ -292,7 +354,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1kQRB_XVVBLfkA7md_fmb89RBBF7t1H_H",
     "desc": "A vibrant commercial showcasing Al-Hafez's high-quality traditional Arabic seating, carpets, and prayer rugs.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p31-al-hafez-furniture.mp4",
+    "poster": "assets/videos/p31-al-hafez-furniture.jpg"
   },
   {
     "id": "heritage-ramadan-tales",
@@ -301,7 +365,9 @@ window.PROJECTS = [
     "category": "Brand Film",
     "driveId": "1zrlV_jKHmwq7nSWzxVSPG3nivlOmiDFA",
     "desc": "An evocative animated cultural journey — crescent moon, night market, drummer, and a scholar reciting Quran — celebrating Ramadan traditions.",
-    "role": "Concept, Creative Direction, AI Production, Editing"
+    "role": "Concept, Creative Direction, AI Production, Editing",
+    "video": "assets/videos/p32-heritage-ramadan-tal.mp4",
+    "poster": "assets/videos/p32-heritage-ramadan-tal.jpg"
   },
   {
     "id": "heritage-of-time",
@@ -310,7 +376,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1SNoXKYP9I-YZusBMT7wjodDwN0qh3nxR",
     "desc": "An elderly man in traditional Arabic attire walks through an ornate historical majlis while discussing signs of the end of times.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p33-heritage-of-time.mp4",
+    "poster": "assets/videos/p33-heritage-of-time.jpg"
   },
   {
     "id": "yassin-outdoor-furniture",
@@ -319,7 +387,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "18kyua9j5xz6X1YUrToS7EbzYV6OYEcBD",
     "desc": "A presenter showcases premium metal and rattan outdoor furniture for sophisticated home and garden styling.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p34-yassin-outdoor-furni.mp4",
+    "poster": "assets/videos/p34-yassin-outdoor-furni.jpg"
   },
   {
     "id": "eishq-table-traditions",
@@ -328,7 +398,9 @@ window.PROJECTS = [
     "category": "Brand Film",
     "driveId": "18m4uy3g8jD1lDuKl3t45IQe3iPgtgz8n",
     "desc": "Animated crochet dining accessories with expressive faces come to life on a traditional dining table as a family enjoys a meal.",
-    "role": "Concept, Creative Direction, AI Production"
+    "role": "Concept, Creative Direction, AI Production",
+    "video": "assets/videos/p35-eishq-table-traditio.mp4",
+    "poster": "assets/videos/p35-eishq-table-traditio.jpg"
   },
   {
     "id": "casio-paint",
@@ -337,7 +409,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1HmzAhYz0_AdsAEvPp23O8MKlwlNpN0M3",
     "desc": "Animated paint can and tool mascots promote a hardware and construction supplies store in a stone building.",
-    "role": "Concept, Creative Direction, AI Production"
+    "role": "Concept, Creative Direction, AI Production",
+    "video": "assets/videos/p36-casio-paint.mp4",
+    "poster": "assets/videos/p36-casio-paint.jpg"
   },
   {
     "id": "al-mukhtar-aluminum",
@@ -346,7 +420,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1QmicI-EbuyXFr0_yDanWwJSo4RwTKvJe",
     "desc": "Professional showcase of premium aluminum and PVC architectural doors and windows at a specialized workshop.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p37-al-mukhtar-aluminum.mp4",
+    "poster": "assets/videos/p37-al-mukhtar-aluminum.jpg"
   },
   {
     "id": "al-hajj-rabie",
@@ -355,7 +431,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1AfEw2q3rQZnDQlB_X8xNif0ZoDl-7meZ",
     "desc": "Workers load and transport building supplies and paint across diverse landscapes to a retail storefront — a supply-chain story.",
-    "role": "Creative Direction, AI Production, Editing"
+    "role": "Creative Direction, AI Production, Editing",
+    "video": "assets/videos/p38-al-hajj-rabie.mp4",
+    "poster": "assets/videos/p38-al-hajj-rabie.jpg"
   },
   {
     "id": "idris-industrial",
@@ -364,7 +442,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1uPoowLkGIdWFS90LezKUcMFzWwhloY0s",
     "desc": "A professional storefront presentation showcasing a comprehensive range of industrial tools and high-quality spare parts.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p39-idris-industrial.mp4",
+    "poster": "assets/videos/p39-idris-industrial.jpg"
   },
   {
     "id": "matrix-oil",
@@ -373,7 +453,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1zKPLvjPfvPDRYuDU2pfX4MIMBaSBmyms",
     "desc": "A creative blend: two animated oil containers talk in front of an auto shop before a spokesperson presents the business.",
-    "role": "Concept, Creative Direction, AI Production"
+    "role": "Concept, Creative Direction, AI Production",
+    "video": "assets/videos/p40-matrix-oil.mp4",
+    "poster": "assets/videos/p40-matrix-oil.jpg"
   },
   {
     "id": "sifo-motor-rides",
@@ -382,7 +464,9 @@ window.PROJECTS = [
     "category": "Automotive",
     "driveId": "15NcjKiFzFNIlB-XOFRjW1UHYDF2EZM6h",
     "desc": "Anthropomorphic motorcycles with animated faces talk to the camera outside a bike shop before a presenter introduces the dealership.",
-    "role": "Concept, Creative Direction, AI Production"
+    "role": "Concept, Creative Direction, AI Production",
+    "video": "assets/videos/p41-sifo-motor-rides.mp4",
+    "poster": "assets/videos/p41-sifo-motor-rides.jpg"
   },
   {
     "id": "al-qitaz-parts",
@@ -391,7 +475,9 @@ window.PROJECTS = [
     "category": "Automotive",
     "driveId": "1igud6Kx0EqTjudY5eX80G3Yf6nUIyVll",
     "desc": "A presenter showcases a wide variety of original new and used Kia and Hyundai spare parts outside a specialized trading company.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p42-al-qitaz-parts.mp4",
+    "poster": "assets/videos/p42-al-qitaz-parts.jpg"
   },
   {
     "id": "al-maaraoui-custom",
@@ -400,7 +486,9 @@ window.PROJECTS = [
     "category": "Automotive",
     "driveId": "1pT6pSc4Ps7KpF1pcc5A6M6InPPWh_IVT",
     "desc": "A dynamic commercial showcasing premium automotive accessories and expert craftsmanship for luxury vehicle customization.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p43-al-maaraoui-custom.mp4",
+    "poster": "assets/videos/p43-al-maaraoui-custom.jpg"
   },
   {
     "id": "eid-hall",
@@ -409,7 +497,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1JmKi2JZ6gx2AkNaRLWC6D9KKX9nIMkiE",
     "desc": "A professional promotional spot highlighting the sophisticated design and premium amenities of a luxury event venue.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p44-eid-hall.mp4",
+    "poster": "assets/videos/p44-eid-hall.jpg"
   },
   {
     "id": "ramadan-nights",
@@ -418,7 +508,9 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1q7jLJYp8pT-2041R1FFP-4MPttD1ob64",
     "desc": "A vibrant animated commercial featuring festive Ramadan traditions in a Middle Eastern street decorated with lanterns and lights.",
-    "role": "Concept, Creative Direction, AI Production"
+    "role": "Concept, Creative Direction, AI Production",
+    "video": "assets/videos/p45-ramadan-nights.mp4",
+    "poster": "assets/videos/p45-ramadan-nights.jpg"
   },
   {
     "id": "al-yaseen",
@@ -427,7 +519,9 @@ window.PROJECTS = [
     "category": "Brand Film",
     "driveId": "1xlwQUFRpqpvtk7AsGbYjOm90nWgz46lL",
     "desc": "Brand film for Al-Yaseen — an AI-produced piece exploring brand identity through mood, pace, and visual language.",
-    "role": "Creative Direction, AI Production, Editing"
+    "role": "Creative Direction, AI Production, Editing",
+    "video": "assets/videos/p46-al-yaseen.mp4",
+    "poster": "assets/videos/p46-al-yaseen.jpg"
   },
   {
     "id": "unverified-work-01",
@@ -436,6 +530,8 @@ window.PROJECTS = [
     "category": "Commercial",
     "driveId": "1V5qwBG6I9aZhSWImhV6sHMB5L6zu-acr",
     "desc": "AI-produced advertising piece. Full details available upon request.",
-    "role": "Creative Direction, AI Production"
+    "role": "Creative Direction, AI Production",
+    "video": "assets/videos/p47-unverified-work-01.mp4",
+    "poster": "assets/videos/p47-unverified-work-01.jpg"
   }
 ];
