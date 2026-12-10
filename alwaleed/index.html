@@ -259,17 +259,19 @@ ${(()=>{const D=dueNow();return D.length?`<button class="due" data-a="go" data-x
 function ddHtml(){if(!ddOpen)return'';const L=ACTS.filter(a=>(hcat==='all'||a[1]===hcat)&&(!hq||a[0].includes(hq)));
 return `<div class="dd"><div class="chips">${CATS.map(([k,t])=>`<button class="chip ${hcat===k?'on':''}" data-a="cat" data-x="${k}">${t}</button>`).join('')}</div>${L.map(a=>`<button class="it" data-a="go" data-x="${a[2]}">${a[0]}</button>`).join('')||'<div class="empty">لا توجد نتائج</div>'}</div>`}
 
+const mg=p=>p.cw>0?{w:r2(p.wp-p.cw),wp:p.cw?r2((p.wp-p.cw)/p.cw*100):0,r:r2(p.rp-p.cw/p.per),rp:r2((p.rp-p.cw/p.per)/(p.cw/p.per)*100)}:null;
+const mgHtml=(wp,rp,cw,per)=>{if(!(cw>0))return '<div class="mut" style="margin-top:8px">💡 اكتب سعر الشراء لو عاوز تعرف هامش الربح (اختياري).</div>';const w=wp-cw,r=rp-cw/per,c=v=>v<0?'debt':'okc';return `<div class="kpi" style="margin-top:10px"><div><small>ربح الجملة / الوحدة</small><b class="${c(w)}">${f(w)} ج</b><small>${f(w/cw*100)}%</small></div><div><small>ربح القطاعي / الوحدة</small><b class="${c(r)}">${f(r)} ج</b><small>${f(r/(cw/per)*100)}%</small></div></div>`};
 V.products=()=>sbar('ps','ابحث عن منتج')+table('prod',[
 {k:'name',t:'المنتج',f:p=>`${esc(p.name)}${p.stock<=p.min?' <span class="tag" style="background:#fde8e8;color:var(--bad)">ناقص</span>':''}`},
 {k:'stock',t:'الكمية',n:1,sv:p=>p.stock,f:p=>`${f(p.stock/p.per)}<div class="s">${esc(p.wu)}</div>`},
-{k:'wp',t:'السعر',n:1,f:p=>`${f(p.wp)}<div class="s">قطاعي ${f(p.rp)}</div>`}],S.products.filter(p=>has('ps',p.name)),'pview');
+{k:'wp',t:'السعر',n:1,f:p=>`${f(p.wp)}<div class="s">قطاعي ${f(p.rp)}</div>`},{k:'mg',t:'هامش الربح',n:1,sv:p=>mg(p)?.w??-1e9,f:p=>{const m=mg(p);return m?`<b class="${m.w<0?'debt':'okc'}">${f(m.w)}</b><div class="s">${f(m.wp)}% · قطاعي ${f(m.r)}</div>`:'<span class="s">—</span>'}}],S.products.filter(p=>has('ps',p.name)),'pview');
 
 V.pform=id=>{const p=P(id)||{name:'',ru:'كيلو',wu:'شيكارة',per:50,rp:'',wp:'',cw:'',stock:0,min:0};
 return `<div class="card">${fld('e_name','اسم المنتج',p.name)}
 <div class="two"><div>${fld('e_wu','وحدة الجملة',p.wu)}</div><div>${fld('e_ru','وحدة القطاعي',p.ru)}</div></div>
 ${fld('e_per','وحدة الجملة فيها كام وحدة قطاعي؟',p.per,'num')}
 <div class="two"><div>${fld('e_wp','سعر بيع الجملة',p.wp,'num')}</div><div>${fld('e_rp','سعر بيع القطاعي',p.rp,'num')}</div></div>
-${fld('e_cw','سعر التكلفة (للجملة)',p.cw,'num')}
+${fld('e_cw','سعر الشراء / التكلفة للجملة (اختياري)',p.cw||'','num','placeholder="سيبه فاضي لو مش عاوز تحسب الربح"')}<div id="mgbox">${mgHtml(+p.wp,+p.rp,+p.cw,+p.per||1)}</div>
 <div class="two"><div>${fld('e_stock','الكمية الحالية (بالجملة)',r2(p.stock/p.per),'num')}</div><div>${fld('e_min','حد التنبيه (بالجملة)',r2(p.min/p.per),'num')}</div></div></div>
 <button class="btn" data-a="psave" data-x="${id||''}">حفظ</button>${id?`<button class="btn r" data-a="pdel" data-x="${id}">حذف المنتج</button>`:''}`};
 
@@ -673,7 +675,7 @@ if(a.startsWith('go:')){close();return go(a.slice(3),x)}
 if(a==='go')close();
 A[a]&&A[a](x,t)});
 document.addEventListener('focusin',e=>{if(e.target.id==='hs'){ddOpen=true;$('#dd').innerHTML=ddHtml()}});
-document.addEventListener('input',e=>{const t=e.target,id=t.id;
+document.addEventListener('input',e=>{const t=e.target,id=t.id;if(['e_wp','e_rp','e_cw','e_per'].includes(id)&&$('#mgbox'))$('#mgbox').innerHTML=mgHtml(nv('e_wp'),nv('e_rp'),nv('e_cw'),nv('e_per')||1);
 if(id==='hs'){hq=t.value.trim();ddOpen=true;$('#dd').innerHTML=ddHtml();return}
 if(['ps','ss','cs','sus','sps','ds'].includes(id)){q[id]=t.value.trim();render();return}
 if(t.dataset.qty){const v=parseFloat(t.value.replace(',','.'));if(v>0){cart.items[t.dataset.qty]=v;render()}return}
