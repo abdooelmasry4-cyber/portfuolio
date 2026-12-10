@@ -1,4 +1,4 @@
-const C='alwaleed-v8';
+const C='alwaleed-v9';
 const CORE=['./','index.html','shield.png','shield-big.png','icon-180.png','icon-512.png','manifest.json','https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
